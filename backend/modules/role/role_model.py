@@ -1,0 +1,49 @@
+from typing import TYPE_CHECKING
+from sqlmodel import Field, Relationship, SQLModel
+
+if TYPE_CHECKING:
+    from modules.user_role.user_role_model import UserRole
+
+
+class RoleEnum:
+    ADMIN   = "ADMIN"
+    KASEMA  = "KASEMA"
+    SEKJ    = "SEKJ"
+    ASSEKJ1 = "ASSEKJ1"
+    ASSEKJ2 = "ASSEKJ2"
+    BPI     = "BPI"
+    KOORLEG = "KOORLEG"
+    KOORYUD = "KOOYUD"
+    KOM1    = "KOM1"
+    KOM2    = "KOM2"
+    KOM3    = "KOM3"
+    KOM4    = "KOM4"
+    BMIP    = "BMIP"
+
+
+class RoleBase(SQLModel):
+    nama: str = Field(max_length=255)
+    is_unique: bool = False
+
+
+class Role(RoleBase, table=True):
+    id: int | None = Field(default=None, primary_key=True)
+
+    user_roles: list["UserRole"] = Relationship(back_populates="role")
+
+
+class RoleCreate(RoleBase):
+    pass
+
+
+class RoleUpdate(SQLModel):
+    nama: str | None = Field(max_length=255)
+    is_unique: bool | None = False
+
+
+class RoleResponse(RoleBase):
+    id: int
+
+class RolesResponse(SQLModel):
+    data: list[RoleResponse]
+    count: int

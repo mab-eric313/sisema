@@ -40,5 +40,7 @@ class Settings(BaseSettings):
     FIRST_SUPERUSER: EmailStr
     FIRST_SUPERUSER_PASSWORD: str
 
+    CLOUDINARY_URL: str
+
 
 settings = Settings() # type: ignore

@@ -9,7 +9,6 @@ from api.deps import CurrentUser, SessionDep, get_current_active_superuser
 from core.config import settings
 from modules.auth import auth_repository as auth_crud
 from modules.auth.auth_model import (
-    Message,
     NewPassword,
     Token,
 )
@@ -18,6 +17,7 @@ from modules.auth.auth_service import (
     generate_password_reset_token,
     verify_password_reset_token,
 )
+from modules.models import Message
 from modules.user import user_repository as user_crud
 from modules.user.user_model import (
     UserCreate,

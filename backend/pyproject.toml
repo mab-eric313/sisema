@@ -5,19 +5,20 @@ description = "SISEMA — Sistem Informasi Senat Mahasiswa UISI"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
-    "alembic>=1.20.1",
-    "emails>=1.1.3",
-    "fastapi[standard]>=0.162.0",
-    "psycopg[binary]>=3.3.8",
-    "pwdlib[argon2,bcrypt]>=0.3.1",
-    "pyjwt>=2.15.1",
-    "sqlmodel>=0.0.48",
+    "alembic>=1.20.1,<2.0.0",
+    "cloudinary>=1.47.0,<2.0.0",
+    "emails>=1.1.3,<2.0.0",
+    "fastapi[standard]>=0.162.0,<1.0.0",
+    "psycopg[binary]>=3.3.8,<4.0.0",
+    "pwdlib[argon2,bcrypt]>=0.3.1,<1.0.0",
+    "pyjwt>=2.15.1,<3.0.0",
+    "sqlmodel>=0.0.48,<1.0.0",
 ]
 
 [dependency-groups]
 dev = [
     "mypy>=1.8.0,<3.0.0",
-    "pytest>=9.2.0",
+    "pytest>=9.2.0,<10.0.0",
     "ruff>=0.16.0,<1.0.0",
 ]
 

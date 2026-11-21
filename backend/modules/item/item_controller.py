@@ -5,7 +5,6 @@ from fastapi import APIRouter, HTTPException
 from sqlmodel import col, func, select
 
 from api.deps import CurrentUser, SessionDep
-from modules.auth.auth_model import Message
 from modules.item.item_model import (
     Item,
     ItemCreate,
@@ -13,6 +12,7 @@ from modules.item.item_model import (
     ItemsPublic,
     ItemUpdate,
 )
+from modules.models import Message
 
 router = APIRouter(prefix="/items", tags=["items"])
 

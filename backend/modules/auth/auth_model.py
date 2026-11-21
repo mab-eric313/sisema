@@ -1,10 +1,6 @@
 from sqlmodel import Field, SQLModel
 
 
-class Message(SQLModel):
-    message: str
-
-
 class Token(SQLModel):
     access_token: str
     token_type: str = "bearer"

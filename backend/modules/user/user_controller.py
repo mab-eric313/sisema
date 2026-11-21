@@ -6,9 +6,7 @@ from sqlmodel import col, delete, func, select
 
 from api.deps import CurrentUser, SessionDep, get_current_active_superuser
 from core.config import Settings
-from modules.auth.auth_model import (
-    Message,
-)
+from modules.models import Message
 from modules.auth.auth_service import (
     get_password_hash,
     verify_password,
