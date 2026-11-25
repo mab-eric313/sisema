@@ -1,3 +1,5 @@
+from fastapi import HTTPException
+import uuid
 from typing import Any
 from sqlmodel import Session, select, func
 
@@ -5,8 +7,8 @@ from modules.models import Message
 from modules.user_role.user_role_model import UserRole, UserRoleCreate, UserRolesResponse, UserRoleUpdate
 
 
-def create(*, session: Session, user_role_create: UserRoleCreate) -> UserRole:
-    data = UserRole.model_validate(user_role_create)
+def create(*, session: Session, user_role_in: UserRoleCreate) -> UserRole:
+    data = UserRole.model_validate(user_role_in)
 
     session.add(data)
     session.commit()
@@ -25,13 +27,24 @@ def read_all(*, session: Session) -> UserRolesResponse:
     return UserRolesResponse(data=roles, count=count)
 
 
-def read_one(*, session: Session, id: int) -> Any:
-    return session.get(UserRole, id)
+def read_one(*, session: Session, id: uuid.UUID) -> Any:
+    user_role = session.get(UserRole, id)
+    if not user_role:
+        raise HTTPException(status_code=404, detail="User role not found")
+
+    return user_role
 
 
-def update(*, session: Session, db_user_role: UserRole, role_update: UserRoleUpdate) -> UserRole:
-    data = role_update.model_dump(exclude_unset=True)
+def update(
+    *, session: Session, 
+    id: uuid.UUID, 
+    db_user_role: UserRole, 
+) -> UserRole:
+    user_role = read_one(session=session, id=id)
+    if not user_role:
+        raise HTTPException(status_code=404, detail="User role not found")
 
+    data = user_role.model_dump(exclude_unset=True)
     db_user_role.sqlmodel_update(data)
 
     session.add(db_user_role)
@@ -41,7 +54,11 @@ def update(*, session: Session, db_user_role: UserRole, role_update: UserRoleUpd
     return db_user_role
 
 
-def delete(*, session: Session, user_role: UserRole) -> Message:
+def delete(*, session: Session, id: uuid.UUID) -> Message:
+    user_role = read_one(session=session, id=id)
+    if not user_role:
+        raise HTTPException(status_code=404, detail="User role not found")
+
     session.delete(user_role)
     session.commit()
 
