@@ -1,14 +1,20 @@
-from fastapi import HTTPException
-from modules.user_role.user_role_model import UserRoleCreate
 from sqlmodel import Session, create_engine, select
 
 from core.config import settings
-from modules.role.role_model import RoleEnum, RoleCreate, Role
+from modules.role.role_model import RoleEnum as re, RoleCreate, Role
 from modules.user import user_repository as user_crud
 from modules.role import role_repository as role_crud
 from modules.user.user_model import User, UserCreate
 from modules.user_role.user_role_model import UserRole
 from modules.user_role import user_role_repository as user_role_crud
+from modules.user_role.user_role_model import UserRoleCreate
+from modules.manajemen_rbac.manajemen_rbac_model import (
+    ManajemenRBAC, 
+    ManajemenRBACCreate, 
+    ManajemenRBACEnum as mre,
+    PermissionEnum as pe
+)
+from modules.manajemen_rbac import manajemen_rbac_repository as manajemen_rbac_crud
 
 engine = create_engine(str(settings.DATABASE_URL), pool_pre_ping=True)
 
@@ -35,7 +41,10 @@ def init_db(session: Session) -> None:
         select(User).where(User.email == settings.FIRST_SUPERUSER)
     ).first()
     role = session.exec(
-        select(Role).where(Role.nama == RoleEnum.ADMIN)
+        select(Role).where(Role.nama == re.ADMIN)
+    ).first()
+    manajemen_rbac = session.exec(
+        select(ManajemenRBAC).where(ManajemenRBAC.nama == mre.AKUN)
     ).first()
 
     if not user:
@@ -47,7 +56,10 @@ def init_db(session: Session) -> None:
         user = user_crud.create_user(session=session, user_create=user_in)
 
     if not role:
-        role_in = RoleCreate(nama=RoleEnum.ADMIN, is_unique=True)
+        role_in = RoleCreate(
+            nama=re.ADMIN, 
+            is_unique=True
+        )
         role = role_crud.create(session=session, role_create=role_in)
 
     if user and role:
@@ -63,3 +75,16 @@ def init_db(session: Session) -> None:
                 user_role_crud.create(session=session, user_role_in=user_role_in)
             else:
                 raise NotFoundError(entity="UserRole")
+
+    if not manajemen_rbac:
+        if type(role.id) == int:
+            manajemen_rbac_in = ManajemenRBACCreate(
+                nama=mre.AKUN, id_role=role.id, permission=[
+                    pe.CREATE, pe.READ, pe.UPDATE, pe.DELETE
+                ]
+            )
+            manajemen_rbac_crud.create(
+                session=session, manajemen_rbac_create=manajemen_rbac_in
+            )
+        else:
+            raise NotFoundError(entity="ManajemenRBAC")

@@ -58,7 +58,7 @@ class User(UserBase, table=True):
 
     items: list[Item] = Relationship(back_populates="owner", cascade_delete=True)
     repositories: list["Repository"] = Relationship(back_populates="uploaded_by")
-    user_roles: list["UserRole"] = Relationship(back_populates="user")
+    user_roles: list["UserRole"] = Relationship(back_populates="users")
 
 
 # Properties to return via API, id is always required

@@ -1,11 +1,13 @@
+from enum import StrEnum
 from typing import TYPE_CHECKING
 from sqlmodel import Field, Relationship, SQLModel
 
 if TYPE_CHECKING:
     from modules.user_role.user_role_model import UserRole
+    from modules.manajemen_rbac.manajemen_rbac_model import ManajemenRBAC
 
 
-class RoleEnum:
+class RoleEnum(StrEnum):
     ADMIN   = "ADMIN"
     KASEMA  = "KASEMA"
     SEKJ    = "SEKJ"
@@ -13,7 +15,7 @@ class RoleEnum:
     ASSEKJ2 = "ASSEKJ2"
     BPI     = "BPI"
     KOORLEG = "KOORLEG"
-    KOORYUD = "KOOYUD"
+    KOORYUD = "KOORYUD"
     KOM1    = "KOM1"
     KOM2    = "KOM2"
     KOM3    = "KOM3"
@@ -22,14 +24,15 @@ class RoleEnum:
 
 
 class RoleBase(SQLModel):
-    nama: str = Field(max_length=255)
+    nama: str = Field(max_length=45)
     is_unique: bool = False
 
 
 class Role(RoleBase, table=True):
     id: int | None = Field(default=None, primary_key=True)
 
-    user_roles: list["UserRole"] = Relationship(back_populates="role")
+    user_roles: list["UserRole"] = Relationship(back_populates="roles")
+    manajemen_rbacs: list["ManajemenRBAC"] = Relationship(back_populates="role")
 
 
 class RoleCreate(RoleBase):

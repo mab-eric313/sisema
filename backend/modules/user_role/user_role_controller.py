@@ -1,11 +1,17 @@
-from modules.models import Message
-import uuid
-from sqlmodel import func, select, Session
 from typing import Any
-from modules.user_role.user_role_model import UserRoleResponse, UserRole, UserRolesResponse, UserRoleCreate, UserRoleUpdate
-from modules.user_role import user_role_repository as crud
-from api.deps import allow_account_rbac, SessionDep, allow_admin
+import uuid
+
 from fastapi import APIRouter, Depends
+
+from modules.models import Message
+from modules.user_role.user_role_model import (
+    UserRoleResponse, UserRole, UserRolesResponse, UserRoleCreate
+)
+from modules.user_role import user_role_repository as crud
+from modules.manajemen_rbac.manajemen_rbac_model import (
+    PermissionEnum as pe, ManajemenRBACEnum as mre
+)
+from api.deps import  SessionDep, RequireManajemenAccess
 
 
 router = APIRouter(prefix="/user-role", tags=["User Role"])
@@ -13,7 +19,9 @@ router = APIRouter(prefix="/user-role", tags=["User Role"])
 @router.post(
     "/",
     operation_id="create_user_role",
-    dependencies=[Depends(allow_admin)],
+    dependencies=[Depends(RequireManajemenAccess(
+        nama_manajemen=mre.AKUN, crud_action=pe.CREATE
+    ))],
     response_model=UserRole
 )
 def create_user_role(session: SessionDep, user_role_in: UserRoleCreate) -> UserRole:
@@ -23,7 +31,9 @@ def create_user_role(session: SessionDep, user_role_in: UserRoleCreate) -> UserR
 @router.get(
     "/",
     operation_id="read_user_roles",
-    dependencies=[Depends(allow_account_rbac)],
+    dependencies=[Depends(RequireManajemenAccess(
+        nama_manajemen=mre.AKUN, crud_action=pe.READ
+    ))],
     response_model=UserRolesResponse,
 )
 def read_user_roles(session: SessionDep) -> Any:
@@ -36,7 +46,9 @@ def read_user_roles(session: SessionDep) -> Any:
 @router.get(
     "/{id}",
     operation_id="read_user_role",
-    dependencies=[Depends(allow_account_rbac)],
+    dependencies=[Depends(RequireManajemenAccess(
+        nama_manajemen=mre.AKUN, crud_action=pe.READ
+    ))],
     response_model=UserRoleResponse,
 )
 def read_user_role(session: SessionDep, id: uuid.UUID) -> Any:
@@ -46,7 +58,9 @@ def read_user_role(session: SessionDep, id: uuid.UUID) -> Any:
 @router.patch(
     "/{id}",
     operation_id="update_user_role",
-    dependencies=[Depends(allow_admin)],
+    dependencies=[Depends(RequireManajemenAccess(
+        nama_manajemen=mre.AKUN, crud_action=pe.UPDATE
+    ))],
     response_model=UserRoleResponse,
 )
 def update_user_role(
@@ -58,7 +72,9 @@ def update_user_role(
 @router.delete(
     "/{id}",
     operation_id="delete_user_role",
-    dependencies=[Depends(allow_admin)],
+    dependencies=[Depends(RequireManajemenAccess(
+        nama_manajemen=mre.AKUN, crud_action=pe.DELETE
+    ))],
 )
 def delete_user_role(*, session: SessionDep, id: uuid.UUID) -> Message:
     return crud.delete(session=session, id=id)

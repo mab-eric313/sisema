@@ -4,7 +4,9 @@ from typing import Any
 from sqlmodel import Session, select, func
 
 from modules.models import Message
-from modules.user_role.user_role_model import UserRole, UserRoleCreate, UserRolesResponse, UserRoleUpdate
+from modules.user_role.user_role_model import (
+    UserRole, UserRoleCreate, UserRolesResponse, UserRoleUpdate
+)
 
 
 def create(*, session: Session, user_role_in: UserRoleCreate) -> UserRole:

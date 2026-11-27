@@ -4,7 +4,9 @@ from typing import Any
 from fastapi import APIRouter, Depends, HTTPException
 from sqlmodel import col, delete, func, select
 
-from api.deps import CurrentUser, SessionDep, get_current_active_superuser
+from api.deps import (
+    CurrentUser, SessionDep, get_current_active_superuser, RequireManajemenAccess
+)
 from core.config import Settings
 from modules.models import Message
 from modules.auth.auth_service import (
@@ -24,6 +26,9 @@ from modules.user.user_model import (
     UserUpdateMe,
 )
 from modules.utils.utils_service import generate_new_account_email, send_email
+from modules.manajemen_rbac.manajemen_rbac_model import (
+    PermissionEnum as pe, ManajemenRBACEnum as mre
+)
 
 router = APIRouter(prefix="/user", tags=["User"])
 
@@ -52,7 +57,9 @@ def create_private_user(user_in: PrivateUserCreate, session: SessionDep) -> Any:
 @router.get(
     "/", 
     operation_id="read_users",
-    dependencies=[Depends(get_current_active_superuser)],
+    dependencies=[Depends(RequireManajemenAccess(
+        nama_manajemen=mre.AKUN, crud_action=pe.READ
+    ))],
     response_model=UsersPublic,
 )
 def read_users(session: SessionDep, skip: int = 0, limit: int = 100) -> Any:
@@ -76,7 +83,9 @@ def read_users(session: SessionDep, skip: int = 0, limit: int = 100) -> Any:
 @router.post(
     "/", 
     operation_id="create_user",
-    dependencies=[Depends(get_current_active_superuser)], 
+    dependencies=[Depends(RequireManajemenAccess(
+        nama_manajemen=mre.AKUN, crud_action=pe.CREATE
+    ))],
     response_model=UserPublic
 )
 def create_user(*, user_in: UserCreate, session: SessionDep) -> Any:
@@ -194,6 +203,9 @@ def delete_user_me(session: SessionDep, current_user: CurrentUser) -> Any:
 @router.get(
     "/{user_id}", 
     operation_id="read_user_by_id",
+    dependencies=[Depends(RequireManajemenAccess(
+        nama_manajemen=mre.AKUN, crud_action=pe.READ
+    ))],
     response_model=UserPublic
 )
 def read_user_by_id(
@@ -219,7 +231,9 @@ def read_user_by_id(
 @router.patch(
     "/{user_id}",
     operation_id="update_user",
-    dependencies=[Depends(get_current_active_superuser)],
+    dependencies=[Depends(RequireManajemenAccess(
+        nama_manajemen=mre.AKUN, crud_action=pe.UPDATE
+    ))],
     response_model=UserPublic
 )
 def update_user(
@@ -256,7 +270,9 @@ def update_user(
 @router.delete(
     "/{user_id}", 
     operation_id="delete_user",
-    dependencies=[Depends(get_current_active_superuser)]
+    dependencies=[Depends(RequireManajemenAccess(
+        nama_manajemen=mre.AKUN, crud_action=pe.DELETE
+    ))],
 )
 def delete_user(
     session: SessionDep, current_user: CurrentUser, user_id: uuid.UUID
