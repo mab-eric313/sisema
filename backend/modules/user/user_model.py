@@ -1,12 +1,11 @@
 import uuid
 from datetime import datetime
-from enum import Enum
 from typing import TYPE_CHECKING
 
 from pydantic import BaseModel, EmailStr
-from sqlalchemy import Enum as SAEnum
-from sqlmodel import Column, Field, Relationship, SQLModel
+from sqlmodel import Field, Relationship, SQLModel
 
+from modules.role.role_model import RoleResponse
 from modules.utils.utils_service import get_datetime_utc
 
 if TYPE_CHECKING:
@@ -24,6 +23,7 @@ class UserBase(SQLModel):
 
 class UserCreate(UserBase):
     password: str = Field(min_length=8, max_length=128)
+    id_role: int | None = None
 
 
 class UserRegister(SQLModel):
@@ -38,6 +38,7 @@ class UserUpdate(SQLModel):
     is_superuser: bool | None = None
     full_name: str | None = Field(default=None, max_length=255)
     password: str | None = Field(default=None, min_length=8, max_length=128)
+    id_role: int | None = None
 
 
 class UserUpdateMe(SQLModel):
@@ -56,15 +57,18 @@ class User(UserBase, table=True):
     hashed_password: str
     created_at: datetime | None = Field(default_factory=get_datetime_utc)
 
-    items: list[Item] = Relationship(back_populates="owner", cascade_delete=True)
+    items: list["Item"] = Relationship(back_populates="owner", cascade_delete=True)
     repositori_versis: list["RepositoriVersi"] = Relationship(back_populates="user")
-    user_roles: list["UserRole"] = Relationship(back_populates="users")
+    user_roles: list["UserRole"] = Relationship(
+        back_populates="users", cascade_delete=True
+    )
 
 
 # Properties to return via API, id is always required
 class UserPublic(UserBase):
     id: uuid.UUID
     created_at: datetime | None = None
+    role: RoleResponse | None = None
 
 
 class UsersPublic(SQLModel):
@@ -77,4 +81,3 @@ class PrivateUserCreate(BaseModel):
     password: str
     full_name: str
     is_verified: bool = False
-

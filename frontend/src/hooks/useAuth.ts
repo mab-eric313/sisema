@@ -48,6 +48,8 @@ const useAuth = () => {
   const loginMutation = useMutation({
     mutationFn: login,
     onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["currentUser"] })
+      queryClient.invalidateQueries({ queryKey: ["my-manajemen-rbacs"] })
       navigate({ to: "/" })
     },
     onError: handleError.bind(showErrorToast),
@@ -55,6 +57,8 @@ const useAuth = () => {
 
   const logout = () => {
     localStorage.removeItem("access_token")
+    queryClient.removeQueries({ queryKey: ["currentUser"] })
+    queryClient.removeQueries({ queryKey: ["my-manajemen-rbacs"] })
     navigate({ to: "/login" })
   }
 

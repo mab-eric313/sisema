@@ -5,6 +5,16 @@ export type ClientOptions = {
 };
 
 /**
+ * Body_create_repositori
+ */
+export type Body_create_repositori = RepositoriForm & {
+    /**
+     * File
+     */
+    file: Blob | File;
+};
+
+/**
  * Body_login_access_token
  */
 export type Body_login_access_token = {
@@ -32,6 +42,16 @@ export type Body_login_access_token = {
      * Client Secret
      */
     client_secret?: string | null;
+};
+
+/**
+ * Body_update_repositori
+ */
+export type Body_update_repositori = RepositoriFormUpdate & {
+    /**
+     * File
+     */
+    file?: Blob | File | null;
 };
 
 /**
@@ -113,6 +133,81 @@ export type ItemsPublic = {
 };
 
 /**
+ * ManajemenRBACCreate
+ */
+export type ManajemenRBACCreate = {
+    nama: ManajemenRBACEnum;
+    /**
+     * Id Role
+     */
+    id_role: number;
+    /**
+     * Permission
+     */
+    permission?: Array<PermissionEnum>;
+};
+
+/**
+ * ManajemenRBACEnum
+ */
+export type ManajemenRBACEnum = 'AKUN' | 'PROGRAM_KERJA' | 'REPOSITORI_DOKUMEN' | 'KEUANGAN' | 'EVALUASI' | 'PENGAWASAN' | 'ASPIRASI' | 'PERSIDANGAN';
+
+/**
+ * ManajemenRBACResponse
+ */
+export type ManajemenRBACResponse = {
+    /**
+     * Nama
+     */
+    nama: string;
+    /**
+     * Id Role
+     */
+    id_role: number;
+    /**
+     * Permission
+     */
+    permission?: Array<PermissionEnum>;
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Role Nama
+     */
+    role_nama?: string | null;
+};
+
+/**
+ * ManajemenRBACResponses
+ */
+export type ManajemenRBACResponses = {
+    /**
+     * Data
+     */
+    data: Array<ManajemenRBACResponse>;
+    /**
+     * Count
+     */
+    count: number;
+};
+
+/**
+ * ManajemenRBACUpdate
+ */
+export type ManajemenRBACUpdate = {
+    nama?: ManajemenRBACEnum | null;
+    /**
+     * Id Role
+     */
+    id_role?: number | null;
+    /**
+     * Permission
+     */
+    permission?: Array<PermissionEnum> | null;
+};
+
+/**
  * Message
  */
 export type Message = {
@@ -137,6 +232,11 @@ export type NewPassword = {
 };
 
 /**
+ * PermissionEnum
+ */
+export type PermissionEnum = 'CREATE' | 'READ' | 'UPDATE' | 'DELETE';
+
+/**
  * PrivateUserCreate
  */
 export type PrivateUserCreate = {
@@ -156,6 +256,176 @@ export type PrivateUserCreate = {
      * Is Verified
      */
     is_verified?: boolean;
+};
+
+/**
+ * RepositoriForm
+ */
+export type RepositoriForm = {
+    /**
+     * Nama Dokumen
+     */
+    nama_dokumen: string;
+    /**
+     * Jenis Dokumen
+     */
+    jenis_dokumen: string;
+    /**
+     * Nama File
+     */
+    nama_file: string;
+    /**
+     * Versi
+     */
+    versi: number;
+};
+
+/**
+ * RepositoriFormResponse
+ */
+export type RepositoriFormResponse = {
+    /**
+     * Nama Dokumen
+     */
+    nama_dokumen: string;
+    /**
+     * Jenis Dokumen
+     */
+    jenis_dokumen: string;
+    /**
+     * Nama File
+     */
+    nama_file: string;
+    /**
+     * Versi
+     */
+    versi: number;
+    /**
+     * Link File
+     */
+    link_file: string;
+    /**
+     * Id Uploaded By
+     */
+    id_uploaded_by: string;
+};
+
+/**
+ * RepositoriFormUpdate
+ */
+export type RepositoriFormUpdate = {
+    /**
+     * Nama Dokumen
+     */
+    nama_dokumen?: string | null;
+    /**
+     * Jenis Dokumen
+     */
+    jenis_dokumen?: string | null;
+    /**
+     * Nama File
+     */
+    nama_file?: string | null;
+    /**
+     * Versi
+     */
+    versi?: number | null;
+};
+
+/**
+ * RepositoriResponse
+ */
+export type RepositoriResponse = {
+    /**
+     * Nama Dokumen
+     */
+    nama_dokumen: string;
+    /**
+     * Jenis Dokumen
+     */
+    jenis_dokumen: string;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Created At
+     */
+    created_at: string;
+};
+
+/**
+ * RepositoriResponses
+ */
+export type RepositoriResponses = {
+    /**
+     * Data
+     */
+    data: Array<RepositoriResponse>;
+    /**
+     * Count
+     */
+    count: number;
+};
+
+/**
+ * RoleCreate
+ */
+export type RoleCreate = {
+    /**
+     * Nama
+     */
+    nama: string;
+    /**
+     * Is Unique
+     */
+    is_unique?: boolean;
+};
+
+/**
+ * RoleResponse
+ */
+export type RoleResponse = {
+    /**
+     * Nama
+     */
+    nama: string;
+    /**
+     * Is Unique
+     */
+    is_unique?: boolean;
+    /**
+     * Id
+     */
+    id: number;
+};
+
+/**
+ * RoleUpdate
+ */
+export type RoleUpdate = {
+    /**
+     * Nama
+     */
+    nama?: string | null;
+    /**
+     * Is Unique
+     */
+    is_unique?: boolean | null;
+};
+
+/**
+ * RolesResponse
+ */
+export type RolesResponse = {
+    /**
+     * Data
+     */
+    data: Array<RoleResponse>;
+    /**
+     * Count
+     */
+    count: number;
 };
 
 /**
@@ -195,6 +465,10 @@ export type UserCreate = {
      */
     email: string;
     /**
+     * Full Name
+     */
+    full_name?: string | null;
+    /**
      * Is Active
      */
     is_active?: boolean;
@@ -203,13 +477,13 @@ export type UserCreate = {
      */
     is_superuser?: boolean;
     /**
-     * Full Name
-     */
-    full_name?: string | null;
-    /**
      * Password
      */
     password: string;
+    /**
+     * Id Role
+     */
+    id_role?: number | null;
 };
 
 /**
@@ -221,6 +495,10 @@ export type UserPublic = {
      */
     email: string;
     /**
+     * Full Name
+     */
+    full_name?: string | null;
+    /**
      * Is Active
      */
     is_active?: boolean;
@@ -229,10 +507,6 @@ export type UserPublic = {
      */
     is_superuser?: boolean;
     /**
-     * Full Name
-     */
-    full_name?: string | null;
-    /**
      * Id
      */
     id: string;
@@ -240,6 +514,7 @@ export type UserPublic = {
      * Created At
      */
     created_at?: string | null;
+    role?: RoleResponse | null;
 };
 
 /**
@@ -258,6 +533,84 @@ export type UserRegister = {
      * Full Name
      */
     full_name?: string | null;
+};
+
+/**
+ * UserRole
+ */
+export type UserRole = {
+    /**
+     * Id User
+     */
+    id_user: string;
+    /**
+     * Id Role
+     */
+    id_role: number;
+    /**
+     * Id
+     */
+    id?: string;
+};
+
+/**
+ * UserRoleCreate
+ */
+export type UserRoleCreate = {
+    /**
+     * Id User
+     */
+    id_user: string;
+    /**
+     * Id Role
+     */
+    id_role: number;
+};
+
+/**
+ * UserRoleResponse
+ */
+export type UserRoleResponse = {
+    /**
+     * Id User
+     */
+    id_user: string;
+    /**
+     * Id Role
+     */
+    id_role: number;
+    /**
+     * Id
+     */
+    id?: string;
+};
+
+/**
+ * UserRoleUpdate
+ */
+export type UserRoleUpdate = {
+    /**
+     * Id User
+     */
+    id_user?: string | null;
+    /**
+     * Id Role
+     */
+    id_role?: number | null;
+};
+
+/**
+ * UserRolesResponse
+ */
+export type UserRolesResponse = {
+    /**
+     * Data
+     */
+    data: Array<UserRoleResponse>;
+    /**
+     * Count
+     */
+    count: number;
 };
 
 /**
@@ -284,6 +637,10 @@ export type UserUpdate = {
      * Password
      */
     password?: string | null;
+    /**
+     * Id Role
+     */
+    id_role?: number | null;
 };
 
 /**
@@ -656,6 +1013,467 @@ export type updateItemResponses = {
 
 export type updateItemResponse = updateItemResponses[keyof updateItemResponses];
 
+export type readManajemenRbacsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Id Role
+         */
+        id_role?: number | null;
+        /**
+         * Nama
+         */
+        nama?: ManajemenRBACEnum | null;
+        /**
+         * Skip
+         */
+        skip?: number;
+        /**
+         * Limit
+         */
+        limit?: number;
+    };
+    url: '/api/v1/manajemen-rbac/';
+};
+
+export type readManajemenRbacsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type readManajemenRbacsError = readManajemenRbacsErrors[keyof readManajemenRbacsErrors];
+
+export type readManajemenRbacsResponses = {
+    /**
+     * Successful Response
+     */
+    200: ManajemenRBACResponses;
+};
+
+export type readManajemenRbacsResponse = readManajemenRbacsResponses[keyof readManajemenRbacsResponses];
+
+export type createManajemenRbacData = {
+    body: ManajemenRBACCreate;
+    path?: never;
+    query?: never;
+    url: '/api/v1/manajemen-rbac/';
+};
+
+export type createManajemenRbacErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type createManajemenRbacError = createManajemenRbacErrors[keyof createManajemenRbacErrors];
+
+export type createManajemenRbacResponses = {
+    /**
+     * Successful Response
+     */
+    200: ManajemenRBACResponse;
+};
+
+export type createManajemenRbacResponse = createManajemenRbacResponses[keyof createManajemenRbacResponses];
+
+export type readMyManajemenRbacsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/manajemen-rbac/me';
+};
+
+export type readMyManajemenRbacsResponses = {
+    /**
+     * Successful Response
+     */
+    200: ManajemenRBACResponses;
+};
+
+export type readMyManajemenRbacsResponse = readMyManajemenRbacsResponses[keyof readMyManajemenRbacsResponses];
+
+export type deleteManajemenRbacData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: number;
+    };
+    query?: never;
+    url: '/api/v1/manajemen-rbac/{id}';
+};
+
+export type deleteManajemenRbacErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type deleteManajemenRbacError = deleteManajemenRbacErrors[keyof deleteManajemenRbacErrors];
+
+export type deleteManajemenRbacResponses = {
+    /**
+     * Successful Response
+     */
+    200: Message;
+};
+
+export type deleteManajemenRbacResponse = deleteManajemenRbacResponses[keyof deleteManajemenRbacResponses];
+
+export type readManajemenRbacData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: number;
+    };
+    query?: never;
+    url: '/api/v1/manajemen-rbac/{id}';
+};
+
+export type readManajemenRbacErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type readManajemenRbacError = readManajemenRbacErrors[keyof readManajemenRbacErrors];
+
+export type readManajemenRbacResponses = {
+    /**
+     * Successful Response
+     */
+    200: ManajemenRBACResponse;
+};
+
+export type readManajemenRbacResponse = readManajemenRbacResponses[keyof readManajemenRbacResponses];
+
+export type updateManajemenRbacData = {
+    body: ManajemenRBACUpdate;
+    path: {
+        /**
+         * Id
+         */
+        id: number;
+    };
+    query?: never;
+    url: '/api/v1/manajemen-rbac/{id}';
+};
+
+export type updateManajemenRbacErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type updateManajemenRbacError = updateManajemenRbacErrors[keyof updateManajemenRbacErrors];
+
+export type updateManajemenRbacResponses = {
+    /**
+     * Successful Response
+     */
+    200: ManajemenRBACResponse;
+};
+
+export type updateManajemenRbacResponse = updateManajemenRbacResponses[keyof updateManajemenRbacResponses];
+
+export type readRepositoriesData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/repositori/';
+};
+
+export type readRepositoriesResponses = {
+    /**
+     * Successful Response
+     */
+    200: RepositoriResponses;
+};
+
+export type readRepositoriesResponse = readRepositoriesResponses[keyof readRepositoriesResponses];
+
+export type createRepositoriData = {
+    body: Body_create_repositori;
+    path?: never;
+    query?: {
+        /**
+         * Folder
+         */
+        folder?: string;
+    };
+    url: '/api/v1/repositori/';
+};
+
+export type createRepositoriErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type createRepositoriError = createRepositoriErrors[keyof createRepositoriErrors];
+
+export type createRepositoriResponses = {
+    /**
+     * Successful Response
+     */
+    200: RepositoriFormResponse;
+};
+
+export type createRepositoriResponse = createRepositoriResponses[keyof createRepositoriResponses];
+
+export type deleteRepositoriData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/repositori/{id}';
+};
+
+export type deleteRepositoriErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type deleteRepositoriError = deleteRepositoriErrors[keyof deleteRepositoriErrors];
+
+export type deleteRepositoriResponses = {
+    /**
+     * Successful Response
+     */
+    200: unknown;
+};
+
+export type readRepositoriData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/repositori/{id}';
+};
+
+export type readRepositoriErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type readRepositoriError = readRepositoriErrors[keyof readRepositoriErrors];
+
+export type readRepositoriResponses = {
+    /**
+     * Successful Response
+     */
+    200: RepositoriFormResponse;
+};
+
+export type readRepositoriResponse = readRepositoriResponses[keyof readRepositoriResponses];
+
+export type updateRepositoriData = {
+    body: Body_update_repositori;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: {
+        /**
+         * Folder
+         */
+        folder?: string;
+    };
+    url: '/api/v1/repositori/{id}';
+};
+
+export type updateRepositoriErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type updateRepositoriError = updateRepositoriErrors[keyof updateRepositoriErrors];
+
+export type updateRepositoriResponses = {
+    /**
+     * Successful Response
+     */
+    200: RepositoriFormResponse;
+};
+
+export type updateRepositoriResponse = updateRepositoriResponses[keyof updateRepositoriResponses];
+
+export type readRolesData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Skip
+         */
+        skip?: number;
+        /**
+         * Limit
+         */
+        limit?: number;
+    };
+    url: '/api/v1/role/';
+};
+
+export type readRolesErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type readRolesError = readRolesErrors[keyof readRolesErrors];
+
+export type readRolesResponses = {
+    /**
+     * Successful Response
+     */
+    200: RolesResponse;
+};
+
+export type readRolesResponse = readRolesResponses[keyof readRolesResponses];
+
+export type createRoleData = {
+    body: RoleCreate;
+    path?: never;
+    query?: never;
+    url: '/api/v1/role/';
+};
+
+export type createRoleErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type createRoleError = createRoleErrors[keyof createRoleErrors];
+
+export type createRoleResponses = {
+    /**
+     * Successful Response
+     */
+    200: RoleResponse;
+};
+
+export type createRoleResponse = createRoleResponses[keyof createRoleResponses];
+
+export type deleteRoleData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: number;
+    };
+    query?: never;
+    url: '/api/v1/role/{id}';
+};
+
+export type deleteRoleErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type deleteRoleError = deleteRoleErrors[keyof deleteRoleErrors];
+
+export type deleteRoleResponses = {
+    /**
+     * Successful Response
+     */
+    200: Message;
+};
+
+export type deleteRoleResponse = deleteRoleResponses[keyof deleteRoleResponses];
+
+export type readRoleData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: number;
+    };
+    query?: never;
+    url: '/api/v1/role/{id}';
+};
+
+export type readRoleErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type readRoleError = readRoleErrors[keyof readRoleErrors];
+
+export type readRoleResponses = {
+    /**
+     * Successful Response
+     */
+    200: RoleResponse;
+};
+
+export type readRoleResponse = readRoleResponses[keyof readRoleResponses];
+
+export type updateRoleData = {
+    body: RoleUpdate;
+    path: {
+        /**
+         * Id
+         */
+        id: number;
+    };
+    query?: never;
+    url: '/api/v1/role/{id}';
+};
+
+export type updateRoleErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type updateRoleError = updateRoleErrors[keyof updateRoleErrors];
+
+export type updateRoleResponses = {
+    /**
+     * Successful Response
+     */
+    200: RoleResponse;
+};
+
+export type updateRoleResponse = updateRoleResponses[keyof updateRoleResponses];
+
 export type createPrivateUserData = {
     body: PrivateUserCreate;
     path?: never;
@@ -911,6 +1729,137 @@ export type updateUserResponses = {
 };
 
 export type updateUserResponse = updateUserResponses[keyof updateUserResponses];
+
+export type readUserRolesData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/user-role/';
+};
+
+export type readUserRolesResponses = {
+    /**
+     * Successful Response
+     */
+    200: UserRolesResponse;
+};
+
+export type readUserRolesResponse = readUserRolesResponses[keyof readUserRolesResponses];
+
+export type createUserRoleData = {
+    body: UserRoleCreate;
+    path?: never;
+    query?: never;
+    url: '/api/v1/user-role/';
+};
+
+export type createUserRoleErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type createUserRoleError = createUserRoleErrors[keyof createUserRoleErrors];
+
+export type createUserRoleResponses = {
+    /**
+     * Successful Response
+     */
+    200: UserRole;
+};
+
+export type createUserRoleResponse = createUserRoleResponses[keyof createUserRoleResponses];
+
+export type deleteUserRoleData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/user-role/{id}';
+};
+
+export type deleteUserRoleErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type deleteUserRoleError = deleteUserRoleErrors[keyof deleteUserRoleErrors];
+
+export type deleteUserRoleResponses = {
+    /**
+     * Successful Response
+     */
+    200: Message;
+};
+
+export type deleteUserRoleResponse = deleteUserRoleResponses[keyof deleteUserRoleResponses];
+
+export type readUserRoleData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/user-role/{id}';
+};
+
+export type readUserRoleErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type readUserRoleError = readUserRoleErrors[keyof readUserRoleErrors];
+
+export type readUserRoleResponses = {
+    /**
+     * Successful Response
+     */
+    200: UserRoleResponse;
+};
+
+export type readUserRoleResponse = readUserRoleResponses[keyof readUserRoleResponses];
+
+export type updateUserRoleData = {
+    body: UserRoleUpdate;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/user-role/{id}';
+};
+
+export type updateUserRoleErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type updateUserRoleError = updateUserRoleErrors[keyof updateUserRoleErrors];
+
+export type updateUserRoleResponses = {
+    /**
+     * Successful Response
+     */
+    200: UserRoleResponse;
+};
+
+export type updateUserRoleResponse = updateUserRoleResponses[keyof updateUserRoleResponses];
 
 export type testEmailData = {
     body?: never;

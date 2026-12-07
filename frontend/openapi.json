@@ -386,6 +386,606 @@
         }
       }
     },
+    "/api/v1/manajemen-rbac/": {
+      "get": {
+        "tags": ["Manajemen RBAC"],
+        "summary": "Read Manajemen Rbacs",
+        "description": "Retrieve RBAC rules",
+        "operationId": "read_manajemen_rbacs",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "id_role",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "integer" }, { "type": "null" }],
+              "title": "Id Role"
+            }
+          },
+          {
+            "name": "nama",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                { "$ref": "#/components/schemas/ManajemenRBACEnum" },
+                { "type": "null" }
+              ],
+              "title": "Nama"
+            }
+          },
+          {
+            "name": "skip",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "default": 0, "title": "Skip" }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "default": 200, "title": "Limit" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ManajemenRBACResponses"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Manajemen RBAC"],
+        "summary": "Create Manajemen Rbac",
+        "description": "Create new RBAC rule",
+        "operationId": "create_manajemen_rbac",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ManajemenRBACCreate" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ManajemenRBACResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/manajemen-rbac/me": {
+      "get": {
+        "tags": ["Manajemen RBAC"],
+        "summary": "Read My Manajemen Rbacs",
+        "description": "Retrieve RBAC permissions for the current authenticated user's role",
+        "operationId": "read_my_manajemen_rbacs",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ManajemenRBACResponses"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "OAuth2PasswordBearer": [] }]
+      }
+    },
+    "/api/v1/manajemen-rbac/{id}": {
+      "get": {
+        "tags": ["Manajemen RBAC"],
+        "summary": "Read Manajemen Rbac",
+        "description": "Get RBAC rule by id",
+        "operationId": "read_manajemen_rbac",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "title": "Id" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ManajemenRBACResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": ["Manajemen RBAC"],
+        "summary": "Update Manajemen Rbac",
+        "description": "Update an RBAC rule",
+        "operationId": "update_manajemen_rbac",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "title": "Id" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ManajemenRBACUpdate" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ManajemenRBACResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["Manajemen RBAC"],
+        "summary": "Delete Manajemen Rbac",
+        "description": "Delete an RBAC rule",
+        "operationId": "delete_manajemen_rbac",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "title": "Id" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Message" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/repositori/": {
+      "post": {
+        "tags": ["Repositori"],
+        "summary": "Create Repositori",
+        "operationId": "create_repositori",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "folder",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "dokumen",
+              "title": "Folder"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_create_repositori"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RepositoriFormResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": ["Repositori"],
+        "summary": "Read Repositories",
+        "operationId": "read_repositories",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/RepositoriResponses" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/repositori/{id}": {
+      "get": {
+        "tags": ["Repositori"],
+        "summary": "Read Repositori",
+        "operationId": "read_repositori",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Id" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RepositoriFormResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": ["Repositori"],
+        "summary": "Update Repositori",
+        "operationId": "update_repositori",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Id" }
+          },
+          {
+            "name": "folder",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "dokumen",
+              "title": "Folder"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_update_repositori"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RepositoriFormResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["Repositori"],
+        "summary": "Delete Repositori",
+        "operationId": "delete_repositori",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Id" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": { "application/json": { "schema": {} } }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/role/": {
+      "get": {
+        "tags": ["Role"],
+        "summary": "Read Roles",
+        "description": "Retrieve roles",
+        "operationId": "read_roles",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "skip",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "default": 0, "title": "Skip" }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "default": 100, "title": "Limit" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/RolesResponse" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Role"],
+        "summary": "Create Role",
+        "description": "Create new role",
+        "operationId": "create_role",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/RoleCreate" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/RoleResponse" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/role/{id}": {
+      "get": {
+        "tags": ["Role"],
+        "summary": "Read Role",
+        "description": "Get role by id",
+        "operationId": "read_role",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "title": "Id" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/RoleResponse" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": ["Role"],
+        "summary": "Update Role",
+        "description": "Update a role",
+        "operationId": "update_role",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "title": "Id" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/RoleUpdate" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/RoleResponse" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["Role"],
+        "summary": "Delete Role",
+        "description": "Delete a role",
+        "operationId": "delete_role",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer", "title": "Id" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Message" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/user/private-user/": {
       "post": {
         "tags": ["User"],
@@ -707,6 +1307,163 @@
         }
       }
     },
+    "/api/v1/user-role/": {
+      "get": {
+        "tags": ["User Role"],
+        "summary": "Read User Roles",
+        "description": "Retrieve user roles",
+        "operationId": "read_user_roles",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/UserRolesResponse" }
+              }
+            }
+          }
+        },
+        "security": [{ "OAuth2PasswordBearer": [] }]
+      },
+      "post": {
+        "tags": ["User Role"],
+        "summary": "Create User Role",
+        "operationId": "create_user_role",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/UserRoleCreate" }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/UserRole" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        },
+        "security": [{ "OAuth2PasswordBearer": [] }]
+      }
+    },
+    "/api/v1/user-role/{id}": {
+      "get": {
+        "tags": ["User Role"],
+        "summary": "Read User Role",
+        "operationId": "read_user_role",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Id" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/UserRoleResponse" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": ["User Role"],
+        "summary": "Update User Role",
+        "operationId": "update_user_role",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Id" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/UserRoleUpdate" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/UserRoleResponse" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["User Role"],
+        "summary": "Delete User Role",
+        "operationId": "delete_user_role",
+        "security": [{ "OAuth2PasswordBearer": [] }],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Id" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Message" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/utils/test-email": {
       "post": {
         "tags": ["Utils"],
@@ -765,6 +1522,19 @@
   },
   "components": {
     "schemas": {
+      "Body_create_repositori": {
+        "allOf": [{ "$ref": "#/components/schemas/RepositoriForm" }],
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": ["file"],
+        "title": "Body_create_repositori"
+      },
       "Body_login_access_token": {
         "properties": {
           "grant_type": {
@@ -794,6 +1564,23 @@
         "type": "object",
         "required": ["username", "password"],
         "title": "Body_login_access_token"
+      },
+      "Body_update_repositori": {
+        "allOf": [{ "$ref": "#/components/schemas/RepositoriFormUpdate" }],
+        "properties": {
+          "file": {
+            "anyOf": [
+              {
+                "type": "string",
+                "contentMediaType": "application/octet-stream"
+              },
+              { "type": "null" }
+            ],
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "title": "Body_update_repositori"
       },
       "HTTPValidationError": {
         "properties": {
@@ -892,6 +1679,92 @@
         "required": ["data", "count"],
         "title": "ItemsPublic"
       },
+      "ManajemenRBACCreate": {
+        "properties": {
+          "nama": { "$ref": "#/components/schemas/ManajemenRBACEnum" },
+          "id_role": { "type": "integer", "title": "Id Role" },
+          "permission": {
+            "items": { "$ref": "#/components/schemas/PermissionEnum" },
+            "type": "array",
+            "title": "Permission"
+          }
+        },
+        "type": "object",
+        "required": ["nama", "id_role"],
+        "title": "ManajemenRBACCreate"
+      },
+      "ManajemenRBACEnum": {
+        "type": "string",
+        "enum": [
+          "AKUN",
+          "PROGRAM_KERJA",
+          "REPOSITORI_DOKUMEN",
+          "KEUANGAN",
+          "EVALUASI",
+          "PENGAWASAN",
+          "ASPIRASI",
+          "PERSIDANGAN"
+        ],
+        "title": "ManajemenRBACEnum"
+      },
+      "ManajemenRBACResponse": {
+        "properties": {
+          "nama": { "type": "string", "maxLength": 45, "title": "Nama" },
+          "id_role": { "type": "integer", "title": "Id Role" },
+          "permission": {
+            "items": { "$ref": "#/components/schemas/PermissionEnum" },
+            "type": "array",
+            "title": "Permission"
+          },
+          "id": { "type": "integer", "title": "Id" },
+          "role_nama": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Role Nama"
+          }
+        },
+        "type": "object",
+        "required": ["nama", "id_role", "id"],
+        "title": "ManajemenRBACResponse"
+      },
+      "ManajemenRBACResponses": {
+        "properties": {
+          "data": {
+            "items": { "$ref": "#/components/schemas/ManajemenRBACResponse" },
+            "type": "array",
+            "title": "Data"
+          },
+          "count": { "type": "integer", "title": "Count" }
+        },
+        "type": "object",
+        "required": ["data", "count"],
+        "title": "ManajemenRBACResponses"
+      },
+      "ManajemenRBACUpdate": {
+        "properties": {
+          "nama": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/ManajemenRBACEnum" },
+              { "type": "null" }
+            ]
+          },
+          "id_role": {
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
+            "title": "Id Role"
+          },
+          "permission": {
+            "anyOf": [
+              {
+                "items": { "$ref": "#/components/schemas/PermissionEnum" },
+                "type": "array"
+              },
+              { "type": "null" }
+            ],
+            "title": "Permission"
+          }
+        },
+        "type": "object",
+        "title": "ManajemenRBACUpdate"
+      },
       "Message": {
         "properties": { "message": { "type": "string", "title": "Message" } },
         "type": "object",
@@ -912,6 +1785,11 @@
         "required": ["token", "new_password"],
         "title": "NewPassword"
       },
+      "PermissionEnum": {
+        "type": "string",
+        "enum": ["CREATE", "READ", "UPDATE", "DELETE"],
+        "title": "PermissionEnum"
+      },
       "PrivateUserCreate": {
         "properties": {
           "email": { "type": "string", "title": "Email" },
@@ -926,6 +1804,166 @@
         "type": "object",
         "required": ["email", "password", "full_name"],
         "title": "PrivateUserCreate"
+      },
+      "RepositoriForm": {
+        "properties": {
+          "nama_dokumen": { "type": "string", "title": "Nama Dokumen" },
+          "jenis_dokumen": { "type": "string", "title": "Jenis Dokumen" },
+          "nama_file": { "type": "string", "title": "Nama File" },
+          "versi": { "type": "integer", "title": "Versi" }
+        },
+        "type": "object",
+        "required": ["nama_dokumen", "jenis_dokumen", "nama_file", "versi"],
+        "title": "RepositoriForm"
+      },
+      "RepositoriFormResponse": {
+        "properties": {
+          "nama_dokumen": { "type": "string", "title": "Nama Dokumen" },
+          "jenis_dokumen": { "type": "string", "title": "Jenis Dokumen" },
+          "nama_file": { "type": "string", "title": "Nama File" },
+          "versi": { "type": "integer", "title": "Versi" },
+          "link_file": { "type": "string", "title": "Link File" },
+          "id_uploaded_by": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id Uploaded By"
+          }
+        },
+        "type": "object",
+        "required": [
+          "nama_dokumen",
+          "jenis_dokumen",
+          "nama_file",
+          "versi",
+          "link_file",
+          "id_uploaded_by"
+        ],
+        "title": "RepositoriFormResponse"
+      },
+      "RepositoriFormUpdate": {
+        "properties": {
+          "nama_dokumen": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Nama Dokumen"
+          },
+          "jenis_dokumen": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Jenis Dokumen"
+          },
+          "nama_file": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Nama File"
+          },
+          "versi": {
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
+            "title": "Versi"
+          }
+        },
+        "type": "object",
+        "title": "RepositoriFormUpdate"
+      },
+      "RepositoriResponse": {
+        "properties": {
+          "nama_dokumen": {
+            "type": "string",
+            "maxLength": 255,
+            "title": "Nama Dokumen"
+          },
+          "jenis_dokumen": {
+            "type": "string",
+            "maxLength": 255,
+            "title": "Jenis Dokumen"
+          },
+          "id": { "type": "string", "format": "uuid", "title": "Id" },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": ["nama_dokumen", "jenis_dokumen", "id", "created_at"],
+        "title": "RepositoriResponse"
+      },
+      "RepositoriResponses": {
+        "properties": {
+          "data": {
+            "items": { "$ref": "#/components/schemas/RepositoriResponse" },
+            "type": "array",
+            "title": "Data"
+          },
+          "count": { "type": "integer", "title": "Count" }
+        },
+        "type": "object",
+        "required": ["data", "count"],
+        "title": "RepositoriResponses"
+      },
+      "RoleCreate": {
+        "properties": {
+          "nama": {
+            "type": "string",
+            "maxLength": 45,
+            "minLength": 1,
+            "title": "Nama"
+          },
+          "is_unique": {
+            "type": "boolean",
+            "title": "Is Unique",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": ["nama"],
+        "title": "RoleCreate"
+      },
+      "RoleResponse": {
+        "properties": {
+          "nama": {
+            "type": "string",
+            "maxLength": 45,
+            "minLength": 1,
+            "title": "Nama"
+          },
+          "is_unique": {
+            "type": "boolean",
+            "title": "Is Unique",
+            "default": false
+          },
+          "id": { "type": "integer", "title": "Id" }
+        },
+        "type": "object",
+        "required": ["nama", "id"],
+        "title": "RoleResponse"
+      },
+      "RoleUpdate": {
+        "properties": {
+          "nama": {
+            "anyOf": [
+              { "type": "string", "maxLength": 45, "minLength": 1 },
+              { "type": "null" }
+            ],
+            "title": "Nama"
+          },
+          "is_unique": {
+            "anyOf": [{ "type": "boolean" }, { "type": "null" }],
+            "title": "Is Unique"
+          }
+        },
+        "type": "object",
+        "title": "RoleUpdate"
+      },
+      "RolesResponse": {
+        "properties": {
+          "data": {
+            "items": { "$ref": "#/components/schemas/RoleResponse" },
+            "type": "array",
+            "title": "Data"
+          },
+          "count": { "type": "integer", "title": "Count" }
+        },
+        "type": "object",
+        "required": ["data", "count"],
+        "title": "RolesResponse"
       },
       "Token": {
         "properties": {
@@ -967,6 +2005,13 @@
             "format": "email",
             "title": "Email"
           },
+          "full_name": {
+            "anyOf": [
+              { "type": "string", "maxLength": 255 },
+              { "type": "null" }
+            ],
+            "title": "Full Name"
+          },
           "is_active": {
             "type": "boolean",
             "title": "Is Active",
@@ -977,18 +2022,15 @@
             "title": "Is Superuser",
             "default": false
           },
-          "full_name": {
-            "anyOf": [
-              { "type": "string", "maxLength": 255 },
-              { "type": "null" }
-            ],
-            "title": "Full Name"
-          },
           "password": {
             "type": "string",
             "maxLength": 128,
             "minLength": 8,
             "title": "Password"
+          },
+          "id_role": {
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
+            "title": "Id Role"
           }
         },
         "type": "object",
@@ -1003,6 +2045,13 @@
             "format": "email",
             "title": "Email"
           },
+          "full_name": {
+            "anyOf": [
+              { "type": "string", "maxLength": 255 },
+              { "type": "null" }
+            ],
+            "title": "Full Name"
+          },
           "is_active": {
             "type": "boolean",
             "title": "Is Active",
@@ -1013,13 +2062,6 @@
             "title": "Is Superuser",
             "default": false
           },
-          "full_name": {
-            "anyOf": [
-              { "type": "string", "maxLength": 255 },
-              { "type": "null" }
-            ],
-            "title": "Full Name"
-          },
           "id": { "type": "string", "format": "uuid", "title": "Id" },
           "created_at": {
             "anyOf": [
@@ -1027,6 +2069,12 @@
               { "type": "null" }
             ],
             "title": "Created At"
+          },
+          "role": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/RoleResponse" },
+              { "type": "null" }
+            ]
           }
         },
         "type": "object",
@@ -1059,6 +2107,65 @@
         "required": ["email", "password"],
         "title": "UserRegister"
       },
+      "UserRole": {
+        "properties": {
+          "id_user": { "type": "string", "format": "uuid", "title": "Id User" },
+          "id_role": { "type": "integer", "title": "Id Role" },
+          "id": { "type": "string", "format": "uuid", "title": "Id" }
+        },
+        "type": "object",
+        "required": ["id_user", "id_role"],
+        "title": "UserRole"
+      },
+      "UserRoleCreate": {
+        "properties": {
+          "id_user": { "type": "string", "format": "uuid", "title": "Id User" },
+          "id_role": { "type": "integer", "title": "Id Role" }
+        },
+        "type": "object",
+        "required": ["id_user", "id_role"],
+        "title": "UserRoleCreate"
+      },
+      "UserRoleResponse": {
+        "properties": {
+          "id_user": { "type": "string", "format": "uuid", "title": "Id User" },
+          "id_role": { "type": "integer", "title": "Id Role" },
+          "id": { "type": "string", "format": "uuid", "title": "Id" }
+        },
+        "type": "object",
+        "required": ["id_user", "id_role"],
+        "title": "UserRoleResponse"
+      },
+      "UserRoleUpdate": {
+        "properties": {
+          "id_user": {
+            "anyOf": [
+              { "type": "string", "format": "uuid" },
+              { "type": "null" }
+            ],
+            "title": "Id User"
+          },
+          "id_role": {
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
+            "title": "Id Role"
+          }
+        },
+        "type": "object",
+        "title": "UserRoleUpdate"
+      },
+      "UserRolesResponse": {
+        "properties": {
+          "data": {
+            "items": { "$ref": "#/components/schemas/UserRoleResponse" },
+            "type": "array",
+            "title": "Data"
+          },
+          "count": { "type": "integer", "title": "Count" }
+        },
+        "type": "object",
+        "required": ["data", "count"],
+        "title": "UserRolesResponse"
+      },
       "UserUpdate": {
         "properties": {
           "email": {
@@ -1089,6 +2196,10 @@
               { "type": "null" }
             ],
             "title": "Password"
+          },
+          "id_role": {
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
+            "title": "Id Role"
           }
         },
         "type": "object",

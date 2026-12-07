@@ -3,7 +3,7 @@ import { Trash2 } from "lucide-react"
 import { useState } from "react"
 import { useForm } from "react-hook-form"
 
-import { UserService } from "@/client"
+import { type ManajemenRBACResponse, ManajemenRbacService } from "@/client"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -17,39 +17,40 @@ import {
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu"
 import { LoadingButton } from "@/components/ui/loading-button"
 import useCustomToast from "@/hooks/useCustomToast"
+import { getModuleMeta } from "@/lib/rbac"
 import { handleError } from "@/utils"
 
-interface DeleteUserProps {
-  id: string
+interface DeleteManajemenRbacProps {
+  rule: ManajemenRBACResponse
   onSuccess: () => void
 }
 
-const DeleteUser = ({ id, onSuccess }: DeleteUserProps) => {
+const DeleteManajemenRbac = ({ rule, onSuccess }: DeleteManajemenRbacProps) => {
   const [isOpen, setIsOpen] = useState(false)
   const queryClient = useQueryClient()
   const { showSuccessToast, showErrorToast } = useCustomToast()
   const { handleSubmit } = useForm()
 
-  const deleteUser = async (id: string) => {
-    await UserService.deleteUser({ path: { user_id: id } })
-  }
-
   const mutation = useMutation({
-    mutationFn: deleteUser,
+    mutationFn: (id: number) =>
+      ManajemenRbacService.deleteManajemenRbac({ path: { id } }),
     onSuccess: () => {
-      showSuccessToast("The user was deleted successfully")
+      showSuccessToast("Aturan RBAC berhasil dihapus")
       setIsOpen(false)
       onSuccess()
     },
     onError: handleError.bind(showErrorToast),
     onSettled: () => {
-      queryClient.invalidateQueries()
+      queryClient.invalidateQueries({ queryKey: ["manajemen-rbacs"] })
+      queryClient.invalidateQueries({ queryKey: ["my-manajemen-rbacs"] })
     },
   })
 
   const onSubmit = async () => {
-    mutation.mutate(id)
+    mutation.mutate(rule.id)
   }
+
+  const moduleMeta = getModuleMeta(rule.nama)
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
@@ -59,23 +60,24 @@ const DeleteUser = ({ id, onSuccess }: DeleteUserProps) => {
         onClick={() => setIsOpen(true)}
       >
         <Trash2 />
-        Delete User
+        Hapus Aturan
       </DropdownMenuItem>
       <DialogContent className="sm:max-w-md">
         <form onSubmit={handleSubmit(onSubmit)}>
           <DialogHeader>
-            <DialogTitle>Delete User</DialogTitle>
+            <DialogTitle>Hapus Aturan RBAC</DialogTitle>
             <DialogDescription>
-              All items associated with this user will also be{" "}
-              <strong>permanently deleted.</strong> Are you sure? You will not
-              be able to undo this action.
+              Anda akan menghapus hak akses role{" "}
+              <strong>{rule.role_nama ?? `#${rule.id_role}`}</strong> untuk
+              modul <strong>{moduleMeta.label}</strong>. Tindakan ini akan
+              langsung mencabut izin akses role tersebut.
             </DialogDescription>
           </DialogHeader>
 
           <DialogFooter className="mt-4">
             <DialogClose asChild>
               <Button variant="outline" disabled={mutation.isPending}>
-                Cancel
+                Batal
               </Button>
             </DialogClose>
             <LoadingButton
@@ -83,7 +85,7 @@ const DeleteUser = ({ id, onSuccess }: DeleteUserProps) => {
               type="submit"
               loading={mutation.isPending}
             >
-              Delete
+              Hapus
             </LoadingButton>
           </DialogFooter>
         </form>
@@ -92,4 +94,4 @@ const DeleteUser = ({ id, onSuccess }: DeleteUserProps) => {
   )
 }
 
-export default DeleteUser
+export default DeleteManajemenRbac

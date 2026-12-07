@@ -1,11 +1,15 @@
-from fastapi import HTTPException
 import uuid
 from typing import Any
-from sqlmodel import Session, select, func
+
+from fastapi import HTTPException
+from sqlmodel import Session, func, select
 
 from modules.models import Message
 from modules.user_role.user_role_model import (
-    UserRole, UserRoleCreate, UserRolesResponse, UserRoleUpdate
+    UserRole,
+    UserRoleCreate,
+    UserRolesResponse,
+    UserRoleUpdate,
 )
 
 
@@ -38,9 +42,10 @@ def read_one(*, session: Session, id: uuid.UUID) -> Any:
 
 
 def update(
-    *, session: Session, 
-    id: uuid.UUID, 
-    user_role_in: UserRoleUpdate, 
+    *,
+    session: Session,
+    id: uuid.UUID,
+    user_role_in: UserRoleUpdate,
 ) -> UserRole:
     user_role = read_one(session=session, id=id)
     if not user_role:

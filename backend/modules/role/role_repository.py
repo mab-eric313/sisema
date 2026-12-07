@@ -1,8 +1,13 @@
-from typing import Any
-from sqlmodel import Session, select, func
+from sqlmodel import Session, col, func, select
 
 from modules.models import Message
-from modules.role.role_model import Role, RoleCreate, RoleUpdate, RolesResponse
+from modules.role.role_model import (
+    Role,
+    RoleCreate,
+    RoleResponse,
+    RolesResponse,
+    RoleUpdate,
+)
 
 
 def create(*, session: Session, role_create: RoleCreate) -> Role:
@@ -15,22 +20,27 @@ def create(*, session: Session, role_create: RoleCreate) -> Role:
     return data
 
 
-def read_all(*, session: Session) -> RolesResponse:
+def read_all(*, session: Session, skip: int = 0, limit: int = 100) -> RolesResponse:
     count_statement = select(func.count()).select_from(Role)
     count = session.exec(count_statement).one()
-    statement = select(Role)
-    st_select_all = session.exec(statement).all()
+    statement = select(Role).order_by(col(Role.id).asc()).offset(skip).limit(limit)
+    rows = session.exec(statement).all()
 
-    roles = [Role.model_validate(role) for role in st_select_all]
+    roles = [RoleResponse.model_validate(role) for role in rows]
     return RolesResponse(data=roles, count=count)
 
 
-def read_one(*, session: Session, id: int) -> Any:
+def read_one(*, session: Session, id: int) -> Role | None:
     return session.get(Role, id)
 
 
+def get_by_nama(*, session: Session, nama: str) -> Role | None:
+    statement = select(Role).where(func.lower(Role.nama) == nama.strip().lower())
+    return session.exec(statement).first()
+
+
 def update(*, session: Session, db_role: Role, role_update: RoleUpdate) -> Role:
-    data = role_update.model_dump(exclude_unset=True)
+    data = role_update.model_dump(exclude_unset=True, exclude_none=True)
 
     db_role.sqlmodel_update(data)
 

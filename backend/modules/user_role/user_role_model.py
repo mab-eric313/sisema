@@ -1,14 +1,15 @@
 import uuid
-from sqlmodel import SQLModel, Field, Relationship
 
-from modules.user.user_model import User
+from sqlmodel import Field, Relationship, SQLModel
+
 from modules.role.role_model import Role
+from modules.user.user_model import User
 
 
 class UserRoleBase(SQLModel):
     id_user: uuid.UUID = Field(foreign_key="user.id", nullable=False)
     id_role: int = Field(foreign_key="role.id", nullable=False)
-    
+
 
 class UserRole(UserRoleBase, table=True):
     id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
@@ -22,8 +23,8 @@ class UserRoleCreate(UserRoleBase):
 
 
 class UserRoleUpdate(SQLModel):
-    id_user: uuid.UUID | None = Field(foreign_key="user.id", nullable=False)
-    id_role: int | None = Field(foreign_key="role.id", nullable=False)
+    id_user: uuid.UUID | None = None
+    id_role: int | None = None
 
 
 class UserRoleResponse(UserRoleBase):

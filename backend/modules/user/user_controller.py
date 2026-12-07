@@ -5,15 +5,23 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlmodel import col, delete, func, select
 
 from api.deps import (
-    CurrentUser, SessionDep, get_current_active_superuser, RequireManajemenAccess
+    CurrentUser,
+    RequireManajemenAccess,
+    SessionDep,
 )
 from core.config import settings
-from modules.models import Message
 from modules.auth.auth_service import (
     get_password_hash,
     verify_password,
 )
 from modules.item.item_model import Item
+from modules.manajemen_rbac.manajemen_rbac_model import (
+    ManajemenRBACEnum as mre,
+)
+from modules.manajemen_rbac.manajemen_rbac_model import (
+    PermissionEnum as pe,
+)
+from modules.models import Message
 from modules.user import user_repository as crud
 from modules.user.user_model import (
     PrivateUserCreate,
@@ -25,18 +33,16 @@ from modules.user.user_model import (
     UserUpdate,
     UserUpdateMe,
 )
+from modules.user_role.user_role_model import UserRole
 from modules.utils.utils_service import generate_new_account_email, send_email
-from modules.manajemen_rbac.manajemen_rbac_model import (
-    PermissionEnum as pe, ManajemenRBACEnum as mre
-)
 
 router = APIRouter(prefix="/user", tags=["User"])
 
 
 @router.post(
-    "/private-user/", 
+    "/private-user/",
     operation_id="create_private_user",
-    response_model=UserPublic
+    response_model=UserPublic,
 )
 def create_private_user(user_in: PrivateUserCreate, session: SessionDep) -> Any:
     """
@@ -50,16 +56,17 @@ def create_private_user(user_in: PrivateUserCreate, session: SessionDep) -> Any:
 
     session.add(user)
     session.commit()
+    session.refresh(user)
 
-    return user
+    return crud.to_user_public(user)
 
 
 @router.get(
-    "/", 
+    "/",
     operation_id="read_users",
-    dependencies=[Depends(RequireManajemenAccess(
-        nama_manajemen=mre.AKUN, crud_action=pe.READ
-    ))],
+    dependencies=[
+        Depends(RequireManajemenAccess(nama_manajemen=mre.AKUN, crud_action=pe.READ))
+    ],
     response_model=UsersPublic,
 )
 def read_users(session: SessionDep, skip: int = 0, limit: int = 100) -> Any:
@@ -70,23 +77,21 @@ def read_users(session: SessionDep, skip: int = 0, limit: int = 100) -> Any:
     count = session.exec(count_statement).one()
 
     statement = (
-        select(User)
-        .order_by(col(User.created_at).desc())
-        .offset(skip).limit(limit)
+        select(User).order_by(col(User.created_at).desc()).offset(skip).limit(limit)
     )
     users = session.exec(statement).all()
 
-    users_public = [UserPublic.model_validate(user) for user in users]
+    users_public = [crud.to_user_public(user) for user in users]
     return UsersPublic(data=users_public, count=count)
 
 
 @router.post(
-    "/", 
+    "/",
     operation_id="create_user",
-    dependencies=[Depends(RequireManajemenAccess(
-        nama_manajemen=mre.AKUN, crud_action=pe.CREATE
-    ))],
-    response_model=UserPublic
+    dependencies=[
+        Depends(RequireManajemenAccess(nama_manajemen=mre.AKUN, crud_action=pe.CREATE))
+    ],
+    response_model=UserPublic,
 )
 def create_user(*, user_in: UserCreate, session: SessionDep) -> Any:
     """
@@ -102,9 +107,9 @@ def create_user(*, user_in: UserCreate, session: SessionDep) -> Any:
     user = crud.create_user(session=session, user_create=user_in)
     if settings.emails_enabled and user_in.email:
         email_data = generate_new_account_email(
-            email_to=user_in.email, 
-            username=user_in.email, 
-            password=user_in.password
+            email_to=user_in.email,
+            username=user_in.email,
+            password=user_in.password,
         )
         send_email(
             email_to=user_in.email,
@@ -112,17 +117,17 @@ def create_user(*, user_in: UserCreate, session: SessionDep) -> Any:
             html_content=email_data.html_content,
         )
 
-    return user
+    return crud.to_user_public(user)
 
 
 @router.post(
-    "/me", 
+    "/me",
     operation_id="update_user_me",
-    response_model=UserPublic
+    response_model=UserPublic,
 )
 def update_user_me(
     *, session: SessionDep, user_in: UserUpdateMe, current_user: CurrentUser
-):
+) -> Any:
     """
     Update own user
     """
@@ -140,11 +145,13 @@ def update_user_me(
     session.commit()
     session.refresh(current_user)
 
+    return crud.to_user_public(current_user)
+
 
 @router.patch(
-    "/me/password", 
+    "/me/password",
     operation_id="update_password_me",
-    response_model=Message
+    response_model=Message,
 )
 def update_password_me(
     *, session: SessionDep, body: UpdatePassword, current_user: CurrentUser
@@ -170,21 +177,21 @@ def update_password_me(
 
 
 @router.get(
-    "/me", 
+    "/me",
     operation_id="read_user_me",
-    response_model=UserPublic
+    response_model=UserPublic,
 )
 def read_user_me(current_user: CurrentUser) -> Any:
     """
     Get current user
     """
-    return current_user
+    return crud.to_user_public(current_user)
 
 
 @router.delete(
-    "/me", 
+    "/me",
     operation_id="delete_user_me",
-    response_model=Message
+    response_model=Message,
 )
 def delete_user_me(session: SessionDep, current_user: CurrentUser) -> Any:
     """
@@ -195,52 +202,44 @@ def delete_user_me(session: SessionDep, current_user: CurrentUser) -> Any:
             status_code=403, detail="Super users are not allowed to delete themselves"
         )
 
+    session.exec(delete(UserRole).where(col(UserRole.id_user) == current_user.id))
     session.delete(current_user)
     session.commit()
     return Message(message="User deleted successfully")
 
 
 @router.get(
-    "/{user_id}", 
+    "/{user_id}",
     operation_id="read_user_by_id",
-    dependencies=[Depends(RequireManajemenAccess(
-        nama_manajemen=mre.AKUN, crud_action=pe.READ
-    ))],
-    response_model=UserPublic
+    dependencies=[
+        Depends(RequireManajemenAccess(nama_manajemen=mre.AKUN, crud_action=pe.READ))
+    ],
+    response_model=UserPublic,
 )
-def read_user_by_id(
-    user_id: uuid.UUID, session: SessionDep, current_user: CurrentUser
-) -> Any:
+def read_user_by_id(user_id: uuid.UUID, session: SessionDep) -> Any:
     """
     Get a specific user by id
     """
     user = session.get(User, user_id)
-    if user == current_user:
-        return user
-    if not current_user.is_superuser:
-        raise HTTPException(
-            status_code=403,
-            detail="The user doesn't have enough privileges",
-        )
     if user is None:
         raise HTTPException(status_code=404, detail="User not found")
 
-    return user
+    return crud.to_user_public(user)
 
 
 @router.patch(
     "/{user_id}",
     operation_id="update_user",
-    dependencies=[Depends(RequireManajemenAccess(
-        nama_manajemen=mre.AKUN, crud_action=pe.UPDATE
-    ))],
-    response_model=UserPublic
+    dependencies=[
+        Depends(RequireManajemenAccess(nama_manajemen=mre.AKUN, crud_action=pe.UPDATE))
+    ],
+    response_model=UserPublic,
 )
 def update_user(
-    *, 
-    session: SessionDep, 
-    user_id: uuid.UUID, 
-    user_in: UserUpdate
+    *,
+    session: SessionDep,
+    user_id: uuid.UUID,
+    user_in: UserUpdate,
 ) -> Any:
     """
     Update a user
@@ -252,27 +251,23 @@ def update_user(
             detail="The user with this id does not exist in the system",
         )
     if user_in.email:
-        existing_user = crud.get_user_by_email(
-            session=session, 
-            email=user_in.email
-        )
+        existing_user = crud.get_user_by_email(session=session, email=user_in.email)
         if existing_user and existing_user.id != user.id:
             raise HTTPException(
-                status_code=409,
-                detail="User with this email already exists"
+                status_code=409, detail="User with this email already exists"
             )
 
     user = crud.update_user(session=session, db_user=user, user_in=user_in)
 
-    return user
+    return crud.to_user_public(user)
 
 
 @router.delete(
-    "/{user_id}", 
+    "/{user_id}",
     operation_id="delete_user",
-    dependencies=[Depends(RequireManajemenAccess(
-        nama_manajemen=mre.AKUN, crud_action=pe.DELETE
-    ))],
+    dependencies=[
+        Depends(RequireManajemenAccess(nama_manajemen=mre.AKUN, crud_action=pe.DELETE))
+    ],
 )
 def delete_user(
     session: SessionDep, current_user: CurrentUser, user_id: uuid.UUID
@@ -285,14 +280,11 @@ def delete_user(
         raise HTTPException(status_code=404, detail="User not found")
     if user == current_user:
         raise HTTPException(
-            status_code=403,
-            detail="Super users are not allowed to delete themselves"
+            status_code=403, detail="Super users are not allowed to delete themselves"
         )
-    statement = delete(Item).where(col(Item.owner_id) == user_id)
-
-    session.exec(statement)
+    session.exec(delete(Item).where(col(Item.owner_id) == user_id))
+    session.exec(delete(UserRole).where(col(UserRole.id_user) == user_id))
     session.delete(user)
     session.commit()
 
     return Message(message="User deleted successfully")
-

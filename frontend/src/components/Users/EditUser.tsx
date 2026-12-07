@@ -1,11 +1,16 @@
 import { zodResolver } from "@hookform/resolvers/zod"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { Pencil } from "lucide-react"
 import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
 
-import { type UserPublic, UserService } from "@/client"
+import {
+  RoleService,
+  type UserPublic,
+  UserService,
+  type UserUpdate,
+} from "@/client"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import {
@@ -28,16 +33,26 @@ import {
 } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
 import { LoadingButton } from "@/components/ui/loading-button"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 import useCustomToast from "@/hooks/useCustomToast"
 import { handleError } from "@/utils"
 
+const NONE_ROLE_VALUE = "__none__"
+
 const formSchema = z
   .object({
-    email: z.email({ message: "Invalid email address" }),
+    email: z.email({ message: "Alamat email tidak valid" }),
     full_name: z.string().optional(),
+    role_id: z.string(),
     password: z
       .string()
-      .min(8, { message: "Password must be at least 8 characters" })
+      .min(8, { message: "Kata sandi minimal 8 karakter" })
       .optional()
       .or(z.literal("")),
     confirm_password: z.string().optional(),
@@ -45,7 +60,7 @@ const formSchema = z
     is_active: z.boolean().optional(),
   })
   .refine((data) => !data.password || data.password === data.confirm_password, {
-    message: "The passwords don't match",
+    message: "Konfirmasi kata sandi tidak cocok",
     path: ["confirm_password"],
   })
 
@@ -53,13 +68,20 @@ type FormData = z.infer<typeof formSchema>
 
 interface EditUserProps {
   user: UserPublic
+  usedUniqueRoleIds: Set<number>
   onSuccess: () => void
 }
 
-const EditUser = ({ user, onSuccess }: EditUserProps) => {
+const EditUser = ({ user, usedUniqueRoleIds, onSuccess }: EditUserProps) => {
   const [isOpen, setIsOpen] = useState(false)
   const queryClient = useQueryClient()
   const { showSuccessToast, showErrorToast } = useCustomToast()
+
+  const { data: rolesData } = useQuery({
+    queryKey: ["roles"],
+    queryFn: async () => (await RoleService.readRoles()).data,
+    enabled: isOpen,
+  })
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -67,33 +89,43 @@ const EditUser = ({ user, onSuccess }: EditUserProps) => {
     criteriaMode: "all",
     defaultValues: {
       email: user.email,
-      full_name: user.full_name ?? undefined,
+      full_name: user.full_name ?? "",
+      role_id: user.role ? String(user.role.id) : NONE_ROLE_VALUE,
+      password: "",
+      confirm_password: "",
       is_superuser: user.is_superuser,
       is_active: user.is_active,
     },
   })
 
   const mutation = useMutation({
-    mutationFn: (data: FormData) =>
+    mutationFn: (data: UserUpdate) =>
       UserService.updateUser({ path: { user_id: user.id }, body: data }),
     onSuccess: () => {
-      showSuccessToast("User updated successfully")
+      showSuccessToast("User berhasil diperbarui")
       setIsOpen(false)
       onSuccess()
     },
     onError: handleError.bind(showErrorToast),
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ["users"] })
+      queryClient.invalidateQueries({ queryKey: ["currentUser"] })
+      queryClient.invalidateQueries({ queryKey: ["my-manajemen-rbacs"] })
     },
   })
 
   const onSubmit = (data: FormData) => {
-    // exclude confirm_password from submission data and remove password if empty
-    const { confirm_password: _, ...submitData } = data
-    if (!submitData.password) {
-      delete submitData.password
+    const payload: UserUpdate = {
+      email: data.email,
+      full_name: data.full_name || null,
+      is_superuser: data.is_superuser,
+      is_active: data.is_active,
+      id_role: data.role_id === NONE_ROLE_VALUE ? null : Number(data.role_id),
     }
-    mutation.mutate(submitData)
+    if (data.password) {
+      payload.password = data.password
+    }
+    mutation.mutate(payload)
   }
 
   return (
@@ -111,7 +143,7 @@ const EditUser = ({ user, onSuccess }: EditUserProps) => {
             <DialogHeader>
               <DialogTitle>Edit User</DialogTitle>
               <DialogDescription>
-                Update the user details below.
+                Perbarui informasi akun dan role pengguna di bawah ini.
               </DialogDescription>
             </DialogHeader>
             <div className="grid gap-4 py-4">
@@ -125,7 +157,7 @@ const EditUser = ({ user, onSuccess }: EditUserProps) => {
                     </FormLabel>
                     <FormControl>
                       <Input
-                        placeholder="Email"
+                        placeholder="nama@uisi.ac.id"
                         type="email"
                         {...field}
                         required
@@ -141,10 +173,59 @@ const EditUser = ({ user, onSuccess }: EditUserProps) => {
                 name="full_name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Full Name</FormLabel>
+                    <FormLabel>Nama Lengkap</FormLabel>
                     <FormControl>
-                      <Input placeholder="Full name" type="text" {...field} />
+                      <Input
+                        placeholder="Nama lengkap"
+                        type="text"
+                        {...field}
+                      />
                     </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="role_id"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Role</FormLabel>
+                    <Select onValueChange={field.onChange} value={field.value}>
+                      <FormControl>
+                        <SelectTrigger className="w-full">
+                          <SelectValue placeholder="Pilih role pengguna" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value={NONE_ROLE_VALUE}>
+                          Tanpa Role
+                        </SelectItem>
+                        {rolesData?.data.map((role) => {
+                          const isOwnedByCurrentEditedUser =
+                            user.role?.id === role.id
+                          const isTaken =
+                            role.is_unique &&
+                            !isOwnedByCurrentEditedUser &&
+                            usedUniqueRoleIds.has(role.id)
+                          return (
+                            <SelectItem
+                              key={role.id}
+                              value={String(role.id)}
+                              disabled={isTaken}
+                            >
+                              {role.nama}
+                              {role.is_unique
+                                ? isTaken
+                                  ? " (Unik - Sudah dipakai)"
+                                  : " (Unik)"
+                                : ""}
+                            </SelectItem>
+                          )
+                        })}
+                      </SelectContent>
+                    </Select>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -155,10 +236,10 @@ const EditUser = ({ user, onSuccess }: EditUserProps) => {
                 name="password"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Set Password</FormLabel>
+                    <FormLabel>Kata Sandi Baru</FormLabel>
                     <FormControl>
                       <Input
-                        placeholder="Password"
+                        placeholder="Kosongkan jika tidak ingin mengubah"
                         type="password"
                         {...field}
                       />
@@ -173,10 +254,10 @@ const EditUser = ({ user, onSuccess }: EditUserProps) => {
                 name="confirm_password"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Confirm Password</FormLabel>
+                    <FormLabel>Konfirmasi Kata Sandi Baru</FormLabel>
                     <FormControl>
                       <Input
-                        placeholder="Password"
+                        placeholder="Ulangi kata sandi baru"
                         type="password"
                         {...field}
                       />
@@ -197,7 +278,9 @@ const EditUser = ({ user, onSuccess }: EditUserProps) => {
                         onCheckedChange={field.onChange}
                       />
                     </FormControl>
-                    <FormLabel className="font-normal">Is superuser?</FormLabel>
+                    <FormLabel className="font-normal">
+                      Jadikan Superuser?
+                    </FormLabel>
                   </FormItem>
                 )}
               />
@@ -213,7 +296,7 @@ const EditUser = ({ user, onSuccess }: EditUserProps) => {
                         onCheckedChange={field.onChange}
                       />
                     </FormControl>
-                    <FormLabel className="font-normal">Is active?</FormLabel>
+                    <FormLabel className="font-normal">Akun Aktif?</FormLabel>
                   </FormItem>
                 )}
               />
@@ -222,11 +305,11 @@ const EditUser = ({ user, onSuccess }: EditUserProps) => {
             <DialogFooter>
               <DialogClose asChild>
                 <Button variant="outline" disabled={mutation.isPending}>
-                  Cancel
+                  Batal
                 </Button>
               </DialogClose>
               <LoadingButton type="submit" loading={mutation.isPending}>
-                Save
+                Simpan
               </LoadingButton>
             </DialogFooter>
           </form>

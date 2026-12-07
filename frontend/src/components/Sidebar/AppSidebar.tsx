@@ -1,4 +1,4 @@
-import { Briefcase, Home, Users } from "lucide-react"
+import { Briefcase, Home, KeyRound, Shield, Users } from "lucide-react"
 
 import { SidebarAppearance } from "@/components/Common/Appearance"
 import { Logo } from "@/components/Common/Logo"
@@ -9,6 +9,7 @@ import {
   SidebarHeader,
 } from "@/components/ui/sidebar"
 import useAuth from "@/hooks/useAuth"
+import { useRbac } from "@/hooks/useRbac"
 import { type Item, Main } from "./Main"
 import { User } from "./User"
 
@@ -17,12 +18,18 @@ const baseItems: Item[] = [
   { icon: Briefcase, title: "Items", path: "/items" },
 ]
 
+const akunItems: Item[] = [
+  { icon: Users, title: "Users", path: "/users" },
+  { icon: Shield, title: "Role", path: "/roles" },
+  { icon: KeyRound, title: "Manajemen RBAC", path: "/manajemen-rbac" },
+]
+
 export function AppSidebar() {
   const { user: currentUser } = useAuth()
+  const { hasPermission } = useRbac()
 
-  const items = currentUser?.is_superuser
-    ? [...baseItems, { icon: Users, title: "Admin", path: "/admin" }]
-    : baseItems
+  const canReadAkun = hasPermission("AKUN", "READ")
+  const items = canReadAkun ? [...baseItems, ...akunItems] : baseItems
 
   return (
     <Sidebar collapsible="icon">
