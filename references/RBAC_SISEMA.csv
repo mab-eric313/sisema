@@ -1,0 +1,9 @@
+Aksi,Admin Sistem,KASEMA,Sekretaris Jenderal,BPI,Koordinator (Leg/Yud),Komisi I (Legislasi),Komisi II (Pengawasan),Komisi III (Aspirasi),Komisi IV (Kepaniteraan),BMIP (Media & Publikasi)
+M. Akun & RBAC,CRUD,R,R,R,-,-,-,-,-,-
+M. Program Kerja,CRUD,"R, U (Approve)",CRUD,R,"R, U",R,R,R,R,R
+M. Repositori Dokumen,CRUD,R,CRUD,R,R,CRUD (khusus KDKM/Tap),R,R,R,R (Download)
+M. Keuangan & Anggaran,CRUD,"R, U (Approve)",CRUD,R,R,R,R,R,R,R
+M. Evaluasi Internal,CRUD,R,R,CRUD,-,-,-,-,-,-
+M. Pengawasan (BEM/UKM),CRUD,R,R,R,"R, U",-,CRUD,-,-,-
+M. Aspirasi (Advokasi),CRUD,R,R,R,"R, U",-,-,CRUD,-,-
+M. Persidangan (Perkara),CRUD,R,R,R,"R, U",R,-,-,CRUD,-

@@ -3,7 +3,7 @@
 **SISEMA** (*Sistem Informasi Senat Mahasiswa UISI*) adalah monorepo full-stack dengan struktur:
 - `backend/` — FastAPI + SQLModel + PostgreSQL + Alembic (package manager: `uv`, Python `>=3.14`)
 - `frontend/` — React 19 + TypeScript + Vite + Tailwind CSS v4 + TanStack Router/Query/Table (runtime: `bun`, linter: Biome)
-- `references/` — Referensi desain database (`erd_diagram.sql`, `erd_diagram.png`, `erd_diagram.pdf`) dan desain UI/UX (`ui/DESIGN.md`, `ui/fastapi_template_design_system.md`)
+- `references/` — Referensi desain database (`database/erd_diagram.sql`, `database/erd_diagram.png`, `database/erd_diagram.pdf`), matriks RBAC (`RBAC_SISEMA.csv`), dan desain UI/UX (`ui/DESIGN.md`, `ui/fastapi_template_design_system.md`)
 - `scripts/` — Skrip utilitas lintas-stack (termasuk `generate-client.sh`)
 
 > Untuk best practice umum FastAPI & SQLModel (penggunaan `Annotated`, `app.frontend()`, `UTCDateTime`, `session.exec()`, dll.), ikuti agent skills `fastapi` dan `sqlmodel` di `.agents/skills/`. Dokumen ini berfokus pada konvensi khusus SISEMA.
@@ -22,7 +22,7 @@ Semua fitur domain diletakkan di `backend/modules/<nama_domain>/` dengan pemisah
 | `<domain>_controller.py` | Definisi `APIRouter` dan endpoint FastAPI |
 
 ### Aturan Wajib Saat Menambah Modul / Fitur Baru
-1. **Referensi ERD**: Selaraskan nama tabel, relasi, dan kolom dengan `references/erd_diagram.sql` sebelum membuat model baru.
+1. **Referensi ERD & RBAC**: Selaraskan nama tabel, relasi, dan kolom dengan `references/database/erd_diagram.sql` serta matriks izin dengan `references/RBAC_SISEMA.csv` sebelum membuat model baru.
 2. **Daftarkan model**: Import setiap model tabel baru di `backend/modules/models.py` (dan `backend/modules/__init__.py`) agar terdeteksi Alembic `autogenerate` dan relasi SQLModel tidak gagal resolve.
 3. **Daftarkan router**: Include router baru di `backend/api/api.py`. Router mengatur `prefix` dan `tags` langsung di `APIRouter(prefix="/...", tags=["..."])`, sedangkan prefix `/api/v1` dipasang di `backend/main.py`.
 4. **Penamaan domain**:

@@ -1,8 +1,8 @@
 # AGENTS.md — Panduan Frontend SISEMA (`frontend/`)
 
-Aturan khusus untuk pengembangan frontend **SISEMA** (*React 19 + TypeScript + Vite + Tailwind CSS v4 + shadcn/ui + TanStack Router/Query/Table + Biome*).
+Aturan khusus untuk pengembangan frontend **SISEMA** (_React 19 + TypeScript + Vite + Tailwind CSS v4 + shadcn/ui + TanStack Router/Query/Table + Biome_).
 
-> **Wajib baca sebelum membuat/mengubah UI:** [../references/ui/DESIGN.md](../references/ui/DESIGN.md) (adaptasi sistem desain Stitch *FastAPI UI Design System* untuk SISEMA).
+> **Wajib baca sebelum membuat/mengubah UI:** [../references/ui/DESIGN.md](../references/ui/DESIGN.md) (adaptasi sistem desain Stitch _FastAPI UI Design System_ untuk SISEMA).
 
 ---
 
@@ -60,6 +60,7 @@ src/
 Konfigurasi Biome (`biome.json`): indentasi spasi, tanda kutip ganda (`"`), tanpa titik koma (`semicolons: "asNeeded"`), dan import otomatis dirapikan.
 
 Jalankan sebelum menyelesaikan perubahan frontend:
+
 ```bash
 cd frontend
 bun run lint
