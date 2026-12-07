@@ -28,6 +28,52 @@ class NotFoundError(Exception):
 # for more details: https://github.com/fastapi/full-stack-fastapi-template/issues/28
 
 
+def init_roles(session: Session) -> None:
+    for role in re:
+        select_role = session.exec(select(Role).where(Role.nama == role)).first()
+        if not select_role:
+            role_in = RoleCreate(
+                nama=role, 
+                is_unique=True
+            )
+            if role_crud.create(session=session, role_create=role_in):
+                print(f"Create {role} role")
+            else:
+                print(f"Failed to create {role} role")
+
+
+def init_manajemen_rbac(session: Session) -> None:
+    roles_dict = {}
+    for role in re:
+        query = session.exec(select(Role).where(Role.nama == role)).first()
+        if query and query.id is not None:
+            roles_dict.update({role: query})
+
+    crud = [pe.CREATE, pe.READ, pe.UPDATE, pe.DELETE]
+    for manajemen in mre:
+        if manajemen == mre.AKUN:
+            continue
+
+        admin = ManajemenRBACCreate(
+                nama=manajemen, 
+                id_role=roles_dict[re.ADMIN].id, # type: ignore
+                permission = crud
+        )
+        create_manajemen = manajemen_rbac_crud.create(
+            session=session, manajemen_rbac_create=admin
+        )
+        if create_manajemen:
+            print(f"Create {manajemen} manajemen")
+    # manajemen_rbac_in = ManajemenRBACCreate(
+    #     nama=mre.AKUN, id_role=role.id, permission=[
+    #         pe.CREATE, pe.READ, pe.UPDATE, pe.DELETE
+    #     ]
+    # )
+    # manajemen_rbac_crud.create(
+    #     session=session, manajemen_rbac_create=manajemen_rbac_in
+    # )
+
+
 def init_db(session: Session) -> None:
     # Tables should be created with Alembic migrations
     # But if you don't want to use migrations, create
@@ -65,7 +111,7 @@ def init_db(session: Session) -> None:
     if user and role:
         user_role = session.exec(
             select(UserRole).where(
-                UserRole.id_user == user.id and UserRole.id_role == role.id
+                UserRole.id_user == user.id, UserRole.id_role == role.id
             )
         ).first()
 
@@ -88,3 +134,6 @@ def init_db(session: Session) -> None:
             )
         else:
             raise NotFoundError(entity="ManajemenRBAC")
+
+    init_roles(session)
+    init_manajemen_rbac(session)

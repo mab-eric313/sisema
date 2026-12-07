@@ -9,3 +9,4 @@ $ grep -Rn "TODO" . \
 
 ./core/seeder.py:1:# TODO(MED): Make seed data
 
+- TODO(LOW): Create `arsip` model to store deleted `repositori_versi` file

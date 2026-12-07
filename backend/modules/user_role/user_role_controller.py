@@ -3,7 +3,7 @@ import uuid
 
 from fastapi import APIRouter, Depends
 
-from modules.models import Message
+from modules.models import Message, UserRoleUpdate
 from modules.user_role.user_role_model import (
     UserRoleResponse, UserRole, UserRolesResponse, UserRoleCreate
 )
@@ -64,9 +64,9 @@ def read_user_role(session: SessionDep, id: uuid.UUID) -> Any:
     response_model=UserRoleResponse,
 )
 def update_user_role(
-    session: SessionDep, id: uuid.UUID, db_user_role: UserRole
+    session: SessionDep, id: uuid.UUID, db_user_role: UserRoleUpdate
 ) -> UserRole:
-    return crud.update(session=session, id=id, db_user_role=db_user_role)
+    return crud.update(session=session, id=id, user_role_in=db_user_role)
 
 
 @router.delete(

@@ -40,20 +40,20 @@ def read_one(*, session: Session, id: uuid.UUID) -> Any:
 def update(
     *, session: Session, 
     id: uuid.UUID, 
-    db_user_role: UserRole, 
+    user_role_in: UserRoleUpdate, 
 ) -> UserRole:
     user_role = read_one(session=session, id=id)
     if not user_role:
         raise HTTPException(status_code=404, detail="User role not found")
 
-    data = user_role.model_dump(exclude_unset=True)
-    db_user_role.sqlmodel_update(data)
+    update_data = user_role_in.model_dump(exclude_unset=True)
+    user_role.sqlmodel_update(update_data)
 
-    session.add(db_user_role)
+    session.add(user_role)
     session.commit()
-    session.refresh(db_user_role)
+    session.refresh(user_role)
 
-    return db_user_role
+    return user_role
 
 
 def delete(*, session: Session, id: uuid.UUID) -> Message:

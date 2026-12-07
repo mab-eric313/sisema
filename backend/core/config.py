@@ -1,4 +1,7 @@
+import os
 from typing import Literal
+
+import cloudinary
 
 from pydantic import EmailStr, computed_field
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -44,3 +47,7 @@ class Settings(BaseSettings):
 
 
 settings = Settings() # type: ignore
+os.environ["CLOUDINARY_URL"] = settings.CLOUDINARY_URL
+cloudinary.config( 
+    secure=True
+)

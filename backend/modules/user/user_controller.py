@@ -7,7 +7,7 @@ from sqlmodel import col, delete, func, select
 from api.deps import (
     CurrentUser, SessionDep, get_current_active_superuser, RequireManajemenAccess
 )
-from core.config import Settings
+from core.config import settings
 from modules.models import Message
 from modules.auth.auth_service import (
     get_password_hash,
@@ -100,7 +100,7 @@ def create_user(*, user_in: UserCreate, session: SessionDep) -> Any:
         )
 
     user = crud.create_user(session=session, user_create=user_in)
-    if Settings.emails_enabled and user_in.email:
+    if settings.emails_enabled and user_in.email:
         email_data = generate_new_account_email(
             email_to=user_in.email, 
             username=user_in.email, 

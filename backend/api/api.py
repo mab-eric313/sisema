@@ -3,6 +3,7 @@ from fastapi import APIRouter
 from api.routes import test
 from modules.auth import auth_controller
 from modules.item import item_controller
+from modules.repositori import repositori_controller
 from modules.user import user_controller
 from modules.user_role import user_role_controller
 from modules.utils import utils_controller
@@ -11,6 +12,7 @@ api_router = APIRouter()
 api_router.include_router(test.router)
 api_router.include_router(auth_controller.router)
 api_router.include_router(item_controller.router)
+api_router.include_router(repositori_controller.router)
 api_router.include_router(user_controller.router)
 api_router.include_router(user_role_controller.router)
 api_router.include_router(utils_controller.router)

@@ -11,7 +11,7 @@ from modules.utils.utils_service import get_datetime_utc
 
 if TYPE_CHECKING:
     from modules.item.item_model import Item
-    from modules.repository.repository_model import Repository
+    from modules.repositori_versi.repositori_versi_model import RepositoriVersi
     from modules.user_role.user_role_model import UserRole
 
 
@@ -57,7 +57,7 @@ class User(UserBase, table=True):
     created_at: datetime | None = Field(default_factory=get_datetime_utc)
 
     items: list[Item] = Relationship(back_populates="owner", cascade_delete=True)
-    repositories: list["Repository"] = Relationship(back_populates="uploaded_by")
+    repositori_versis: list["RepositoriVersi"] = Relationship(back_populates="user")
     user_roles: list["UserRole"] = Relationship(back_populates="users")
 
 

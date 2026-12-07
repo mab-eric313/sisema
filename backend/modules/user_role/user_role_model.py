@@ -13,8 +13,8 @@ class UserRoleBase(SQLModel):
 class UserRole(UserRoleBase, table=True):
     id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
 
-    users: list["User"] = Relationship(back_populates="user_roles")
-    roles: list["Role"] = Relationship(back_populates="user_roles")
+    users: "User" = Relationship(back_populates="user_roles")
+    roles: "Role" = Relationship(back_populates="user_roles")
 
 
 class UserRoleCreate(UserRoleBase):
