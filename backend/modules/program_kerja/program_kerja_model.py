@@ -48,7 +48,7 @@ class ProgramKerjaCreate(ProgramKerjaBase):
 
 
 class ProgramKerjaUpdate(SQLModel):
-    # id_unit: int | None = None
+    id_unit: int | None = None
     nama: str | None = Field(default=None, max_length=255)
     deskripsi: str | None = None
     tujuan: str | None = None
