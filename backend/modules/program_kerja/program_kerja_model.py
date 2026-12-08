@@ -1,3 +1,4 @@
+from typing import TYPE_CHECKING
 from enum import StrEnum
 from datetime import datetime
 
@@ -5,6 +6,10 @@ from sqlalchemy import Column, Text
 from sqlmodel import SQLModel, Field, Relationship
 
 from modules.utils.utils_service import get_datetime_utc
+
+
+if TYPE_CHECKING:
+    from modules.unit.unit_model import Unit
 
 
 class StatusEnum(StrEnum):
@@ -16,7 +21,7 @@ class StatusEnum(StrEnum):
 
 class ProgramKerjaBase(SQLModel):
     # TODO(MED): Add unit and periode_kepengurusan table
-    # id_unit: int = Field(foreign_key="unit.id", nullable=False)
+    id_unit: int = Field(foreign_key="unit.id", nullable=False)
     nama: str = Field(max_length=255, nullable=False)
     deskripsi: str | None = Field(default=None, sa_column=Column(Text))
     tujuan: str = Field(sa_column=Column(Text, nullable=False))
@@ -32,7 +37,7 @@ class ProgramKerjaBase(SQLModel):
 class ProgramKerja(ProgramKerjaBase, table=True):
     id: int = Field(default=None, primary_key=True)
 
-    # unit: "Unit" = Relationship(back_populates="program_kerja")
+    unit: "Unit" = Relationship(back_populates="program_kerja")
     # periode_kepengurusan: "PeriodeKepengurusan" = Relationship(
     #     back_populates="program_kerja"
     # )

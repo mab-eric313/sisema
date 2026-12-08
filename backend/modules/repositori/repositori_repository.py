@@ -124,7 +124,6 @@ def create_form(
 
 def read_one_form(*, session: Session, id: uuid.UUID) -> RepositoriFormResponse:
     repo = read_one(session=session, id=id)
-    # TODO: I think `id=repo.id` would be error
     stmt = select(RepositoriVersi).where(
         RepositoriVersi.id_repositori == repo.id
     )

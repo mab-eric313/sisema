@@ -7,6 +7,7 @@ from modules.manajemen_rbac import manajemen_rbac_controller
 from modules.program_kerja import program_kerja_controller
 from modules.repositori import repositori_controller
 from modules.role import role_controller
+from modules.unit import unit_controller
 from modules.user import user_controller
 from modules.user_role import user_role_controller
 from modules.utils import utils_controller
@@ -19,6 +20,7 @@ api_router.include_router(manajemen_rbac_controller.router)
 api_router.include_router(program_kerja_controller.router)
 api_router.include_router(repositori_controller.router)
 api_router.include_router(role_controller.router)
+api_router.include_router(unit_controller.router)
 api_router.include_router(user_controller.router)
 api_router.include_router(user_role_controller.router)
 api_router.include_router(utils_controller.router)
