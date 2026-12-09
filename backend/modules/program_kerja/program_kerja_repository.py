@@ -31,8 +31,9 @@ def read_all(*, session: Session) -> ProgramKerjaResponses:
     statement = select(ProgramKerja)
     st_select_all = session.exec(statement).all()
 
-    repos = [ProgramKerja.model_validate(repo) for repo in st_select_all]
-    return ProgramKerjaResponses(data=repos, count=count)
+    datas = [ProgramKerja.model_validate(data) for data in st_select_all]
+    print(datas)
+    return ProgramKerjaResponses(data=datas, count=count)
 
 
 def read_one(*, session: Session, id: int) -> Any:

@@ -4,6 +4,7 @@ from api.routes import test
 from modules.auth import auth_controller
 from modules.item import item_controller
 from modules.manajemen_rbac import manajemen_rbac_controller
+from modules.periode_kepengurusan import periode_kepengurusan_controller
 from modules.program_kerja import program_kerja_controller
 from modules.repositori import repositori_controller
 from modules.role import role_controller
@@ -17,6 +18,7 @@ api_router.include_router(test.router)
 api_router.include_router(auth_controller.router)
 api_router.include_router(item_controller.router)
 api_router.include_router(manajemen_rbac_controller.router)
+api_router.include_router(periode_kepengurusan_controller.router)
 api_router.include_router(program_kerja_controller.router)
 api_router.include_router(repositori_controller.router)
 api_router.include_router(role_controller.router)

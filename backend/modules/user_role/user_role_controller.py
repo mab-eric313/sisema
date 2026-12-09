@@ -6,12 +6,13 @@ from fastapi import APIRouter, Depends
 from api.deps import RequireManajemenAccess, SessionDep
 from modules.manajemen_rbac.manajemen_rbac_model import ManajemenRBACEnum as mre
 from modules.manajemen_rbac.manajemen_rbac_model import PermissionEnum as pe
-from modules.models import Message, UserRoleUpdate
+from modules.models import Message
 from modules.user_role import user_role_repository as crud
 from modules.user_role.user_role_model import (
     UserRole,
     UserRoleCreate,
     UserRoleResponse,
+    UserRoleUpdate,
     UserRolesResponse,
 )
 

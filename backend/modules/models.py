@@ -1,13 +1,15 @@
-from modules.auth.auth_model import *
-from modules.item.item_model import *
-from modules.manajemen_rbac.manajemen_rbac_model import *
-from modules.program_kerja.program_kerja_model import *
-from modules.repositori.repositori_model import *
-from modules.repositori_versi.repositori_versi_model import *
-from modules.role.role_model import *
-from modules.unit.unit_model import *
-from modules.user.user_model import *
-from modules.user_role.user_role_model import *
+from sqlmodel import SQLModel
+
+from modules.item.item_model import Item
+from modules.manajemen_rbac.manajemen_rbac_model import ManajemenRBAC
+from modules.periode_kepengurusan.periode_kepengurusan_model import PeriodeKepengurusan
+from modules.program_kerja.program_kerja_model import ProgramKerja
+from modules.repositori.repositori_model import Repositori
+from modules.repositori_versi.repositori_versi_model import RepositoriVersi
+from modules.role.role_model import Role
+from modules.unit.unit_model import Unit
+from modules.user.user_model import User
+from modules.user_role.user_role_model import UserRole
 
 
 class Message(SQLModel):
