@@ -1,6 +1,7 @@
 from sqlmodel import SQLModel
 
 from modules.item.item_model import Item
+from modules.jabatan.jabatan_model import Jabatan
 from modules.manajemen_rbac.manajemen_rbac_model import ManajemenRBAC
 from modules.periode_kepengurusan.periode_kepengurusan_model import PeriodeKepengurusan
 from modules.program_kerja.program_kerja_model import ProgramKerja
