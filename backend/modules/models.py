@@ -8,6 +8,8 @@ from modules.role.role_model import *
 from modules.unit.unit_model import *
 from modules.user.user_model import *
 from modules.user_role.user_role_model import *
+from modules.keuangan.keuangan_model import *
+from modules.evaluasi.evaluasi_model import *
 
 
 class Message(SQLModel):
