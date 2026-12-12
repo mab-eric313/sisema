@@ -9,9 +9,11 @@ from modules.utils.utils_service import get_datetime_utc
 
 
 if TYPE_CHECKING:
-    from modules.keuangan.keuangan_model import Anggaran
-    from modules.unit.unit_model import Unit
     from modules.evaluasi.evaluasi_model import Evaluasi
+    from modules.jabatan.jabatan_model import Jabatan
+    from modules.keuangan.keuangan_model import Anggaran
+    from modules.periode_kepengurusan.periode_kepengurusan_model import PeriodeKepengurusan
+    from modules.unit.unit_model import Unit
 
 
 class StatusEnum(StrEnum):
@@ -22,7 +24,6 @@ class StatusEnum(StrEnum):
 
 
 class ProgramKerjaBase(SQLModel):
-    # TODO(MED): Add unit and periode_kepengurusan table
     id_unit: int = Field(foreign_key="unit.id", nullable=False)
     nama: str = Field(max_length=255, nullable=False)
     deskripsi: str | None = Field(default=None, sa_column=Column(Text))
@@ -31,18 +32,20 @@ class ProgramKerjaBase(SQLModel):
     tanggal_berakhir: datetime = Field(nullable=False)
     status: StatusEnum = Field(default=StatusEnum.RENCANA, nullable=False)
     indikator_keberhasilan: str | None = Field(default=None, sa_column=Column(Text))
-    # id_periode_kepengurusan: int = Field(
-    #     foreign_key="periode_kepengurusan.id", nullable=False
-    # )
+    id_periode_kepengurusan: int = Field(
+        foreign_key="periodekepengurusan.id", nullable=False
+    )
 
 
 class ProgramKerja(ProgramKerjaBase, table=True):
-    id: int = Field(default=None, primary_key=True)
+    # __tablename__ = "program_kerja"
+
+    id: int | None = Field(default=None, primary_key=True)
 
     unit: "Unit" = Relationship(back_populates="program_kerja")
-    # periode_kepengurusan: "PeriodeKepengurusan" = Relationship(
-    #     back_populates="program_kerja"
-    # )
+    periode_kepengurusan: "PeriodeKepengurusan" = Relationship(
+        back_populates="program_kerja"
+    )
     anggarans: list["Anggaran"] = Relationship(back_populates="program_kerja")
     evaluasis: list["Evaluasi"] = Relationship(back_populates="program_kerja")  # type: ignore
 
@@ -60,7 +63,7 @@ class ProgramKerjaUpdate(SQLModel):
     tanggal_berakhir: datetime | None = None
     status: StatusEnum | None = None
     indikator_keberhasilan: str | None = None
-    # id_periode_kepengurusan: int | None = None
+    id_periode_kepengurusan: int | None = None
 
 
 class ProgramKerjaResponse(ProgramKerjaBase):

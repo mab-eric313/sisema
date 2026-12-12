@@ -4,7 +4,7 @@ from typing import Any
 import uuid
 
 from api.deps import CurrentUser
-from modules.models import Message, ResourceType
+from modules.models import Message
 from modules.repositori.repositori_model import (
     RepositoriCreate, 
     Repositori, 

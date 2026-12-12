@@ -17,6 +17,14 @@ def get_datetime_utc() -> datetime:
     return datetime.now(UTC)
 
 
+def get_current_year() -> int:
+    return datetime.now().year
+
+
+def get_next_year() -> int:
+    return datetime.now().year + 1
+
+
 @dataclass
 class EmailData:
     html_content: str
