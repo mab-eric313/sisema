@@ -15,6 +15,7 @@ import { Route as RecoverPasswordRouteImport } from './routes/recover-password'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as LayoutIndexRouteImport } from './routes/_layout/index'
+import { Route as LayoutAspirasiRouteImport } from './routes/_layout/aspirasi'
 import { Route as LayoutItemsRouteImport } from './routes/_layout/items'
 import { Route as LayoutManajemenRbacRouteImport } from './routes/_layout/manajemen-rbac'
 import { Route as LayoutRolesRouteImport } from './routes/_layout/roles'
@@ -50,6 +51,11 @@ const LayoutIndexRoute = LayoutIndexRouteImport.update({
   path: '/',
   getParentRoute: () => LayoutRoute,
 } as any)
+const LayoutAspirasiRoute = LayoutAspirasiRouteImport.update({
+  id: '/aspirasi',
+  path: '/aspirasi',
+  getParentRoute: () => LayoutRoute,
+} as any)
 const LayoutItemsRoute = LayoutItemsRouteImport.update({
   id: '/items',
   path: '/items',
@@ -82,6 +88,7 @@ export interface FileRoutesByFullPath {
   '/recover-password': typeof RecoverPasswordRoute
   '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
+  '/aspirasi': typeof LayoutAspirasiRoute
   '/items': typeof LayoutItemsRoute
   '/manajemen-rbac': typeof LayoutManajemenRbacRoute
   '/roles': typeof LayoutRolesRoute
@@ -93,6 +100,7 @@ export interface FileRoutesByTo {
   '/recover-password': typeof RecoverPasswordRoute
   '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
+  '/aspirasi': typeof LayoutAspirasiRoute
   '/items': typeof LayoutItemsRoute
   '/manajemen-rbac': typeof LayoutManajemenRbacRoute
   '/roles': typeof LayoutRolesRoute
@@ -107,6 +115,7 @@ export interface FileRoutesById {
   '/recover-password': typeof RecoverPasswordRoute
   '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
+  '/_layout/aspirasi': typeof LayoutAspirasiRoute
   '/_layout/items': typeof LayoutItemsRoute
   '/_layout/manajemen-rbac': typeof LayoutManajemenRbacRoute
   '/_layout/roles': typeof LayoutRolesRoute
@@ -122,6 +131,7 @@ export interface FileRouteTypes {
     | '/recover-password'
     | '/reset-password'
     | '/signup'
+    | '/aspirasi'
     | '/items'
     | '/manajemen-rbac'
     | '/roles'
@@ -133,6 +143,7 @@ export interface FileRouteTypes {
     | '/recover-password'
     | '/reset-password'
     | '/signup'
+    | '/aspirasi'
     | '/items'
     | '/manajemen-rbac'
     | '/roles'
@@ -146,6 +157,7 @@ export interface FileRouteTypes {
     | '/recover-password'
     | '/reset-password'
     | '/signup'
+    | '/_layout/aspirasi'
     | '/_layout/items'
     | '/_layout/manajemen-rbac'
     | '/_layout/roles'
@@ -206,6 +218,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutIndexRouteImport
       parentRoute: typeof LayoutRoute
     }
+    '/_layout/aspirasi': {
+      id: '/_layout/aspirasi'
+      path: '/aspirasi'
+      fullPath: '/aspirasi'
+      preLoaderRoute: typeof LayoutAspirasiRouteImport
+      parentRoute: typeof LayoutRoute
+    }
     '/_layout/items': {
       id: '/_layout/items'
       path: '/items'
@@ -245,6 +264,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface LayoutRouteChildren {
+  LayoutAspirasiRoute: typeof LayoutAspirasiRoute
   LayoutItemsRoute: typeof LayoutItemsRoute
   LayoutManajemenRbacRoute: typeof LayoutManajemenRbacRoute
   LayoutRolesRoute: typeof LayoutRolesRoute
@@ -254,6 +274,7 @@ interface LayoutRouteChildren {
 }
 
 const LayoutRouteChildren: LayoutRouteChildren = {
+  LayoutAspirasiRoute: LayoutAspirasiRoute,
   LayoutItemsRoute: LayoutItemsRoute,
   LayoutManajemenRbacRoute: LayoutManajemenRbacRoute,
   LayoutRolesRoute: LayoutRolesRoute,

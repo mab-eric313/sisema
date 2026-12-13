@@ -2,7 +2,7 @@
 
 import { type Client, formDataBodySerializer, type Options as Options2, type TDataShape, urlSearchParamsBodySerializer } from './client';
 import { client } from './client.gen';
-import type { createItemData, createItemErrors, createItemResponses, createManajemenRbacData, createManajemenRbacErrors, createManajemenRbacResponses, createPrivateUserData, createPrivateUserErrors, createPrivateUserResponses, createRepositoriData, createRepositoriErrors, createRepositoriResponses, createRoleData, createRoleErrors, createRoleResponses, createUserData, createUserErrors, createUserResponses, createUserRoleData, createUserRoleErrors, createUserRoleResponses, deleteItemData, deleteItemErrors, deleteItemResponses, deleteManajemenRbacData, deleteManajemenRbacErrors, deleteManajemenRbacResponses, deleteRepositoriData, deleteRepositoriErrors, deleteRepositoriResponses, deleteRoleData, deleteRoleErrors, deleteRoleResponses, deleteUserData, deleteUserErrors, deleteUserMeData, deleteUserMeResponses, deleteUserResponses, deleteUserRoleData, deleteUserRoleErrors, deleteUserRoleResponses, healthCheckData, healthCheckResponses, helloApiV1HelloWorldGetData, helloApiV1HelloWorldGetResponses, loginAccessTokenData, loginAccessTokenErrors, loginAccessTokenResponses, readItemData, readItemErrors, readItemResponses, readItemsData, readItemsErrors, readItemsResponses, readManajemenRbacData, readManajemenRbacErrors, readManajemenRbacResponses, readManajemenRbacsData, readManajemenRbacsErrors, readManajemenRbacsResponses, readMyManajemenRbacsData, readMyManajemenRbacsResponses, readRepositoriData, readRepositoriErrors, readRepositoriesData, readRepositoriesResponses, readRepositoriResponses, readRoleData, readRoleErrors, readRoleResponses, readRolesData, readRolesErrors, readRolesResponses, readUserByIdData, readUserByIdErrors, readUserByIdResponses, readUserMeData, readUserMeResponses, readUserRoleData, readUserRoleErrors, readUserRoleResponses, readUserRolesData, readUserRolesResponses, readUsersData, readUsersErrors, readUsersResponses, recoverPasswordData, recoverPasswordErrors, recoverPasswordHtmlContentData, recoverPasswordHtmlContentErrors, recoverPasswordHtmlContentResponses, recoverPasswordResponses, registerUserData, registerUserErrors, registerUserResponses, resetPasswordData, resetPasswordErrors, resetPasswordResponses, testEmailData, testEmailErrors, testEmailResponses, testTokenData, testTokenResponses, updateItemData, updateItemErrors, updateItemResponses, updateManajemenRbacData, updateManajemenRbacErrors, updateManajemenRbacResponses, updatePasswordMeData, updatePasswordMeErrors, updatePasswordMeResponses, updateRepositoriData, updateRepositoriErrors, updateRepositoriResponses, updateRoleData, updateRoleErrors, updateRoleResponses, updateUserData, updateUserErrors, updateUserMeData, updateUserMeErrors, updateUserMeResponses, updateUserResponses, updateUserRoleData, updateUserRoleErrors, updateUserRoleResponses } from './types.gen';
+import type { createAnggaranData, createAnggaranDetailData, createAnggaranDetailErrors, createAnggaranDetailResponses, createAnggaranErrors, createAnggaranResponses, createAspirasiData, createAspirasiErrors, createAspirasiResponses, createAspirasiTindakLanjutData, createAspirasiTindakLanjutErrors, createAspirasiTindakLanjutResponses, createEvaluasiData, createEvaluasiErrors, createEvaluasiResponses, createItemData, createItemErrors, createItemResponses, createJabatanData, createJabatanErrors, createJabatanResponses, createManajemenRbacData, createManajemenRbacErrors, createManajemenRbacResponses, createPeriodeKepengurusanData, createPeriodeKepengurusanErrors, createPeriodeKepengurusanResponses, createPrivateUserData, createPrivateUserErrors, createPrivateUserResponses, createProgramKerjaData, createProgramKerjaErrors, createProgramKerjaResponses, createRepositoriData, createRepositoriErrors, createRepositoriResponses, createRoleData, createRoleErrors, createRoleResponses, createTransaksiKeuanganData, createTransaksiKeuanganErrors, createTransaksiKeuanganResponses, createUnitData, createUnitErrors, createUnitResponses, createUserData, createUserErrors, createUserResponses, createUserRoleData, createUserRoleErrors, createUserRoleResponses, deleteAnggaranData, deleteAnggaranDetailData, deleteAnggaranDetailErrors, deleteAnggaranDetailResponses, deleteAnggaranErrors, deleteAnggaranResponses, deleteAspirasiData, deleteAspirasiErrors, deleteAspirasiResponses, deleteAspirasiTindakLanjutData, deleteAspirasiTindakLanjutErrors, deleteAspirasiTindakLanjutResponses, deleteEvaluasiData, deleteEvaluasiErrors, deleteEvaluasiResponses, deleteItemData, deleteItemErrors, deleteItemResponses, deleteJabatanData, deleteJabatanErrors, deleteJabatanResponses, deleteManajemenRbacData, deleteManajemenRbacErrors, deleteManajemenRbacResponses, deletePeriodeKepengurusanData, deletePeriodeKepengurusanErrors, deletePeriodeKepengurusanResponses, deleteProgramKerjaData, deleteProgramKerjaErrors, deleteProgramKerjaResponses, deleteRepositoriData, deleteRepositoriErrors, deleteRepositoriResponses, deleteRoleData, deleteRoleErrors, deleteRoleResponses, deleteTransaksiKeuanganData, deleteTransaksiKeuanganErrors, deleteTransaksiKeuanganResponses, deleteUnitData, deleteUnitErrors, deleteUnitResponses, deleteUserData, deleteUserErrors, deleteUserMeData, deleteUserMeResponses, deleteUserResponses, deleteUserRoleData, deleteUserRoleErrors, deleteUserRoleResponses, healthCheckData, healthCheckResponses, helloApiV1HelloWorldGetData, helloApiV1HelloWorldGetResponses, loginAccessTokenData, loginAccessTokenErrors, loginAccessTokenResponses, readAnggaranData, readAnggaranDetailsData, readAnggaranDetailsErrors, readAnggaranDetailsResponses, readAnggaranErrors, readAnggaranResponses, readAnggaransData, readAnggaransErrors, readAnggaransResponses, readAspirasiData, readAspirasiErrors, readAspirasiesData, readAspirasiesErrors, readAspirasiesResponses, readAspirasiResponses, readAspirasiTindakLanjutData, readAspirasiTindakLanjutErrors, readAspirasiTindakLanjutResponses, readAspirasiTindakLanjutsData, readAspirasiTindakLanjutsErrors, readAspirasiTindakLanjutsResponses, readEvaluasiData, readEvaluasiErrors, readEvaluasiesData, readEvaluasiesErrors, readEvaluasiesResponses, readEvaluasiResponses, readItemData, readItemErrors, readItemResponses, readItemsData, readItemsErrors, readItemsResponses, readJabatanData, readJabatanErrors, readJabatanResponses, readJabatansData, readJabatansResponses, readManajemenRbacData, readManajemenRbacErrors, readManajemenRbacResponses, readManajemenRbacsData, readManajemenRbacsErrors, readManajemenRbacsResponses, readMyManajemenRbacsData, readMyManajemenRbacsResponses, readPeriodeKepengurusanData, readPeriodeKepengurusanErrors, readPeriodeKepengurusanResponses, readPeriodeKepengurusansData, readPeriodeKepengurusansResponses, readProgramKerjaData, readProgramKerjaErrors, readProgramKerjaResponses, readProgramKerjasData, readProgramKerjasResponses, readRepositoriData, readRepositoriErrors, readRepositoriesData, readRepositoriesResponses, readRepositoriResponses, readRoleData, readRoleErrors, readRoleResponses, readRolesData, readRolesErrors, readRolesResponses, readTransaksiAnggaranData, readTransaksiAnggaranErrors, readTransaksiAnggaranResponses, readUnitData, readUnitErrors, readUnitResponses, readUnitsData, readUnitsResponses, readUserByIdData, readUserByIdErrors, readUserByIdResponses, readUserMeData, readUserMeResponses, readUserRoleData, readUserRoleErrors, readUserRoleResponses, readUserRolesData, readUserRolesResponses, readUsersData, readUsersErrors, readUsersResponses, recoverPasswordData, recoverPasswordErrors, recoverPasswordHtmlContentData, recoverPasswordHtmlContentErrors, recoverPasswordHtmlContentResponses, recoverPasswordResponses, registerUserData, registerUserErrors, registerUserResponses, resetPasswordData, resetPasswordErrors, resetPasswordResponses, testEmailData, testEmailErrors, testEmailResponses, testTokenData, testTokenResponses, updateAnggaranData, updateAnggaranDetailData, updateAnggaranDetailErrors, updateAnggaranDetailResponses, updateAnggaranErrors, updateAnggaranResponses, updateAspirasiData, updateAspirasiErrors, updateAspirasiResponses, updateAspirasiTindakLanjutData, updateAspirasiTindakLanjutErrors, updateAspirasiTindakLanjutResponses, updateEvaluasiData, updateEvaluasiErrors, updateEvaluasiResponses, updateItemData, updateItemErrors, updateItemResponses, updateJabatanData, updateJabatanErrors, updateJabatanResponses, updateManajemenRbacData, updateManajemenRbacErrors, updateManajemenRbacResponses, updatePasswordMeData, updatePasswordMeErrors, updatePasswordMeResponses, updatePeriodeKepengurusanData, updatePeriodeKepengurusanErrors, updatePeriodeKepengurusanResponses, updateProgramKerjaData, updateProgramKerjaErrors, updateProgramKerjaResponses, updateRepositoriData, updateRepositoriErrors, updateRepositoriResponses, updateRoleData, updateRoleErrors, updateRoleResponses, updateTransaksiKeuanganData, updateTransaksiKeuanganErrors, updateTransaksiKeuanganResponses, updateUnitData, updateUnitErrors, updateUnitResponses, updateUserData, updateUserErrors, updateUserMeData, updateUserMeErrors, updateUserMeResponses, updateUserResponses, updateUserRoleData, updateUserRoleErrors, updateUserRoleResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -27,6 +27,146 @@ export class TestService {
             responseType: 'json',
             url: '/api/v1/hello-world',
             ...options
+        });
+    }
+}
+
+export class AspirasiService {
+    /**
+     * Read Aspirasies
+     */
+    public static readAspirasies<ThrowOnError extends boolean = true>(options?: Options<readAspirasiesData, ThrowOnError>) {
+        return (options?.client ?? client).get<readAspirasiesResponses, readAspirasiesErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/aspirasi/',
+            ...options
+        });
+    }
+    
+    /**
+     * Create Aspirasi
+     */
+    public static createAspirasi<ThrowOnError extends boolean = true>(options: Options<createAspirasiData, ThrowOnError>) {
+        return (options.client ?? client).post<createAspirasiResponses, createAspirasiErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/aspirasi/',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Delete Aspirasi
+     */
+    public static deleteAspirasi<ThrowOnError extends boolean = true>(options: Options<deleteAspirasiData, ThrowOnError>) {
+        return (options.client ?? client).delete<deleteAspirasiResponses, deleteAspirasiErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/aspirasi/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Read Aspirasi
+     */
+    public static readAspirasi<ThrowOnError extends boolean = true>(options: Options<readAspirasiData, ThrowOnError>) {
+        return (options.client ?? client).get<readAspirasiResponses, readAspirasiErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/aspirasi/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Update Aspirasi
+     */
+    public static updateAspirasi<ThrowOnError extends boolean = true>(options: Options<updateAspirasiData, ThrowOnError>) {
+        return (options.client ?? client).patch<updateAspirasiResponses, updateAspirasiErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/aspirasi/{id}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+}
+
+export class AspirasiTindakLanjutService {
+    /**
+     * Read Tindak Lanjuts
+     */
+    public static readAspirasiTindakLanjuts<ThrowOnError extends boolean = true>(options: Options<readAspirasiTindakLanjutsData, ThrowOnError>) {
+        return (options.client ?? client).get<readAspirasiTindakLanjutsResponses, readAspirasiTindakLanjutsErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/aspirasi/{aspirasi_id}/tindak-lanjut/',
+            ...options
+        });
+    }
+    
+    /**
+     * Create Tindak Lanjut
+     */
+    public static createAspirasiTindakLanjut<ThrowOnError extends boolean = true>(options: Options<createAspirasiTindakLanjutData, ThrowOnError>) {
+        return (options.client ?? client).post<createAspirasiTindakLanjutResponses, createAspirasiTindakLanjutErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/aspirasi/{aspirasi_id}/tindak-lanjut/',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Delete Tindak Lanjut
+     */
+    public static deleteAspirasiTindakLanjut<ThrowOnError extends boolean = true>(options: Options<deleteAspirasiTindakLanjutData, ThrowOnError>) {
+        return (options.client ?? client).delete<deleteAspirasiTindakLanjutResponses, deleteAspirasiTindakLanjutErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/aspirasi/{aspirasi_id}/tindak-lanjut/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Read Tindak Lanjut
+     */
+    public static readAspirasiTindakLanjut<ThrowOnError extends boolean = true>(options: Options<readAspirasiTindakLanjutData, ThrowOnError>) {
+        return (options.client ?? client).get<readAspirasiTindakLanjutResponses, readAspirasiTindakLanjutErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/aspirasi/{aspirasi_id}/tindak-lanjut/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Update Tindak Lanjut
+     */
+    public static updateAspirasiTindakLanjut<ThrowOnError extends boolean = true>(options: Options<updateAspirasiTindakLanjutData, ThrowOnError>) {
+        return (options.client ?? client).patch<updateAspirasiTindakLanjutResponses, updateAspirasiTindakLanjutErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/aspirasi/{aspirasi_id}/tindak-lanjut/{id}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
         });
     }
 }
@@ -206,6 +346,76 @@ export class ItemsService {
     }
 }
 
+export class JabatanService {
+    /**
+     * Read Jabatans
+     */
+    public static readJabatans<ThrowOnError extends boolean = true>(options?: Options<readJabatansData, ThrowOnError>) {
+        return (options?.client ?? client).get<readJabatansResponses, unknown, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/jabatan/',
+            ...options
+        });
+    }
+    
+    /**
+     * Create Jabatan
+     */
+    public static createJabatan<ThrowOnError extends boolean = true>(options: Options<createJabatanData, ThrowOnError>) {
+        return (options.client ?? client).post<createJabatanResponses, createJabatanErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/jabatan/',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Delete Jabatan
+     */
+    public static deleteJabatan<ThrowOnError extends boolean = true>(options: Options<deleteJabatanData, ThrowOnError>) {
+        return (options.client ?? client).delete<deleteJabatanResponses, deleteJabatanErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/jabatan/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Read Jabatan
+     */
+    public static readJabatan<ThrowOnError extends boolean = true>(options: Options<readJabatanData, ThrowOnError>) {
+        return (options.client ?? client).get<readJabatanResponses, readJabatanErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/jabatan/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Update Jabatan
+     */
+    public static updateJabatan<ThrowOnError extends boolean = true>(options: Options<updateJabatanData, ThrowOnError>) {
+        return (options.client ?? client).patch<updateJabatanResponses, updateJabatanErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/jabatan/{id}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+}
+
 export class ManajemenRbacService {
     /**
      * Read Manajemen Rbacs
@@ -291,6 +501,146 @@ export class ManajemenRbacService {
             responseType: 'json',
             security: [{ scheme: 'bearer', type: 'http' }],
             url: '/api/v1/manajemen-rbac/{id}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+}
+
+export class PeriodeKepengurusanService {
+    /**
+     * Read Periode Kepengurusans
+     */
+    public static readPeriodeKepengurusans<ThrowOnError extends boolean = true>(options?: Options<readPeriodeKepengurusansData, ThrowOnError>) {
+        return (options?.client ?? client).get<readPeriodeKepengurusansResponses, unknown, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/periode_kepengurusan/',
+            ...options
+        });
+    }
+    
+    /**
+     * Create Periode Kepengurusan
+     */
+    public static createPeriodeKepengurusan<ThrowOnError extends boolean = true>(options: Options<createPeriodeKepengurusanData, ThrowOnError>) {
+        return (options.client ?? client).post<createPeriodeKepengurusanResponses, createPeriodeKepengurusanErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/periode_kepengurusan/',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Delete Periode Kepengurusan
+     */
+    public static deletePeriodeKepengurusan<ThrowOnError extends boolean = true>(options: Options<deletePeriodeKepengurusanData, ThrowOnError>) {
+        return (options.client ?? client).delete<deletePeriodeKepengurusanResponses, deletePeriodeKepengurusanErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/periode_kepengurusan/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Read Periode Kepengurusan
+     */
+    public static readPeriodeKepengurusan<ThrowOnError extends boolean = true>(options: Options<readPeriodeKepengurusanData, ThrowOnError>) {
+        return (options.client ?? client).get<readPeriodeKepengurusanResponses, readPeriodeKepengurusanErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/periode_kepengurusan/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Update Periode Kepengurusan
+     */
+    public static updatePeriodeKepengurusan<ThrowOnError extends boolean = true>(options: Options<updatePeriodeKepengurusanData, ThrowOnError>) {
+        return (options.client ?? client).patch<updatePeriodeKepengurusanResponses, updatePeriodeKepengurusanErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/periode_kepengurusan/{id}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+}
+
+export class ProgramKerjaService {
+    /**
+     * Read Program Kerjas
+     */
+    public static readProgramKerjas<ThrowOnError extends boolean = true>(options?: Options<readProgramKerjasData, ThrowOnError>) {
+        return (options?.client ?? client).get<readProgramKerjasResponses, unknown, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/program-kerja/',
+            ...options
+        });
+    }
+    
+    /**
+     * Create Program Kerja
+     */
+    public static createProgramKerja<ThrowOnError extends boolean = true>(options: Options<createProgramKerjaData, ThrowOnError>) {
+        return (options.client ?? client).post<createProgramKerjaResponses, createProgramKerjaErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/program-kerja/',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Delete Program Kerja
+     */
+    public static deleteProgramKerja<ThrowOnError extends boolean = true>(options: Options<deleteProgramKerjaData, ThrowOnError>) {
+        return (options.client ?? client).delete<deleteProgramKerjaResponses, deleteProgramKerjaErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/program-kerja/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Read Program Kerja
+     */
+    public static readProgramKerja<ThrowOnError extends boolean = true>(options: Options<readProgramKerjaData, ThrowOnError>) {
+        return (options.client ?? client).get<readProgramKerjaResponses, readProgramKerjaErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/program-kerja/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Update Program Kerja
+     */
+    public static updateProgramKerja<ThrowOnError extends boolean = true>(options: Options<updateProgramKerjaData, ThrowOnError>) {
+        return (options.client ?? client).patch<updateProgramKerjaResponses, updateProgramKerjaErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/program-kerja/{id}',
             ...options,
             headers: {
                 'Content-Type': 'application/json',
@@ -443,6 +793,76 @@ export class RoleService {
             responseType: 'json',
             security: [{ scheme: 'bearer', type: 'http' }],
             url: '/api/v1/role/{id}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+}
+
+export class UnitService {
+    /**
+     * Read Units
+     */
+    public static readUnits<ThrowOnError extends boolean = true>(options?: Options<readUnitsData, ThrowOnError>) {
+        return (options?.client ?? client).get<readUnitsResponses, unknown, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/unit/',
+            ...options
+        });
+    }
+    
+    /**
+     * Create Unit
+     */
+    public static createUnit<ThrowOnError extends boolean = true>(options: Options<createUnitData, ThrowOnError>) {
+        return (options.client ?? client).post<createUnitResponses, createUnitErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/unit/',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Delete Unit
+     */
+    public static deleteUnit<ThrowOnError extends boolean = true>(options: Options<deleteUnitData, ThrowOnError>) {
+        return (options.client ?? client).delete<deleteUnitResponses, deleteUnitErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/unit/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Read Unit
+     */
+    public static readUnit<ThrowOnError extends boolean = true>(options: Options<readUnitData, ThrowOnError>) {
+        return (options.client ?? client).get<readUnitResponses, readUnitErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/unit/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Update Unit
+     */
+    public static updateUnit<ThrowOnError extends boolean = true>(options: Options<updateUnitData, ThrowOnError>) {
+        return (options.client ?? client).patch<updateUnitResponses, updateUnitErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/unit/{id}',
             ...options,
             headers: {
                 'Content-Type': 'application/json',
@@ -708,6 +1128,258 @@ export class UtilsService {
             responseType: 'json',
             url: '/api/v1/utils/health-check',
             ...options
+        });
+    }
+}
+
+export class KeuanganService {
+    /**
+     * Read Anggaran Details
+     */
+    public static readAnggaranDetails<ThrowOnError extends boolean = true>(options: Options<readAnggaranDetailsData, ThrowOnError>) {
+        return (options.client ?? client).get<readAnggaranDetailsResponses, readAnggaranDetailsErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/anggaran/{anggaran_id}/detail',
+            ...options
+        });
+    }
+    
+    /**
+     * Create Anggaran Detail
+     */
+    public static createAnggaranDetail<ThrowOnError extends boolean = true>(options: Options<createAnggaranDetailData, ThrowOnError>) {
+        return (options.client ?? client).post<createAnggaranDetailResponses, createAnggaranDetailErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/anggaran/{anggaran_id}/detail',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Delete Anggaran Detail
+     */
+    public static deleteAnggaranDetail<ThrowOnError extends boolean = true>(options: Options<deleteAnggaranDetailData, ThrowOnError>) {
+        return (options.client ?? client).delete<deleteAnggaranDetailResponses, deleteAnggaranDetailErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/anggaran/{anggaran_id}/detail/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Update Anggaran Detail
+     */
+    public static updateAnggaranDetail<ThrowOnError extends boolean = true>(options: Options<updateAnggaranDetailData, ThrowOnError>) {
+        return (options.client ?? client).patch<updateAnggaranDetailResponses, updateAnggaranDetailErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/anggaran/{anggaran_id}/detail/{id}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Read Anggarans
+     */
+    public static readAnggarans<ThrowOnError extends boolean = true>(options?: Options<readAnggaransData, ThrowOnError>) {
+        return (options?.client ?? client).get<readAnggaransResponses, readAnggaransErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/anggaran/',
+            ...options
+        });
+    }
+    
+    /**
+     * Create Anggaran
+     */
+    public static createAnggaran<ThrowOnError extends boolean = true>(options: Options<createAnggaranData, ThrowOnError>) {
+        return (options.client ?? client).post<createAnggaranResponses, createAnggaranErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/anggaran/',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Delete Anggaran
+     */
+    public static deleteAnggaran<ThrowOnError extends boolean = true>(options: Options<deleteAnggaranData, ThrowOnError>) {
+        return (options.client ?? client).delete<deleteAnggaranResponses, deleteAnggaranErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/anggaran/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Read Anggaran
+     */
+    public static readAnggaran<ThrowOnError extends boolean = true>(options: Options<readAnggaranData, ThrowOnError>) {
+        return (options.client ?? client).get<readAnggaranResponses, readAnggaranErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/anggaran/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Update Anggaran
+     */
+    public static updateAnggaran<ThrowOnError extends boolean = true>(options: Options<updateAnggaranData, ThrowOnError>) {
+        return (options.client ?? client).patch<updateAnggaranResponses, updateAnggaranErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/anggaran/{id}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Read Transaksi
+     */
+    public static readTransaksiAnggaran<ThrowOnError extends boolean = true>(options: Options<readTransaksiAnggaranData, ThrowOnError>) {
+        return (options.client ?? client).get<readTransaksiAnggaranResponses, readTransaksiAnggaranErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/anggaran/{anggaran_id}/transaksi',
+            ...options
+        });
+    }
+    
+    /**
+     * Create Transaksi
+     */
+    public static createTransaksiKeuangan<ThrowOnError extends boolean = true>(options: Options<createTransaksiKeuanganData, ThrowOnError>) {
+        return (options.client ?? client).post<createTransaksiKeuanganResponses, createTransaksiKeuanganErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/anggaran/{anggaran_id}/transaksi',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Delete Transaksi
+     */
+    public static deleteTransaksiKeuangan<ThrowOnError extends boolean = true>(options: Options<deleteTransaksiKeuanganData, ThrowOnError>) {
+        return (options.client ?? client).delete<deleteTransaksiKeuanganResponses, deleteTransaksiKeuanganErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/anggaran/{anggaran_id}/transaksi/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Update Transaksi
+     */
+    public static updateTransaksiKeuangan<ThrowOnError extends boolean = true>(options: Options<updateTransaksiKeuanganData, ThrowOnError>) {
+        return (options.client ?? client).patch<updateTransaksiKeuanganResponses, updateTransaksiKeuanganErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/anggaran/{anggaran_id}/transaksi/{id}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+}
+
+export class EvaluasiService {
+    /**
+     * Read Evaluasies
+     */
+    public static readEvaluasies<ThrowOnError extends boolean = true>(options?: Options<readEvaluasiesData, ThrowOnError>) {
+        return (options?.client ?? client).get<readEvaluasiesResponses, readEvaluasiesErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/evaluasi/',
+            ...options
+        });
+    }
+    
+    /**
+     * Create Evaluasi
+     */
+    public static createEvaluasi<ThrowOnError extends boolean = true>(options: Options<createEvaluasiData, ThrowOnError>) {
+        return (options.client ?? client).post<createEvaluasiResponses, createEvaluasiErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/evaluasi/',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Delete Evaluasi
+     */
+    public static deleteEvaluasi<ThrowOnError extends boolean = true>(options: Options<deleteEvaluasiData, ThrowOnError>) {
+        return (options.client ?? client).delete<deleteEvaluasiResponses, deleteEvaluasiErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/evaluasi/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Read Evaluasi
+     */
+    public static readEvaluasi<ThrowOnError extends boolean = true>(options: Options<readEvaluasiData, ThrowOnError>) {
+        return (options.client ?? client).get<readEvaluasiResponses, readEvaluasiErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/evaluasi/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Update Evaluasi
+     */
+    public static updateEvaluasi<ThrowOnError extends boolean = true>(options: Options<updateEvaluasiData, ThrowOnError>) {
+        return (options.client ?? client).patch<updateEvaluasiResponses, updateEvaluasiErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/evaluasi/{id}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
         });
     }
 }
