@@ -5,6 +5,7 @@ import {
   Megaphone,
   Shield,
   Users,
+  Wallet,
 } from "lucide-react"
 
 import { SidebarAppearance } from "@/components/Common/Appearance"
@@ -37,16 +38,24 @@ const aspirasiItem: Item = {
   path: "/aspirasi",
 }
 
+const keuanganItem: Item = {
+  icon: Wallet,
+  title: "Keuangan",
+  path: "/keuangan",
+}
+
 export function AppSidebar() {
   const { user: currentUser } = useAuth()
   const { hasPermission } = useRbac()
 
   const canReadAkun = hasPermission("AKUN", "READ")
   const canReadAspirasi = hasPermission("ASPIRASI", "READ")
+  const canReadKeuangan = hasPermission("KEUANGAN", "READ")
 
   const items = [...baseItems]
   if (canReadAkun) items.push(...akunItems)
   if (canReadAspirasi) items.push(aspirasiItem)
+  if (canReadKeuangan) items.push(keuanganItem)
 
   return (
     <Sidebar collapsible="icon">
