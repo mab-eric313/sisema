@@ -1,4 +1,11 @@
-import { Briefcase, Home, KeyRound, Shield, Users } from "lucide-react"
+import {
+  Briefcase,
+  Home,
+  KeyRound,
+  Megaphone,
+  Shield,
+  Users,
+} from "lucide-react"
 
 import { SidebarAppearance } from "@/components/Common/Appearance"
 import { Logo } from "@/components/Common/Logo"
@@ -24,12 +31,22 @@ const akunItems: Item[] = [
   { icon: KeyRound, title: "Manajemen RBAC", path: "/manajemen-rbac" },
 ]
 
+const aspirasiItem: Item = {
+  icon: Megaphone,
+  title: "Aspirasi",
+  path: "/aspirasi",
+}
+
 export function AppSidebar() {
   const { user: currentUser } = useAuth()
   const { hasPermission } = useRbac()
 
   const canReadAkun = hasPermission("AKUN", "READ")
-  const items = canReadAkun ? [...baseItems, ...akunItems] : baseItems
+  const canReadAspirasi = hasPermission("ASPIRASI", "READ")
+
+  const items = [...baseItems]
+  if (canReadAkun) items.push(...akunItems)
+  if (canReadAspirasi) items.push(aspirasiItem)
 
   return (
     <Sidebar collapsible="icon">
