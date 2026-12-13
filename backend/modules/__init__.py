@@ -1,3 +1,6 @@
+from modules.anggaran_detail.anggaran_detail_model import AnggaranDetail
+from modules.aspirasi.aspirasi_model import Aspirasi
+from modules.aspirasi_tindak_lanjut.aspirasi_tindak_lanjut_model import AspirasiTindakLanjut
 from modules.item.item_model import Item
 from modules.manajemen_rbac.manajemen_rbac_model import ManajemenRBAC
 from modules.periode_kepengurusan.periode_kepengurusan_model import PeriodeKepengurusan
@@ -9,6 +12,9 @@ from modules.user.user_model import User
 from modules.user_role.user_role_model import UserRole
 
 __all__ = [
+    "AnggaranDetail",
+    "Aspirasi",
+    "AspirasiTindakLanjut",
     "Item",
     "ManajemenRBAC",
     "PeriodeKepengurusan",

@@ -1,4 +1,4 @@
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Optional
 from enum import StrEnum
 from datetime import datetime
 
@@ -32,8 +32,8 @@ class ProgramKerjaBase(SQLModel):
     tanggal_berakhir: datetime = Field(nullable=False)
     status: StatusEnum = Field(default=StatusEnum.RENCANA, nullable=False)
     indikator_keberhasilan: str | None = Field(default=None, sa_column=Column(Text))
-    id_periode_kepengurusan: int = Field(
-        foreign_key="periodekepengurusan.id", nullable=False
+    id_periode_kepengurusan: int | None = Field(
+        default=None, foreign_key="periodekepengurusan.id", nullable=True
     )
 
 
@@ -43,7 +43,7 @@ class ProgramKerja(ProgramKerjaBase, table=True):
     id: int | None = Field(default=None, primary_key=True)
 
     unit: "Unit" = Relationship(back_populates="program_kerja")
-    periode_kepengurusan: "PeriodeKepengurusan" = Relationship(
+    periode_kepengurusan: Optional["PeriodeKepengurusan"] = Relationship(
         back_populates="program_kerja"
     )
     anggarans: list["Anggaran"] = Relationship(back_populates="program_kerja")

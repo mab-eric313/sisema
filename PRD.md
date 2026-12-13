@@ -108,7 +108,7 @@ Hasil pengecekan real kode di `backend/modules/` dan `frontend/src/routes/_layou
 | **KEUANGAN** | `backend/modules/keuangan/` | ✅ **SELESAI** (CRUD anggaran, detail, transaksi) | ❌ **BELUM DIKERJAKAN** | Tabel ERD: `anggaran`, `anggaran_detail`, `transaksi_keuangan`. Endpoint + migration lengkap. Lihat §4.6 |
 | **EVALUASI** | `backend/modules/evaluasi/` | ✅ **SELESAI** (CRUD evaluasi + publish draft→final) | ❌ **BELUM DIKERJAKAN** | Tabel ERD: `evaluasi`. Endpoint + migration lengkap. Lihat §4.4 |
 | **PENGAWASAN** | _(belum ada folder)_ | ❌ **BELUM DIKERJAKAN** | ❌ **BELUM DIKERJAKAN** | Tabel ERD: `pengawasan` + `pengawasan_temuan`. Lihat §4.5 |
-| **ASPIRASI** | _(belum ada folder)_ | ❌ **BELUM DIKERJAKAN** | ❌ **BELUM DIKERJAKAN** | Tabel ERD: `aspirasi` + `aspirasi_tindak_lanjut`. Lihat §4.7 |
+| **ASPIRASI** | `backend/modules/aspirasi/` + `aspirasi_tindak_lanjut/` | ✅ **SELESAI** (CRUD, RBAC, anonimisasi identitas, tindak lanjut, dan migrasi) | ❌ **BELUM DIKERJAKAN** | Backend dan test selesai; frontend belum tersedia. `id_periode_kepengurusan` opsional sesuai aturan §4.7. |
 | **PERSIDANGAN** | _(belum ada folder)_ | ❌ **BELUM DIKERJAKAN** | ❌ **BELUM DIKERJAKAN** | Tabel ERD: `persidangan`. Lihat §4.8 |
 
 ### 3.3 Tabel Pendukung (Tidak Ada Modul Eksplisit)
@@ -365,13 +365,17 @@ TransaksiKeuangan
 
 ---
 
-### 4.7 ASPIRASI ❌ [BELUM DIKERJAKAN]
+### 4.7 ASPIRASI — Backend ✅ SELESAI, Frontend ❌ BELUM DIKERJAKAN
 
 **Tabel ERD**: `aspirasi` + `aspirasi_tindak_lanjut`.
 
 **Tujuan**: Saluran pengaduan/masukan mahasiswa kepada senate. Bisa anonim atau teridentifikasi, dengan alur verifikasi → diproses → selesai.
 
-**Kolom utama `aspirasi`**: id, judul, link_form, nama_lengkap, prodi (enum 11 prodi), nim, anonim (boolean, default=1), kategori, tanggal_masuk, status (masuk/diverifikasi/diproses/selesai/ditolak), prioritas (rendah/sedang/tinggi).
+**Kolom utama `aspirasi`**: id, judul, link_form, nama_lengkap, prodi (enum 11 prodi), nim, anonim (boolean, default=1), kategori, tanggal_masuk, status (masuk/diverifikasi/diproses/selesai/ditolak), prioritas (rendah/sedang/tinggi), `id_periode_kepengurusan` (nullable).
+
+**Aturan periode**: Aspirasi tidak wajib terkait dengan periode kepengurusan karena dapat masuk kapan saja. Jangan menetapkan periode aktif secara otomatis. Kolom `id_periode_kepengurusan` tetap nullable; isi hanya bila aspirasi secara eksplisit perlu dikelompokkan atau ditugaskan ke suatu periode. Tidak diperlukan backfill maupun perubahan menjadi `NOT NULL` berdasarkan aturan saat ini.
+
+**Status implementasi backend**: CRUD, RBAC, penyembunyian identitas pelapor ketika `anonim=true`, tindak lanjut dengan cascade delete, dan migrasi telah diuji.
 
 **RBAC**: ADMIN CRUD, KASEMA/SEKJ/BPI R, KOORLEG R+U, KOM3 CRUD, lainnya -.
 

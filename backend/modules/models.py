@@ -1,12 +1,13 @@
 from sqlmodel import SQLModel
 
+from modules.aspirasi.aspirasi_model import Aspirasi
+from modules.aspirasi_tindak_lanjut.aspirasi_tindak_lanjut_model import AspirasiTindakLanjut
 from modules.auth.auth_model import *
 from modules.evaluasi.evaluasi_model import Evaluasi, EvaluasiResponse, EvaluasiResponses
 from modules.item.item_model import Item
 from modules.jabatan.jabatan_model import Jabatan
 from modules.keuangan.keuangan_model import (
     Anggaran,
-    AnggaranDetail,
     AnggaranResponse,
     AnggaranResponses,
     TransaksiKeuangan,

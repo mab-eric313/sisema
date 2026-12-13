@@ -1,17 +1,19 @@
-from enum import StrEnum
-from datetime import datetime
-from typing import TYPE_CHECKING
 import uuid
+from datetime import datetime
+from enum import StrEnum
+from typing import TYPE_CHECKING
 
 from sqlalchemy import Column, Text
-from sqlmodel import SQLModel, Field, Relationship
+from sqlmodel import Field, Relationship, SQLModel
 
+from modules.anggaran_detail.anggaran_detail_model import AnggaranDetail
 from modules.utils.utils_service import get_datetime_utc
 
 if TYPE_CHECKING:
-    from modules.user.user_model import User
-    from modules.repositori.repositori_model import Repositori
+    from modules.anggaran_detail.anggaran_detail_model import AnggaranDetail
     from modules.program_kerja.program_kerja_model import ProgramKerja
+    from modules.repositori.repositori_model import Repositori
+    from modules.user.user_model import User
 
 
 class StatusAnggaran(StrEnum):
@@ -38,14 +40,14 @@ class Anggaran(AnggaranBase, table=True):
     id: int | None = Field(default=None, primary_key=True)
     created_at: datetime | None = Field(default_factory=get_datetime_utc)
 
-    user: "User" = Relationship(
+    user: User = Relationship(
         sa_relationship_kwargs={"foreign_keys": "[Anggaran.approved_by]"}
     )
-    program_kerja: "ProgramKerja" = Relationship(back_populates="anggarans")
-    anggaran_details: list["AnggaranDetail"] = Relationship(
+    program_kerja: ProgramKerja = Relationship(back_populates="anggarans")
+    anggaran_details: list[AnggaranDetail] = Relationship(
         back_populates="anggaran", cascade_delete=True
     )
-    transaksi_keuangans: list["TransaksiKeuangan"] = Relationship(
+    transaksi_keuangans: list[TransaksiKeuangan] = Relationship(
         back_populates="anggaran"
     )
 
@@ -73,40 +75,6 @@ class AnggaranResponses(SQLModel):
     count: int
 
 
-class AnggaranDetailBase(SQLModel):
-    id_anggaran: int = Field(foreign_key="anggaran.id", nullable=False, ondelete="CASCADE")
-    uraian: str = Field(sa_column=Column(Text))
-    jumlah: int = Field(nullable=False)
-    harga_satuan: float = Field(nullable=False)
-    subtotal: float = Field(nullable=False)
-
-
-class AnggaranDetail(AnggaranDetailBase, table=True):
-    id: int | None = Field(default=None, primary_key=True)
-
-    anggaran: "Anggaran" = Relationship(back_populates="anggaran_details")
-
-
-class AnggaranDetailCreate(AnggaranDetailBase):
-    pass
-
-
-class AnggaranDetailUpdate(SQLModel):
-    uraian: str | None = Field(default=None, sa_column=Column(Text))
-    jumlah: int | None = None
-    harga_satuan: float | None = None
-    subtotal: float | None = None
-
-
-class AnggaranDetailResponse(AnggaranDetailBase):
-    id: int
-
-
-class AnggaranDetailResponses(SQLModel):
-    data: list[AnggaranDetailResponse]
-    count: int
-
-
 class TransaksiKeuanganBase(SQLModel):
     id_anggaran: int = Field(foreign_key="anggaran.id", nullable=False)
     tanggal: datetime = Field(nullable=False)
@@ -120,8 +88,8 @@ class TransaksiKeuangan(TransaksiKeuanganBase, table=True):
     id: int | None = Field(default=None, primary_key=True)
     created_at: datetime | None = Field(default_factory=get_datetime_utc)
 
-    anggaran: "Anggaran" = Relationship(back_populates="transaksi_keuangans")
-    bukti_dokumen: "Repositori" = Relationship(back_populates="transaksi_keuangans")
+    anggaran: Anggaran = Relationship(back_populates="transaksi_keuangans")
+    bukti_dokumen: Repositori = Relationship(back_populates="transaksi_keuangans")
 
 
 class TransaksiKeuanganCreate(TransaksiKeuanganBase):

@@ -1,32 +1,28 @@
-from typing import Annotated, Any
+from typing import Any
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends
 
-from api.deps import RequireManajemenAccess, SessionDep, CurrentUser
+from api.deps import CurrentUser, RequireManajemenAccess, SessionDep
 from modules.keuangan import keuangan_repository as crud
 from modules.keuangan.keuangan_model import (
     Anggaran,
     AnggaranCreate,
-    AnggaranUpdate,
     AnggaranResponse,
     AnggaranResponses,
-    AnggaranDetail,
-    AnggaranDetailCreate,
-    AnggaranDetailUpdate,
-    AnggaranDetailResponse,
-    AnggaranDetailResponses,
+    AnggaranUpdate,
     TransaksiKeuangan,
     TransaksiKeuanganCreate,
-    TransaksiKeuanganUpdate,
     TransaksiKeuanganResponse,
     TransaksiKeuanganResponses,
+    TransaksiKeuanganUpdate,
+)
+from modules.manajemen_rbac.manajemen_rbac_model import (
+    ManajemenRBACEnum as mre,
 )
 from modules.manajemen_rbac.manajemen_rbac_model import (
     PermissionEnum as pe,
-    ManajemenRBACEnum as mre,
 )
 from modules.models import Message
-
 
 router = APIRouter(prefix="/anggaran", tags=["Keuangan"])
 
@@ -79,8 +75,9 @@ def update_anggaran(
     data_in: AnggaranUpdate,
     current_user: CurrentUser,
 ) -> Anggaran:
-    from modules.user_role.user_role_model import UserRole
     from sqlmodel import select
+
+    from modules.user_role.user_role_model import UserRole
 
     statement = select(UserRole).where(UserRole.id_user == current_user.id)
     user_role = session.exec(statement).first()
@@ -97,67 +94,6 @@ def update_anggaran(
 )
 def delete_anggaran(session: SessionDep, id: int) -> Message:
     return crud.delete_anggaran(session=session, id=id)
-
-
-# --- Detail Anggaran ---
-
-
-@router.post(
-    "/{anggaran_id}/detail",
-    operation_id="create_anggaran_detail",
-    dependencies=[Depends(RequireManajemenAccess(nama_manajemen=mre.KEUANGAN, crud_action=pe.CREATE))],
-    response_model=AnggaranDetailResponse,
-)
-def create_anggaran_detail(
-    session: SessionDep,
-    anggaran_id: int,
-    data_in: AnggaranDetailCreate,
-) -> AnggaranDetail:
-    return crud.create_anggaran_detail(session=session, anggaran_id=anggaran_id, data_in=data_in)
-
-
-@router.get(
-    "/{anggaran_id}/detail",
-    operation_id="read_anggaran_details",
-    dependencies=[Depends(RequireManajemenAccess(nama_manajemen=mre.KEUANGAN, crud_action=pe.READ))],
-    response_model=AnggaranDetailResponses,
-)
-def read_anggaran_details(
-    session: SessionDep,
-    anggaran_id: int,
-    skip: int = 0,
-    limit: int = 200,
-) -> AnggaranDetailResponses:
-    return crud.read_anggaran_details(session=session, anggaran_id=anggaran_id, skip=skip, limit=limit)
-
-
-@router.patch(
-    "/{anggaran_id}/detail/{id}",
-    operation_id="update_anggaran_detail",
-    dependencies=[Depends(RequireManajemenAccess(nama_manajemen=mre.KEUANGAN, crud_action=pe.UPDATE))],
-    response_model=AnggaranDetailResponse,
-)
-def update_anggaran_detail(
-    session: SessionDep,
-    anggaran_id: int,
-    id: int,
-    data_in: AnggaranDetailUpdate,
-) -> AnggaranDetail:
-    return crud.update_anggaran_detail(session=session, anggaran_id=anggaran_id, id=id, data_in=data_in)
-
-
-@router.delete(
-    "/{anggaran_id}/detail/{id}",
-    operation_id="delete_anggaran_detail",
-    dependencies=[Depends(RequireManajemenAccess(nama_manajemen=mre.KEUANGAN, crud_action=pe.DELETE))],
-    response_model=Message,
-)
-def delete_anggaran_detail(
-    session: SessionDep,
-    anggaran_id: int,
-    id: int,
-) -> Message:
-    return crud.delete_anggaran_detail(session=session, anggaran_id=anggaran_id, id=id)
 
 
 # --- Transaksi Keuangan ---

@@ -1,7 +1,7 @@
 """add_keuangan_and_evaluasi_tables
 
 Revision ID: cfbc77f8bd28
-Revises: 4507b17fa100
+Revises: 2f45d7adde78
 Create Date: 2026-12-12 15:15:27.964644
 
 """
@@ -13,7 +13,7 @@ import sqlalchemy as sa
 
 # revision identifiers, used by Alembic.
 revision: str = 'cfbc77f8bd28'
-down_revision: Union[str, Sequence[str], None] = '4507b17fa100'
+down_revision: Union[str, Sequence[str], None] = '2f45d7adde78'
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 
