@@ -1,1 +1,82 @@
-Generic single-database configuration.
+# SISEMA Database Migrations
+
+## Migration graph
+
+Current linear graph:
+
+```text
+<base>
+└── 2f45d7adde78 (initialize_models)
+    └── cfbc77f8bd28 (add_keuangan_and_evaluasi_tables)
+        └── bri20261212 (reconcile_baseline_schema; one-way bridge)
+            └── aspirasi20261213 (create_aspirasi_tables)
+                └── 8a760bb4e719 (add_aspirasi_periode_foreign_key; current head)
+```
+
+Verify the graph and active head from `backend/`:
+
+```bash
+uv run alembic history
+uv run alembic heads
+```
+
+Apply all migrations with the configured database URL:
+
+```bash
+uv run alembic upgrade head
+```
+
+Run a full fresh-database/upgrade-path validation with the migration tests:
+
+```bash
+uv run pytest tests/test_bridge_migration.py tests/test_aspirasi_migration.py
+```
+
+Those migration tests require `DATABASE_URL` to point to the approved disposable admin database named `sisema_migration_test`. They create and drop only allowlisted disposable test databases; never point this variable at a production database.
+
+## Requirements and bridge behavior
+
+Use PostgreSQL and configure `DATABASE_URL` as documented by the backend environment configuration. The bridge revision `bri20261212` reconciles existing schema with current SQLModel metadata. It is intentionally one-way/irreversible: its downgrade is not supported (`down_revision` is set but the downgrade implementation raises an error). Back up the database before upgrading through it; do not rely on downgrade as a rollback strategy.
+
+## Backup and restore
+
+Before any migration, use PostgreSQL's `pg_dump` to create a custom-format backup and verify that the dump completed:
+
+```bash
+pg_dump --format=custom --file=sisema-before-migration.dump "$DATABASE_URL"
+```
+
+To restore, first stop application writes and restore into the intended database (restore may replace existing objects):
+
+```bash
+pg_restore --clean --if-exists --dbname="$DATABASE_URL" sisema-before-migration.dump
+```
+
+Confirm the target database and backup path before running either command. Keep the backup until the migration and application checks have succeeded.
+
+## Nullable column: `id_periode_kepengurusan`
+
+The column `aspirasi.id_periode_kepengurusan` is currently **nullable** (`NULL`). It was added by revision `8a760bb4e719` to link Aspirasi records to a `periodekepengurusan` row via foreign key, but historical Aspirasi data may lack a valid period assignment yet.
+
+### Required business decision
+
+A business rule must be decided for assigning historical Aspirasi records to a kepengurusan period before backfilling existing data. Options include:
+- Mapping old records to the most recent known period based on `tanggal_masuk`.
+- Setting a placeholder or default period if no clear mapping exists.
+- Leaving records unassigned until manually reviewed.
+
+Only after that mapping is agreed upon and the backfill script is validated should a follow-up migration make the column `NOT NULL`. A sample backfill approach would be:
+
+```sql
+-- Example: assign unassigned records to the period whose dates cover the aspirasi entry date
+UPDATE aspirasi
+SET id_periode_kepengurusan = (
+    SELECT id FROM periodekepengurusan
+    WHERE tanggal_mulai <= aspirasi.tanggal_masuk
+      AND tanggal_selesai >= aspirasi.tanggal_masuk
+    ORDER BY id ASC LIMIT 1
+)
+WHERE id_periode_kepengurusan IS NULL;
+```
+
+Validate the backfill against the above logic before applying a `NOT NULL` constraint migration.

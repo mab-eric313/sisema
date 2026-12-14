@@ -10,6 +10,7 @@ from modules.utils.utils_service import get_datetime_utc
 
 if TYPE_CHECKING:
     from modules.repositori_versi.repositori_versi_model import RepositoriVersi
+    from modules.keuangan.keuangan_model import TransaksiKeuangan
 
 
 class RepositoriForm(SQLModel):
@@ -44,6 +45,9 @@ class Repositori(RepositoriBase, table=True):
 
     repositori_versis: list["RepositoriVersi"] = Relationship(
         back_populates="repositori", cascade_delete=True
+    )
+    transaksi_keuangans: list["TransaksiKeuangan"] = Relationship(
+        back_populates="bukti_dokumen"
     )
 
 

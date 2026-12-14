@@ -95,7 +95,7 @@ DEFAULT_RBAC_MATRIX: dict[re, dict[mre, list[pe]]] = {
         mre.KEUANGAN: list(_R),
         mre.EVALUASI: list(_NONE),
         mre.PENGAWASAN: list(_RU),
-        mre.ASPIRASI: list(_RU),
+        mre.ASPIRASI: list(_R),
         mre.PERSIDANGAN: list(_RU),
     },
     re.KOORYUD: {
@@ -105,7 +105,7 @@ DEFAULT_RBAC_MATRIX: dict[re, dict[mre, list[pe]]] = {
         mre.KEUANGAN: list(_R),
         mre.EVALUASI: list(_NONE),
         mre.PENGAWASAN: list(_RU),
-        mre.ASPIRASI: list(_RU),
+        mre.ASPIRASI: list(_R),
         mre.PERSIDANGAN: list(_RU),
     },
     re.KOM1: {

@@ -1,2 +1,8 @@
 .env
 *.bak
+# OpenAPI generation temporary cache
+openapi_new.json
+# Vite bundler cache
+frontend/.vite/
+# FastAPI dev server logs
+backend/.fastapi-dev*.log

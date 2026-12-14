@@ -9,8 +9,13 @@ from modules.role.role_model import RoleResponse
 from modules.utils.utils_service import get_datetime_utc
 
 if TYPE_CHECKING:
+    from modules.evaluasi.evaluasi_model import Evaluasi
     from modules.item.item_model import Item
+<<<<<<< HEAD
     from modules.keanggotaan.keanggotaan_model import Keanggotaan
+=======
+    from modules.keuangan.keuangan_model import Anggaran
+>>>>>>> 63dc32ceff13f2654f6e468b2785c24bd8459a97
     from modules.repositori_versi.repositori_versi_model import RepositoriVersi
     from modules.user_role.user_role_model import UserRole
 
@@ -64,6 +69,8 @@ class User(UserBase, table=True):
         back_populates="users", cascade_delete=True
     )
     keanggotaan: list["Keanggotaan"] = Relationship(back_populates="user")
+    anggarans: list["Anggaran"] = Relationship(back_populates="user")  # type: ignore
+    evaluasis: list["Evaluasi"] = Relationship(back_populates="user")  # type: ignore
 
 
 # Properties to return via API, id is always required

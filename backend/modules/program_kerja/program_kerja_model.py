@@ -1,4 +1,4 @@
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Optional
 from enum import StrEnum
 from datetime import datetime
 
@@ -9,10 +9,11 @@ from modules.utils.utils_service import get_datetime_utc
 
 
 if TYPE_CHECKING:
+    from modules.evaluasi.evaluasi_model import Evaluasi
+    from modules.jabatan.jabatan_model import Jabatan
+    from modules.keuangan.keuangan_model import Anggaran
+    from modules.periode_kepengurusan.periode_kepengurusan_model import PeriodeKepengurusan
     from modules.unit.unit_model import Unit
-    from modules.periode_kepengurusan.periode_kepengurusan_model import (
-        PeriodeKepengurusan
-    )
 
 
 class StatusEnum(StrEnum):
@@ -42,9 +43,11 @@ class ProgramKerja(ProgramKerjaBase, table=True):
     id: int | None = Field(default=None, primary_key=True)
 
     unit: "Unit" = Relationship(back_populates="program_kerja")
-    periode_kepengurusan: "PeriodeKepengurusan" = Relationship(
+    periode_kepengurusan: Optional["PeriodeKepengurusan"] = Relationship(
         back_populates="program_kerja"
     )
+    anggarans: list["Anggaran"] = Relationship(back_populates="program_kerja")
+    evaluasis: list["Evaluasi"] = Relationship(back_populates="program_kerja")  # type: ignore
 
 
 class ProgramKerjaCreate(ProgramKerjaBase):

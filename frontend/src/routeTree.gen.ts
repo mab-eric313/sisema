@@ -15,7 +15,10 @@ import { Route as RecoverPasswordRouteImport } from './routes/recover-password'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as LayoutIndexRouteImport } from './routes/_layout/index'
+import { Route as LayoutAspirasiRouteImport } from './routes/_layout/aspirasi'
+import { Route as LayoutEvaluasiRouteImport } from './routes/_layout/evaluasi'
 import { Route as LayoutItemsRouteImport } from './routes/_layout/items'
+import { Route as LayoutKeuanganRouteImport } from './routes/_layout/keuangan'
 import { Route as LayoutManajemenRbacRouteImport } from './routes/_layout/manajemen-rbac'
 import { Route as LayoutRolesRouteImport } from './routes/_layout/roles'
 import { Route as LayoutSettingsRouteImport } from './routes/_layout/settings'
@@ -50,9 +53,24 @@ const LayoutIndexRoute = LayoutIndexRouteImport.update({
   path: '/',
   getParentRoute: () => LayoutRoute,
 } as any)
+const LayoutAspirasiRoute = LayoutAspirasiRouteImport.update({
+  id: '/aspirasi',
+  path: '/aspirasi',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutEvaluasiRoute = LayoutEvaluasiRouteImport.update({
+  id: '/evaluasi',
+  path: '/evaluasi',
+  getParentRoute: () => LayoutRoute,
+} as any)
 const LayoutItemsRoute = LayoutItemsRouteImport.update({
   id: '/items',
   path: '/items',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutKeuanganRoute = LayoutKeuanganRouteImport.update({
+  id: '/keuangan',
+  path: '/keuangan',
   getParentRoute: () => LayoutRoute,
 } as any)
 const LayoutManajemenRbacRoute = LayoutManajemenRbacRouteImport.update({
@@ -82,7 +100,10 @@ export interface FileRoutesByFullPath {
   '/recover-password': typeof RecoverPasswordRoute
   '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
+  '/aspirasi': typeof LayoutAspirasiRoute
+  '/evaluasi': typeof LayoutEvaluasiRoute
   '/items': typeof LayoutItemsRoute
+  '/keuangan': typeof LayoutKeuanganRoute
   '/manajemen-rbac': typeof LayoutManajemenRbacRoute
   '/roles': typeof LayoutRolesRoute
   '/settings': typeof LayoutSettingsRoute
@@ -93,7 +114,10 @@ export interface FileRoutesByTo {
   '/recover-password': typeof RecoverPasswordRoute
   '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
+  '/aspirasi': typeof LayoutAspirasiRoute
+  '/evaluasi': typeof LayoutEvaluasiRoute
   '/items': typeof LayoutItemsRoute
+  '/keuangan': typeof LayoutKeuanganRoute
   '/manajemen-rbac': typeof LayoutManajemenRbacRoute
   '/roles': typeof LayoutRolesRoute
   '/settings': typeof LayoutSettingsRoute
@@ -107,7 +131,10 @@ export interface FileRoutesById {
   '/recover-password': typeof RecoverPasswordRoute
   '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
+  '/_layout/aspirasi': typeof LayoutAspirasiRoute
+  '/_layout/evaluasi': typeof LayoutEvaluasiRoute
   '/_layout/items': typeof LayoutItemsRoute
+  '/_layout/keuangan': typeof LayoutKeuanganRoute
   '/_layout/manajemen-rbac': typeof LayoutManajemenRbacRoute
   '/_layout/roles': typeof LayoutRolesRoute
   '/_layout/settings': typeof LayoutSettingsRoute
@@ -122,7 +149,10 @@ export interface FileRouteTypes {
     | '/recover-password'
     | '/reset-password'
     | '/signup'
+    | '/aspirasi'
+    | '/evaluasi'
     | '/items'
+    | '/keuangan'
     | '/manajemen-rbac'
     | '/roles'
     | '/settings'
@@ -133,7 +163,10 @@ export interface FileRouteTypes {
     | '/recover-password'
     | '/reset-password'
     | '/signup'
+    | '/aspirasi'
+    | '/evaluasi'
     | '/items'
+    | '/keuangan'
     | '/manajemen-rbac'
     | '/roles'
     | '/settings'
@@ -146,7 +179,10 @@ export interface FileRouteTypes {
     | '/recover-password'
     | '/reset-password'
     | '/signup'
+    | '/_layout/aspirasi'
+    | '/_layout/evaluasi'
     | '/_layout/items'
+    | '/_layout/keuangan'
     | '/_layout/manajemen-rbac'
     | '/_layout/roles'
     | '/_layout/settings'
@@ -206,11 +242,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutIndexRouteImport
       parentRoute: typeof LayoutRoute
     }
+    '/_layout/aspirasi': {
+      id: '/_layout/aspirasi'
+      path: '/aspirasi'
+      fullPath: '/aspirasi'
+      preLoaderRoute: typeof LayoutAspirasiRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/evaluasi': {
+      id: '/_layout/evaluasi'
+      path: '/evaluasi'
+      fullPath: '/evaluasi'
+      preLoaderRoute: typeof LayoutEvaluasiRouteImport
+      parentRoute: typeof LayoutRoute
+    }
     '/_layout/items': {
       id: '/_layout/items'
       path: '/items'
       fullPath: '/items'
       preLoaderRoute: typeof LayoutItemsRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/keuangan': {
+      id: '/_layout/keuangan'
+      path: '/keuangan'
+      fullPath: '/keuangan'
+      preLoaderRoute: typeof LayoutKeuanganRouteImport
       parentRoute: typeof LayoutRoute
     }
     '/_layout/manajemen-rbac': {
@@ -245,7 +302,10 @@ declare module '@tanstack/react-router' {
 }
 
 interface LayoutRouteChildren {
+  LayoutAspirasiRoute: typeof LayoutAspirasiRoute
+  LayoutEvaluasiRoute: typeof LayoutEvaluasiRoute
   LayoutItemsRoute: typeof LayoutItemsRoute
+  LayoutKeuanganRoute: typeof LayoutKeuanganRoute
   LayoutManajemenRbacRoute: typeof LayoutManajemenRbacRoute
   LayoutRolesRoute: typeof LayoutRolesRoute
   LayoutSettingsRoute: typeof LayoutSettingsRoute
@@ -254,7 +314,10 @@ interface LayoutRouteChildren {
 }
 
 const LayoutRouteChildren: LayoutRouteChildren = {
+  LayoutAspirasiRoute: LayoutAspirasiRoute,
+  LayoutEvaluasiRoute: LayoutEvaluasiRoute,
   LayoutItemsRoute: LayoutItemsRoute,
+  LayoutKeuanganRoute: LayoutKeuanganRoute,
   LayoutManajemenRbacRoute: LayoutManajemenRbacRoute,
   LayoutRolesRoute: LayoutRolesRoute,
   LayoutSettingsRoute: LayoutSettingsRoute,
