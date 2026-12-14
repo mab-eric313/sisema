@@ -105,10 +105,10 @@ Hasil pengecekan real kode di `backend/modules/` dan `frontend/src/routes/_layou
 | **UNIT** | `backend/modules/unit/` | ✅ Selesai (CRUD unit organisasi) | _(no explicit route)_ | Model & CRUD API sudah jadi, belum ada halaman frontend khusus |
 | **PROGRAM_KERJA** | `backend/modules/program_kerja/` | ✅ Selesai (CRUD proker) | _(no explicit route)_ | Model + repository + controller selesai. TODO: relasi `periode_kepengurusan`. Belum ada halaman frontend. |
 | **REPOSITORI_DOKUMEN** | `backend/modules/repositori/` + `repositori_versi/` | ✅ Selesai (CRUD dokumen + upload Cloudinary versi) | _(no explicit route)_ | Upload file → Cloudinary simpan `id_public`, `link_file`, `resource_type`. Belum ada halaman frontend. |
-| **KEUANGAN** | `backend/modules/keuangan/` | ✅ **SELESAI** (CRUD anggaran, detail, transaksi) | ❌ **BELUM DIKERJAKAN** | Tabel ERD: `anggaran`, `anggaran_detail`, `transaksi_keuangan`. Endpoint + migration lengkap. Lihat §4.6 |
-| **EVALUASI** | `backend/modules/evaluasi/` | ✅ **SELESAI** (CRUD evaluasi + publish draft→final) | ❌ **BELUM DIKERJAKAN** | Tabel ERD: `evaluasi`. Endpoint + migration lengkap. Lihat §4.4 |
+| **KEUANGAN** | `backend/modules/keuangan/` | ✅ **SELESAI** (CRUD anggaran, detail, transaksi) | ✅ **SELESAI** (daftar, filter, CRUD anggaran, detail transaksi) | Tabel ERD: `anggaran`, `anggaran_detail`, `transaksi_keuangan`. Endpoint + migration lengkap. Lihat §4.6 |
+| **EVALUASI** | `backend/modules/evaluasi/` | ✅ **SELESAI** (CRUD evaluasi + publish draft→final) | ✅ **SELESAI** (daftar, filter, CRUD evaluasi, detail) | Tabel ERD: `evaluasi`. Endpoint + migration lengkap. Lihat §4.4 |
 | **PENGAWASAN** | _(belum ada folder)_ | ❌ **BELUM DIKERJAKAN** | ❌ **BELUM DIKERJAKAN** | Tabel ERD: `pengawasan` + `pengawasan_temuan`. Lihat §4.5 |
-| **ASPIRASI** | `backend/modules/aspirasi/` + `aspirasi_tindak_lanjut/` | ✅ **SELESAI** (CRUD, RBAC, anonimisasi identitas, tindak lanjut, dan migrasi) | ❌ **BELUM DIKERJAKAN** | Backend dan test selesai; frontend belum tersedia. `id_periode_kepengurusan` opsional sesuai aturan §4.7. |
+| **ASPIRASI** | `backend/modules/aspirasi/` + `aspirasi_tindak_lanjut/` | ✅ **SELESAI** (CRUD, RBAC, anonimisasi identitas, tindak lanjut, dan migrasi) | ✅ **SELESAI** (daftar, filter, CRUD, detail, tindak lanjut) | Backend dan frontend selesai; `id_periode_kepengurusan` opsional sesuai aturan §4.7. |
 | **PERSIDANGAN** | _(belum ada folder)_ | ❌ **BELUM DIKERJAKAN** | ❌ **BELUM DIKERJAKAN** | Tabel ERD: `persidangan`. Lihat §4.8 |
 
 ### 3.3 Tabel Pendukung (Tidak Ada Modul Eksplisit)
@@ -182,7 +182,7 @@ Hasil pengecekan real kode di `backend/modules/` dan `frontend/src/routes/_layou
 
 ---
 
-### 4.4 EVALUASI INTERNAL ❌ [BELUM DIKERJAKAN]
+### 4.4 EVALUASI INTERNAL ✅ [SELESAI]
 
 #### 4.4.1 Tujuan & Alur Pengguna
 
@@ -236,7 +236,9 @@ frontend/src/
     └── PendingEvaluasi.tsx                  # Skeleton loader
 ```
 
-Sidebar label: `"Evaluasi"` dengan ikon `BarChart3` (DESIGN.md line 149).
+Sidebar label: `"Evaluasi"` dengan ikon `ClipboardCheck`.
+
+**Status implementasi**: Backend (CRUD + publish draft→final) dan frontend (halaman `_layout/evaluasi.tsx`, dialog Add/Edit/Detail/Delete, actions menu, kolom tabel, skeleton `PendingEvaluasi`, menu sidebar berbasis izin `EVALUASI` READ) **selesai**. Endpoint list mengembalikan `{data, count}` yang benar (lihat §4.9).
 
 ---
 
@@ -327,7 +329,7 @@ Halaman harus menampilkan:
 
 ---
 
-### 4.6 KEUANGAN & ANGGARAN ❌ [BELUM DIKERJAKAN]
+### 4.6 KEUANGAN & ANGGARAN ✅ [SELESAI]
 
 #### 4.6.1 Tujuan
 
@@ -363,9 +365,11 @@ TransaksiKeuangan
 - Halaman Realisasi Keuangan: daftar `transaksi_keuangan` terkait anggran tertentu.
 - Upload bukti transaksi → terhubung ke Repositori (`id_bukti_dokumen`).
 
+**Status implementasi**: Backend (CRUD anggaran, detail, transaksi) dan frontend (halaman `_layout/keuangan.tsx` dengan filter status/tahun & paginasi, dialog `AddAnggaran`/`EditAnggaran`/`DetailAnggaran`/`DeleteAnggaran`, actions menu, kolom tabel, skeleton `PendingKeuangan`, menu sidebar berbasis izin `KEUANGAN` READ) **selesai**. Halaman detail menampilkan transaksi & dokumen bukti. Endpoint list mengembalikan `{data, count}` yang benar (lihat §4.9).
+
 ---
 
-### 4.7 ASPIRASI — Backend ✅ SELESAI, Frontend ❌ BELUM DIKERJAKAN
+### 4.7 ASPIRASI ✅ [SELESAI]
 
 **Tabel ERD**: `aspirasi` + `aspirasi_tindak_lanjut`.
 
@@ -376,6 +380,8 @@ TransaksiKeuangan
 **Aturan periode**: Aspirasi tidak wajib terkait dengan periode kepengurusan karena dapat masuk kapan saja. Jangan menetapkan periode aktif secara otomatis. Kolom `id_periode_kepengurusan` tetap nullable; isi hanya bila aspirasi secara eksplisit perlu dikelompokkan atau ditugaskan ke suatu periode. Tidak diperlukan backfill maupun perubahan menjadi `NOT NULL` berdasarkan aturan saat ini.
 
 **Status implementasi backend**: CRUD, RBAC, penyembunyian identitas pelapor ketika `anonim=true`, tindak lanjut dengan cascade delete, dan migrasi telah diuji.
+
+**Status implementasi frontend**: Halaman `_layout/aspirasi.tsx` (daftar + filter kategori/status + pencarian), dialog `AddAspirasi`/`EditAspirasi`/`DetailAspirasi`/`DeleteAspirasi`, actions menu, kolom tabel, dan skeleton `PendingAspirasi` **selesai**. Menu sidebar muncul berdasarkan izin `ASPIRASI` READ.
 
 **RBAC**: ADMIN CRUD, KASEMA/SEKJ/BPI R, KOORLEG R+U, KOM3 CRUD, lainnya -.
 
@@ -390,6 +396,19 @@ TransaksiKeuangan
 **Kolom utama**: id, jenis (sidang pleno/rapat/dll), judul, agenda, tanggal (DATE), waktu_mulai (TIME), waktu_berakhir (TIME), tempat, status (terjadwal/berlangsung/selesai/dibatalkan), id_pimpinan (FK user), hasil (TEXT).
 
 **RBAC**: ADMIN CRUD, KASEMA/SEKJ/BPI R, KOORLEG R+U, KOM1 R, KOM4 CRUD, lainnya -.
+
+---
+
+### 4.9 Hardening Backend: List Count, CORS & DB Error Handling ✅ [SELESAI]
+
+Perbaikan lintas-modul yang menyangkut keandalan endpoint list dan penanganan error:
+
+- **Query count yang benar**: Endpoint list Keuangan (`read_anggarans`, `read_transaksi`) dan Evaluasi (`read_evaluasies`) sebelumnya memakai `select(col(Model.id))...` lalu `.one()`, yang melempar `NoResultFound` saat tabel kosong dan `MultipleResultsFound` saat >1 baris (menyebabkan HTTP 500 saat initial fetch). Kini seluruhnya memakai `select(func.count()).select_from(Model)` + `count or 0`, konsisten dengan modul lain.
+- **Regression test**: `backend/tests/api/test_keuangan_evaluasi.py` memverifikasi `count == 0` saat kosong dan `count` akurat (>1 baris) untuk kedua endpoint list.
+- **CORS**: `settings.cors_origins` mengizinkan baik `http://localhost:5173` maupun `http://127.0.0.1:5173` (dan varian host lain), menggantikan `allow_origins=[FRONTEND_HOST]` tunggal.
+- **DB error handling**: `OperationalError` (kegagalan koneksi database) kini ditangkap oleh exception handler global dan dikembalikan sebagai **503** dengan pesan jelas + header CORS, bukan 500 tanpa header yang tampak seperti error CORS di browser.
+
+Aturan untuk modul baru: **selalu** gunakan `select(func.count()).select_from(Model)` untuk query hitung, jangan pernah `select(col(Model.id))` + `.one()`.
 
 ---
 
@@ -412,7 +431,7 @@ Setiap modul domain di `backend/modules/<nama_domain>/`:
 2. Include router baru di `backend/api/api.py`.
 3. Nama domain Bahasa Indonesia snake_case (mis. `evaluasi`, `pengawasan`).
 4. Setiap endpoint wajib punya `operation_id` unik snake_case.
-5. GET / koleksi mengembalikan `{ "data": [...], "count": int }`.
+5. GET / koleksi mengembalikan `{ "data": [...], "count": int }`; hitung `count` dengan `select(func.count()).select_from(Model)` (jangan `select(col(Model.id))` + `.one()`).
 6. Schema `*Update` pakai `= None` default, ellipsis dilarang.
 7. Gunakan `def` (sync), bukan `async def`, untuk endpoint yang akses SQLModel Session.
 8. Timestamp: `get_datetime_utc()` dari `modules.utils.utils_service`.
@@ -461,6 +480,7 @@ components/Pending/
 - [ ] Setiap endpoint punya `operation_id` snake_case
 - [ ] RBAC dependency di-set di setiap endpoint
 - [ ] Response kolektif format `{data:[], count:int}`
+- [ ] Query count memakai `select(func.count()).select_from(Model)` (bukan `select(col(Model.id))`) agar aman saat tabel kosong atau >1 baris
 - [ ] Schema `*Update` field opsional punya `= None` default
 - [ ] CASCADE delete diterapkan di parent-child relations
 - [ ] Timestamp pakai `get_datetime_utc()`
@@ -485,11 +505,11 @@ components/Pending/
 
 Berdasarkan ketergantungan antar-modul, urutan prioritas logis:
 
-1. **[PRIORITY 1]** KEUANGAN — karena `transaksi_keuangan` referensi FK ke `repositori` (sudah ada) dan `anggaran` ke `program_kerja` (sudah ada).
-2. **[PRIORITY 2]** EVALUASI — dependen ke `program_kerja` dan `user` (sudah ada).
-3. **[PRIORITY 3]** PENGAWASAN — dependen ke `program_kerja` dan `user` (sudah ada), plus memiliki child table `pengawasan_temuan`.
-4. **[PRIORITY 4]** ASPIRASI — relatively standalone, cukup depend on `user` dan `role`.
-5. **[PRIORITY 5]** PERSIDANGAN — relative standalone, depend on `user`.
+1. **[DONE]** KEUANGAN — backend + frontend selesai; `transaksi_keuangan` referensi FK ke `repositori`, `anggaran` ke `program_kerja`.
+2. **[DONE]** EVALUASI — backend + frontend selesai; dependen ke `program_kerja` dan `user`.
+3. **[DONE]** ASPIRASI — backend + frontend selesai; depend on `user` dan `role`.
+4. **[PRIORITY 1]** PENGAWASAN — dependen ke `program_kerja` dan `user`, plus memiliki child table `pengawasan_temuan`.
+5. **[PRIORITY 2]** PERSIDANGAN — relative standalone, depend on `user`.
 6. **[FUTURE]** PERIODE_KEPENGURUSAN + KEANGGOTAAN + AUDIT_LOG — perlu desain tersendiri, tidak ada modul domain eksplisit.
 
 ---
