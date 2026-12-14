@@ -5,10 +5,11 @@ from sqlmodel import Session, select, func
 
 from modules.models import Message
 from modules.jabatan.jabatan_model import (
-    Jabatan, 
-    JabatanCreate, 
-    JabatanResponses, 
-    JabatanUpdate
+    Jabatan,
+    JabatanCreate,
+    JabatanResponse,
+    JabatanResponses,
+    JabatanUpdate,
 )
 
 
@@ -31,7 +32,7 @@ def read_all(*, session: Session) -> JabatanResponses:
     statement = select(Jabatan)
     st_select_all = session.exec(statement).all()
 
-    datas = [Jabatan.model_validate(data) for data in st_select_all]
+    datas = [JabatanResponse.model_validate(data) for data in st_select_all]
     return JabatanResponses(data=datas, count=count)
 
 

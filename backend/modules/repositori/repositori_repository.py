@@ -6,13 +6,14 @@ import uuid
 from api.deps import CurrentUser
 from modules.models import Message
 from modules.repositori.repositori_model import (
-    RepositoriCreate, 
-    Repositori, 
-    RepositoriUpdate, 
-    RepositoriResponses, 
-    RepositoriForm, 
-    RepositoriFormUpdate, 
+    Repositori,
+    RepositoriCreate,
+    RepositoriForm,
     RepositoriFormResponse,
+    RepositoriFormUpdate,
+    RepositoriResponse,
+    RepositoriResponses,
+    RepositoriUpdate,
 )
 from modules.repositori_versi import repositori_versi_repository as repo_versi
 from modules.repositori_versi import repositori_versi_service as service_repo_versi
@@ -40,7 +41,7 @@ def read_all(*, session: Session) -> RepositoriResponses:
     statement = select(Repositori)
     st_select_all = session.exec(statement).all()
 
-    repos = [Repositori.model_validate(repo) for repo in st_select_all]
+    repos = [RepositoriResponse.model_validate(repo) for repo in st_select_all]
     return RepositoriResponses(data=repos, count=count)
 
 

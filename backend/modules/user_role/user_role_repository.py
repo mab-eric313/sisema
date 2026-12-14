@@ -8,6 +8,7 @@ from modules.models import Message
 from modules.user_role.user_role_model import (
     UserRole,
     UserRoleCreate,
+    UserRoleResponse,
     UserRolesResponse,
     UserRoleUpdate,
 )
@@ -29,7 +30,7 @@ def read_all(*, session: Session) -> UserRolesResponse:
     statement = select(UserRole)
     st_select_all = session.exec(statement).all()
 
-    roles = [UserRole.model_validate(role) for role in st_select_all]
+    roles = [UserRoleResponse.model_validate(role) for role in st_select_all]
     return UserRolesResponse(data=roles, count=count)
 
 

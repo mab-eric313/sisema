@@ -5,10 +5,11 @@ from sqlmodel import Session, select, func
 
 from modules.models import Message
 from modules.periode_kepengurusan.periode_kepengurusan_model import (
-    PeriodeKepengurusan, 
-    PeriodeKepengurusanCreate, 
-    PeriodeKepengurusanResponses, 
-    PeriodeKepengurusanUpdate
+    PeriodeKepengurusan,
+    PeriodeKepengurusanCreate,
+    PeriodeKepengurusanResponse,
+    PeriodeKepengurusanResponses,
+    PeriodeKepengurusanUpdate,
 )
 
 
@@ -31,7 +32,9 @@ def read_all(*, session: Session) -> PeriodeKepengurusanResponses:
     statement = select(PeriodeKepengurusan)
     st_select_all = session.exec(statement).all()
 
-    repos = [PeriodeKepengurusan.model_validate(repo) for repo in st_select_all]
+    repos = [
+        PeriodeKepengurusanResponse.model_validate(repo) for repo in st_select_all
+    ]
     return PeriodeKepengurusanResponses(data=repos, count=count)
 
 

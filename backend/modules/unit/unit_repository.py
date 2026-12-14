@@ -5,10 +5,11 @@ from sqlmodel import Session, select, func
 
 from modules.models import Message
 from modules.unit.unit_model import (
-    Unit, 
-    UnitCreate, 
-    UnitResponses, 
-    UnitUpdate
+    Unit,
+    UnitCreate,
+    UnitResponse,
+    UnitResponses,
+    UnitUpdate,
 )
 
 
@@ -31,7 +32,7 @@ def read_all(*, session: Session) -> UnitResponses:
     statement = select(Unit)
     st_select_all = session.exec(statement).all()
 
-    repos = [Unit.model_validate(repo) for repo in st_select_all]
+    repos = [UnitResponse.model_validate(repo) for repo in st_select_all]
     return UnitResponses(data=repos, count=count)
 
 

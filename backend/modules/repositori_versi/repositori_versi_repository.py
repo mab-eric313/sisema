@@ -5,10 +5,11 @@ from sqlmodel import Session, func, select
 
 from modules.models import Message
 from modules.repositori_versi.repositori_versi_model import (
-    RepositoriVersi, 
-    RepositoriVersiCreate, 
-    RepositoriVersiUpdate, 
+    RepositoriVersi,
+    RepositoriVersiCreate,
+    RepositoriVersiResponse,
     RepositoriVersiResponses,
+    RepositoriVersiUpdate,
 )
 
 
@@ -31,7 +32,7 @@ def read_all(*, session: Session) -> RepositoriVersiResponses:
     statement = select(RepositoriVersi)
     st_select_all = session.exec(statement).all()
 
-    repos = [RepositoriVersi.model_validate(repo) for repo in st_select_all]
+    repos = [RepositoriVersiResponse.model_validate(repo) for repo in st_select_all]
     return RepositoriVersiResponses(data=repos, count=count)
 
 
