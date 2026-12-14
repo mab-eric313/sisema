@@ -25,10 +25,12 @@ Semua fitur domain diletakkan di `backend/modules/<nama_domain>/` dengan pemisah
 1. **Referensi ERD & RBAC**: Selaraskan nama tabel, relasi, dan kolom dengan `references/database/erd_diagram.sql` serta matriks izin dengan `references/RBAC_SISEMA.csv` sebelum membuat model baru.
 2. **Daftarkan model**: Import setiap model tabel baru di `backend/modules/models.py` (dan `backend/modules/__init__.py`) agar terdeteksi Alembic `autogenerate` dan relasi SQLModel tidak gagal resolve.
 3. **Daftarkan router**: Include router baru di `backend/api/api.py`. Router mengatur `prefix` dan `tags` langsung di `APIRouter(prefix="/...", tags=["..."])`, sedangkan prefix `/api/v1` dipasang di `backend/main.py`.
-4. **Penamaan domain**:
+4. **Membuat domain baru**: Domain baru dibuat dari satu tabel. Satu tabel sama dengan satu domain
+5. **Penamaan domain**:
    - Gunakan **Bahasa Indonesia** (`snake_case`) untuk domain bisnis SISEMA (contoh: `repositori`, `repositori_versi`, `manajemen_rbac`, `nama_dokumen`, `jenis_dokumen`, `id_uploaded_by`).
    - Pertahankan **Bahasa Inggris** untuk modul inti bawaan template (`auth`, `user`, `role`, `user_role`, `utils`).
    - Modul `item` adalah contoh bawaan template — jangan jadikan referensi arsitektur RBAC untuk modul baru.
+   - Nama domain menggunakan nama tabel. Lihatlah `references/database/erd_diagram.sql`
 
 ---
 
@@ -69,9 +71,14 @@ Gunakan dependency standar dari `backend/api/deps.py`:
 - **Migrasi via Alembic**: Semua perubahan tabel/kolom wajib dibuat lewat migrasi Alembic di `backend/alembic/versions/` — jangan gunakan `SQLModel.metadata.create_all()` di runtime aplikasi.
   ```bash
   cd backend
-  uv run alembic revision --autogenerate -m "deskripsi singkat"
+  rm rf alembic/versions/*
+  # Hapus dan buat database melalui postgresql cli
+  uv run alembic revision --autogenerate -m "initialize_schemas"
   uv run alembic upgrade head
   ```
+- Nama database dari `DATABASE_URL` di `backend/.env`
+- Harus ada satu file migrasi yang bernama `initialize_schemas` yang mencakup semua tabel.
+- Jangan membuat migrasi baru selain `initialize_schemas`.
 - Selalu review file migrasi hasil `autogenerate` sebelum `upgrade` (cek tipe PostgreSQL ENUM/ARRAY, constraint `ondelete`, dan index).
 - **Relasi & Cascade**: Untuk relasi komposisi parent–child (seperti `Repositori` -> `RepositoriVersi`), pasang `ondelete="CASCADE"` di foreign key child dan `cascade_delete=True` di `Relationship` parent.
 - **Timestamp**: Gunakan `get_datetime_utc` dari `modules.utils.utils_service` (`datetime.now(UTC)`). Jangan gunakan naive datetime.

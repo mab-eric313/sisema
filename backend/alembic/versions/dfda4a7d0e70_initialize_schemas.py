@@ -1,19 +1,19 @@
-"""initialize_models
+"""initialize_schemas
 
-Revision ID: d7ac58aa52e4
+Revision ID: dfda4a7d0e70
 Revises: 
-Create Date: 2026-12-11 09:49:36.829128
+Create Date: 2026-12-14 21:02:03.162313
 
 """
 from typing import Sequence, Union
 
 from alembic import op
 import sqlalchemy as sa
-import sqlmodel
+import sqlmodel.sql.sqltypes
 from sqlalchemy.dialects import postgresql
 
 # revision identifiers, used by Alembic.
-revision: str = 'd7ac58aa52e4'
+revision: str = 'dfda4a7d0e70'
 down_revision: Union[str, Sequence[str], None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
@@ -64,6 +64,22 @@ def upgrade() -> None:
     sa.PrimaryKeyConstraint('id')
     )
     op.create_index(op.f('ix_user_email'), 'user', ['email'], unique=True)
+    op.create_table('aspirasi',
+    sa.Column('judul', sqlmodel.sql.sqltypes.AutoString(length=255), nullable=False),
+    sa.Column('link_form', sa.Text(), nullable=True),
+    sa.Column('nama_lengkap', sqlmodel.sql.sqltypes.AutoString(length=45), nullable=True),
+    sa.Column('prodi', sa.Enum('MAGISTER_MANAJEMEN', 'AKUNTANSI', 'MANAJEMEN_BISNIS_ISLAM', 'MANAJEMEN', 'MANAJEMEN_REKAYASA', 'TEKNIK_KIMIA', 'TEKNIK_LOGISTIK', 'TEKNOLOGI_AGROINDUSTRI', 'DKV', 'INFORMATIKA', 'SISTEM_INFORMASI', name='prodiaspirasi'), nullable=True),
+    sa.Column('nim', sqlmodel.sql.sqltypes.AutoString(length=30), nullable=True),
+    sa.Column('anonim', sa.Boolean(), nullable=False),
+    sa.Column('kategori', sqlmodel.sql.sqltypes.AutoString(length=255), nullable=True),
+    sa.Column('tanggal_masuk', sqlmodel.sql.sqltypes.UTCDateTime(), nullable=False),
+    sa.Column('status', sa.Enum('MASUK', 'DIVERIFIKASI', 'DIPROSES', 'SELESAI', 'DITOLAK', name='statusaspirasi'), nullable=False),
+    sa.Column('prioritas', sa.Enum('RENDAH', 'SEDANG', 'TINGGI', name='prioritasaspirasi'), nullable=False),
+    sa.Column('id', sa.Integer(), nullable=False),
+    sa.Column('id_periode_kepengurusan', sa.Integer(), nullable=True),
+    sa.ForeignKeyConstraint(['id_periode_kepengurusan'], ['periode_kepengurusan.id'], ),
+    sa.PrimaryKeyConstraint('id')
+    )
     op.create_table('item',
     sa.Column('title', sqlmodel.sql.sqltypes.AutoString(length=255), nullable=False),
     sa.Column('description', sqlmodel.sql.sqltypes.AutoString(length=255), nullable=True),
@@ -86,7 +102,7 @@ def upgrade() -> None:
     sa.ForeignKeyConstraint(['id_user'], ['user.id'], ),
     sa.PrimaryKeyConstraint('id')
     )
-    op.create_table('manajemenrbac',
+    op.create_table('manajemen_rbac',
     sa.Column('nama', sqlmodel.sql.sqltypes.AutoString(length=45), nullable=False),
     sa.Column('id', sa.Integer(), nullable=False),
     sa.Column('id_role', sa.Integer(), nullable=False),
@@ -109,7 +125,7 @@ def upgrade() -> None:
     sa.ForeignKeyConstraint(['id_unit'], ['unit.id'], ),
     sa.PrimaryKeyConstraint('id')
     )
-    op.create_table('repositoriversi',
+    op.create_table('repositori_versi',
     sa.Column('id_repositori', sa.Uuid(), nullable=False),
     sa.Column('id_public', sa.Text(), nullable=True),
     sa.Column('nama_file', sqlmodel.sql.sqltypes.AutoString(length=255), nullable=False),
@@ -123,12 +139,72 @@ def upgrade() -> None:
     sa.ForeignKeyConstraint(['id_uploaded_by'], ['user.id'], ondelete='CASCADE'),
     sa.PrimaryKeyConstraint('id')
     )
-    op.create_table('userrole',
+    op.create_table('user_role',
     sa.Column('id_user', sa.Uuid(), nullable=False),
     sa.Column('id_role', sa.Integer(), nullable=False),
     sa.Column('id', sa.Uuid(), nullable=False),
     sa.ForeignKeyConstraint(['id_role'], ['role.id'], ),
     sa.ForeignKeyConstraint(['id_user'], ['user.id'], ),
+    sa.PrimaryKeyConstraint('id')
+    )
+    op.create_table('anggaran',
+    sa.Column('id_program_kerja', sa.Integer(), nullable=False),
+    sa.Column('tahun_anggaran', sa.Integer(), nullable=False),
+    sa.Column('total_anggaran', sa.Float(), nullable=False),
+    sa.Column('status', sa.Enum('DIAJUKAN', 'DISETUJUI', 'DITOLAK', name='statusanggaran'), nullable=False),
+    sa.Column('approved_by', sa.Uuid(), nullable=True),
+    sa.Column('approved_at', sqlmodel.sql.sqltypes.UTCDateTime(), nullable=True),
+    sa.Column('id', sa.Integer(), nullable=False),
+    sa.Column('created_at', sqlmodel.sql.sqltypes.UTCDateTime(), nullable=True),
+    sa.ForeignKeyConstraint(['approved_by'], ['user.id'], ),
+    sa.ForeignKeyConstraint(['id_program_kerja'], ['program_kerja.id'], ),
+    sa.PrimaryKeyConstraint('id')
+    )
+    op.create_table('aspirasi_tindak_lanjut',
+    sa.Column('id_aspirasi', sa.Integer(), nullable=False),
+    sa.Column('tanggal', sqlmodel.sql.sqltypes.UTCDateTime(), nullable=False),
+    sa.Column('tindakan', sa.Text(), nullable=False),
+    sa.Column('hasil', sa.Text(), nullable=True),
+    sa.Column('id', sa.Integer(), nullable=False),
+    sa.ForeignKeyConstraint(['id_aspirasi'], ['aspirasi.id'], ondelete='CASCADE'),
+    sa.PrimaryKeyConstraint('id')
+    )
+    op.create_table('evaluasi',
+    sa.Column('id_program_kerja', sa.Integer(), nullable=False),
+    sa.Column('id_user', sa.Uuid(), nullable=False),
+    sa.Column('tanggal', sqlmodel.sql.sqltypes.UTCDateTime(), nullable=False),
+    sa.Column('capaian', sa.Text(), nullable=True),
+    sa.Column('kendala', sa.Text(), nullable=True),
+    sa.Column('rekomendasi', sa.Text(), nullable=True),
+    sa.Column('nilai', sa.Enum('SANGAT_BAIK', 'BAIK', 'CUKUP', 'KURANG', 'SANGAT_KURANG', name='nilaievaluasi'), nullable=False),
+    sa.Column('status', sa.Enum('DRAFT', 'FINAL', name='statusevaluasi'), nullable=False),
+    sa.Column('id', sa.Integer(), nullable=False),
+    sa.Column('created_at', sqlmodel.sql.sqltypes.UTCDateTime(), nullable=True),
+    sa.ForeignKeyConstraint(['id_program_kerja'], ['program_kerja.id'], ),
+    sa.ForeignKeyConstraint(['id_user'], ['user.id'], ),
+    sa.PrimaryKeyConstraint('id')
+    )
+    op.create_table('anggaran_detail',
+    sa.Column('id_anggaran', sa.Integer(), nullable=False),
+    sa.Column('uraian', sa.Text(), nullable=True),
+    sa.Column('jumlah', sa.Integer(), nullable=False),
+    sa.Column('harga_satuan', sa.Float(), nullable=False),
+    sa.Column('subtotal', sa.Float(), nullable=False),
+    sa.Column('id', sa.Integer(), nullable=False),
+    sa.ForeignKeyConstraint(['id_anggaran'], ['anggaran.id'], ondelete='CASCADE'),
+    sa.PrimaryKeyConstraint('id')
+    )
+    op.create_table('transaksi_keuangan',
+    sa.Column('id_anggaran', sa.Integer(), nullable=False),
+    sa.Column('tanggal', sqlmodel.sql.sqltypes.UTCDateTime(), nullable=False),
+    sa.Column('jenis', sa.Enum('PEMASUKAN', 'PENGELUARAN', name='jenistransaksi'), nullable=False),
+    sa.Column('nominal', sa.Float(), nullable=False),
+    sa.Column('keterangan', sa.Text(), nullable=True),
+    sa.Column('id_bukti_dokumen', sa.Uuid(), nullable=False),
+    sa.Column('id', sa.Integer(), nullable=False),
+    sa.Column('created_at', sqlmodel.sql.sqltypes.UTCDateTime(), nullable=True),
+    sa.ForeignKeyConstraint(['id_anggaran'], ['anggaran.id'], ),
+    sa.ForeignKeyConstraint(['id_bukti_dokumen'], ['repositori.id'], ),
     sa.PrimaryKeyConstraint('id')
     )
     # ### end Alembic commands ###
@@ -137,12 +213,18 @@ def upgrade() -> None:
 def downgrade() -> None:
     """Downgrade schema."""
     # ### commands auto generated by Alembic - please adjust! ###
-    op.drop_table('userrole')
-    op.drop_table('repositoriversi')
+    op.drop_table('transaksi_keuangan')
+    op.drop_table('anggaran_detail')
+    op.drop_table('evaluasi')
+    op.drop_table('aspirasi_tindak_lanjut')
+    op.drop_table('anggaran')
+    op.drop_table('user_role')
+    op.drop_table('repositori_versi')
     op.drop_table('program_kerja')
-    op.drop_table('manajemenrbac')
+    op.drop_table('manajemen_rbac')
     op.drop_table('keanggotaan')
     op.drop_table('item')
+    op.drop_table('aspirasi')
     op.drop_index(op.f('ix_user_email'), table_name='user')
     op.drop_table('user')
     op.drop_table('unit')

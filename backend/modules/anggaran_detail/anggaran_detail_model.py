@@ -4,7 +4,7 @@ from sqlalchemy import Column, Text
 from sqlmodel import Field, Relationship, SQLModel
 
 if TYPE_CHECKING:
-    from modules.keuangan.keuangan_model import Anggaran
+    from modules.anggaran.anggaran_model import Anggaran
 
 
 class AnggaranDetailBase(SQLModel):
@@ -16,6 +16,8 @@ class AnggaranDetailBase(SQLModel):
 
 
 class AnggaranDetail(AnggaranDetailBase, table=True):
+    __tablename__ = "anggaran_detail"
+
     id: int | None = Field(default=None, primary_key=True)
 
     anggaran: Anggaran = Relationship(back_populates="anggaran_details")

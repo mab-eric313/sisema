@@ -18,7 +18,7 @@ from modules.manajemen_rbac.manajemen_rbac_model import (
 )
 from modules.models import Message
 
-router = APIRouter(prefix="/anggaran", tags=["Keuangan"])
+router = APIRouter(prefix="/anggaran-detail", tags=["Anggaran Detail"])
 
 
 @router.post(

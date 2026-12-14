@@ -31,6 +31,8 @@ class RepositoriVersiBase(SQLModel):
 
 
 class RepositoriVersi(RepositoriVersiBase, table=True):
+    __tablename__ = "repositori_versi"
+
     id: int = Field(default=None, primary_key=True)
     created_at: datetime = Field(default_factory=get_datetime_utc)
 

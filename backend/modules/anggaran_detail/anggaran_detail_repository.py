@@ -9,7 +9,7 @@ from modules.anggaran_detail.anggaran_detail_model import (
     AnggaranDetailResponses,
     AnggaranDetailUpdate,
 )
-from modules.keuangan.keuangan_model import Anggaran
+from modules.anggaran.anggaran_model import Anggaran
 from modules.models import Message
 
 

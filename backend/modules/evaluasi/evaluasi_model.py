@@ -27,7 +27,7 @@ class NilaiEvaluasi(StrEnum):
 
 
 class EvaluasiBase(SQLModel):
-    id_program_kerja: int = Field(foreign_key="programkerja.id", nullable=False)
+    id_program_kerja: int = Field(foreign_key="program_kerja.id", nullable=False)
     id_user: uuid.UUID = Field(foreign_key="user.id", nullable=False)
     tanggal: datetime = Field(nullable=False)
     capaian: str = Field(sa_column=Column(Text))

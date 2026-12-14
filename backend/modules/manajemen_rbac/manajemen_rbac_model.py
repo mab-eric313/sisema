@@ -34,6 +34,8 @@ class ManajemenRBACBase(SQLModel):
 
 
 class ManajemenRBAC(ManajemenRBACBase, table=True):
+    __tablename__ = "manajemen_rbac"
+
     id: int | None = Field(default=None, primary_key=True)
     id_role: int = Field(foreign_key="role.id", nullable=False)
     permission: list[PermissionEnum] = Field(

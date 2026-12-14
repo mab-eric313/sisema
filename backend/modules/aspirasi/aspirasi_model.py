@@ -58,7 +58,7 @@ class Aspirasi(AspirasiBase, table=True):
 
     id: int | None = Field(default=None, primary_key=True)
     id_periode_kepengurusan: int | None = Field(
-        default=None, foreign_key="periodekepengurusan.id", nullable=True
+        default=None, foreign_key="periode_kepengurusan.id", nullable=True
     )
     aspirasi_tindak_lanjuts: list["AspirasiTindakLanjut"] = Relationship(
         back_populates="aspirasi", cascade_delete=True
