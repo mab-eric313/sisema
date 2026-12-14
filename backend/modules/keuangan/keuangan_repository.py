@@ -1,4 +1,5 @@
 from fastapi import HTTPException
+from sqlalchemy import func
 from sqlmodel import Session, col, select
 
 from modules.keuangan.keuangan_model import (
@@ -41,7 +42,7 @@ def read_anggarans(
     limit: int = 200,
     id_program_kerja: int | None = None,
 ) -> AnggaranResponses:
-    count_statement = select(col(Anggaran.id)).select_from(Anggaran)
+    count_statement = select(func.count()).select_from(Anggaran)
     statement = select(Anggaran).order_by(col(Anggaran.id).asc())
 
     if id_program_kerja is not None:
@@ -52,7 +53,7 @@ def read_anggarans(
     rows = session.exec(statement.offset(skip).limit(limit)).all()
 
     anggarans = [Anggaran.model_validate(a) for a in rows]
-    return AnggaranResponses(data=anggarans, count=count)
+    return AnggaranResponses(data=anggarans, count=count or 0)
 
 
 def read_anggaran(
@@ -154,14 +155,14 @@ def read_transaksi(
     if jenis:
         base_where = base_where.and_(TransaksiKeuangan.jenis == jenis)
 
-    count_statement = select(col(TransaksiKeuangan.id)).select_from(TransaksiKeuangan).where(base_where)
+    count_statement = select(func.count()).select_from(TransaksiKeuangan).where(base_where)
     statement = select(TransaksiKeuangan).where(base_where).order_by(col(TransaksiKeuangan.id).asc())
 
     count = session.exec(count_statement).one()
     rows = session.exec(statement.offset(skip).limit(limit)).all()
 
     transaksis = [TransaksiKeuangan.model_validate(t) for t in rows]
-    return TransaksiKeuanganResponses(data=transaksis, count=count)
+    return TransaksiKeuanganResponses(data=transaksis, count=count or 0)
 
 
 def read_transaksi_one(

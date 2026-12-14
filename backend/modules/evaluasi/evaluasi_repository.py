@@ -1,15 +1,16 @@
 from fastapi import HTTPException
-from sqlmodel import Session, select, col
+from sqlalchemy import func
+from sqlmodel import Session, col, select
 
-from modules.models import Message
 from modules.evaluasi.evaluasi_model import (
     Evaluasi,
     EvaluasiCreate,
-    EvaluasiUpdate,
     EvaluasiResponse,
     EvaluasiResponses,
+    EvaluasiUpdate,
     StatusEvaluasi,
 )
+from modules.models import Message
 
 
 def _get_evaluasi_or_404(session: Session, id: int) -> Evaluasi:
@@ -37,7 +38,7 @@ def read_evaluasies(
     id_program_kerja: int | None = None,
     status_filter: str | None = None,
 ) -> EvaluasiResponses:
-    count_statement = select(col(Evaluasi.id)).select_from(Evaluasi)
+    count_statement = select(func.count()).select_from(Evaluasi)
     statement = select(Evaluasi).order_by(col(Evaluasi.id).asc())
 
     if id_program_kerja is not None:
@@ -52,7 +53,7 @@ def read_evaluasies(
     rows = session.exec(statement.offset(skip).limit(limit)).all()
 
     evaluasies = [Evaluasi.model_validate(e) for e in rows]
-    return EvaluasiResponses(data=evaluasies, count=count)
+    return EvaluasiResponses(data=evaluasies, count=count or 0)
 
 
 def read_evaluasi(

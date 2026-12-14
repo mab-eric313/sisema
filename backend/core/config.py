@@ -3,7 +3,6 @@ from pathlib import Path
 from typing import Literal
 
 import cloudinary
-
 from pydantic import EmailStr, computed_field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -39,6 +38,19 @@ class Settings(BaseSettings):
     @property
     def emails_enabled(self) -> bool:
         return bool(self.SMTP_HOST and self.EMAILS_FROM_EMAIL)
+
+    @property
+    def cors_origins(self) -> list[str]:
+        configured = [
+            host.strip() for host in self.FRONTEND_HOST.split(",") if host.strip()
+        ]
+        origins: set[str] = set(configured)
+        for host in configured:
+            if "localhost" in host:
+                origins.add(host.replace("localhost", "127.0.0.1"))
+            elif "127.0.0.1" in host:
+                origins.add(host.replace("127.0.0.1", "localhost"))
+        return sorted(origins)
 
     EMAIL_TEST_USER: EmailStr = "test@example.com"
     FIRST_SUPERUSER: EmailStr
