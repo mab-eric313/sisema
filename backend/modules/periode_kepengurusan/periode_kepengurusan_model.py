@@ -6,6 +6,7 @@ from sqlmodel import SQLModel, Field, Relationship
 
 
 if TYPE_CHECKING:
+    from modules.keanggotaan.keanggotaan_model import Keanggotaan
     from modules.program_kerja.program_kerja_model import ProgramKerja
 
 
@@ -15,11 +16,14 @@ class PeriodeKepengurusanBase(SQLModel):
 
 
 class PeriodeKepengurusan(PeriodeKepengurusanBase, table=True):
-    # __tablename__ = "periode_kepengurusan"
+    __tablename__ = "periode_kepengurusan"
 
     id: int = Field(default=None, primary_key=True)
 
-    program_kerja: "ProgramKerja" = Relationship(
+    program_kerja: list["ProgramKerja"] = Relationship(
+        back_populates="periode_kepengurusan"
+    )
+    keanggotaan: list["Keanggotaan"] = Relationship(
         back_populates="periode_kepengurusan"
     )
 

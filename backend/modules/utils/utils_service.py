@@ -1,3 +1,4 @@
+from sqlalchemy.orm import QueryableAttribute
 import logging
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -23,6 +24,9 @@ def get_current_year() -> int:
 
 def get_next_year() -> int:
     return datetime.now().year + 1
+
+
+def rel(attr: Any) -> QueryableAttribute[Any]: return attr
 
 
 @dataclass

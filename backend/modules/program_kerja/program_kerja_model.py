@@ -32,12 +32,12 @@ class ProgramKerjaBase(SQLModel):
     status: StatusEnum = Field(default=StatusEnum.RENCANA, nullable=False)
     indikator_keberhasilan: str | None = Field(default=None, sa_column=Column(Text))
     id_periode_kepengurusan: int = Field(
-        foreign_key="periodekepengurusan.id", nullable=False
+        foreign_key="periode_kepengurusan.id", nullable=False
     )
 
 
 class ProgramKerja(ProgramKerjaBase, table=True):
-    # __tablename__ = "program_kerja"
+    __tablename__ = "program_kerja"
 
     id: int | None = Field(default=None, primary_key=True)
 

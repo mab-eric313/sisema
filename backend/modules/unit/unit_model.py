@@ -5,6 +5,7 @@ from sqlmodel import SQLModel, Field, Relationship
 
 if TYPE_CHECKING:
     from modules.program_kerja.program_kerja_model import ProgramKerja
+    from modules.keanggotaan.keanggotaan_model import Keanggotaan
 
 
 class UnitBase(SQLModel):
@@ -15,7 +16,8 @@ class UnitBase(SQLModel):
 class Unit(UnitBase, table=True):
     id: int = Field(default=None, primary_key=True)
 
-    program_kerja: "ProgramKerja" = Relationship(back_populates="unit")
+    program_kerja: list["ProgramKerja"] = Relationship(back_populates="unit")
+    keanggotaan: list["Keanggotaan"] = Relationship(back_populates="unit")
 
 
 class UnitCreate(UnitBase):

@@ -10,6 +10,7 @@ from modules.utils.utils_service import get_datetime_utc
 
 if TYPE_CHECKING:
     from modules.item.item_model import Item
+    from modules.keanggotaan.keanggotaan_model import Keanggotaan
     from modules.repositori_versi.repositori_versi_model import RepositoriVersi
     from modules.user_role.user_role_model import UserRole
 
@@ -62,6 +63,7 @@ class User(UserBase, table=True):
     user_roles: list["UserRole"] = Relationship(
         back_populates="users", cascade_delete=True
     )
+    keanggotaan: list["Keanggotaan"] = Relationship(back_populates="user")
 
 
 # Properties to return via API, id is always required

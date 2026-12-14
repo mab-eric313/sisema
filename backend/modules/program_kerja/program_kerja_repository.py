@@ -8,7 +8,8 @@ from modules.program_kerja.program_kerja_model import (
     ProgramKerja, 
     ProgramKerjaCreate, 
     ProgramKerjaResponses, 
-    ProgramKerjaUpdate
+    ProgramKerjaResponse,
+    ProgramKerjaUpdate,
 )
 
 
@@ -31,8 +32,7 @@ def read_all(*, session: Session) -> ProgramKerjaResponses:
     statement = select(ProgramKerja)
     st_select_all = session.exec(statement).all()
 
-    datas = [ProgramKerja.model_validate(data) for data in st_select_all]
-    print(datas)
+    datas = [ProgramKerjaResponse.model_validate(data) for data in st_select_all]
     return ProgramKerjaResponses(data=datas, count=count)
 
 

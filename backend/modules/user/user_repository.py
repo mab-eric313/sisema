@@ -1,3 +1,4 @@
+from typing import Any
 import uuid
 
 from fastapi import HTTPException
@@ -83,6 +84,14 @@ def create_user(*, session: Session, user_create: UserCreate) -> User:
     session.commit()
     session.refresh(db_obj)
     return db_obj
+
+
+def read_one(*, session: Session, id: uuid.UUID) -> Any:
+    data = session.get(User, id)
+    if not data:
+        raise HTTPException(status_code=404, detail="User not found")
+
+    return data
 
 
 def update_user(*, session: Session, db_user: User, user_in: UserUpdate) -> User:

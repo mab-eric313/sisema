@@ -3,8 +3,8 @@ from sqlalchemy import Column, Text
 from sqlmodel import SQLModel, Field, Relationship
 
 
-# if TYPE_CHECKING:
-#     from modules.keanggotaan.keanggotaan_model import Keanggotaan
+if TYPE_CHECKING:
+    from modules.keanggotaan.keanggotaan_model import Keanggotaan
 
 
 class JabatanBase(SQLModel):
@@ -15,7 +15,7 @@ class JabatanBase(SQLModel):
 class Jabatan(JabatanBase, table=True):
     id: int = Field(default=None, primary_key=True)
 
-    # keanggotaan: "Keanggotaan" = Relationship(back_populates="jabatan")
+    keanggotaan: list["Keanggotaan"] = Relationship(back_populates="jabatan")
 
 
 class JabatanCreate(JabatanBase):
