@@ -1,22 +1,20 @@
 from typing import Any
 
 from fastapi import HTTPException
-from sqlmodel import Session, select, func
+from sqlalchemy.exc import IntegrityError
+from sqlmodel import Session, func, select
 
 from modules.models import Message
 from modules.program_kerja.program_kerja_model import (
-    ProgramKerja, 
-    ProgramKerjaCreate, 
-    ProgramKerjaResponses, 
+    ProgramKerja,
+    ProgramKerjaCreate,
     ProgramKerjaResponse,
+    ProgramKerjaResponses,
     ProgramKerjaUpdate,
 )
 
 
-def create(
-    *, session: Session, 
-    data_in: ProgramKerjaCreate
-) -> ProgramKerja:
+def create(*, session: Session, data_in: ProgramKerjaCreate) -> ProgramKerja:
     data = ProgramKerja.model_validate(data_in)
 
     session.add(data)
@@ -45,8 +43,9 @@ def read_one(*, session: Session, id: int) -> Any:
 
 
 def update(
-    *, session: Session, 
-    id: int, 
+    *,
+    session: Session,
+    id: int,
     data_in: ProgramKerjaUpdate,
 ) -> ProgramKerja:
     data = read_one(session=session, id=id)
@@ -65,11 +64,14 @@ def update(
 
 def delete(*, session: Session, id: int) -> Message:
     data = read_one(session=session, id=id)
-    if not data:
-        raise HTTPException(status_code=404, detail="Program Kerja not found")
-
     session.delete(data)
-    session.commit()
+    try:
+        session.commit()
+    except IntegrityError as exc:
+        session.rollback()
+        raise HTTPException(
+            status_code=409,
+            detail="Program kerja masih memiliki data terkait",
+        ) from exc
 
     return Message(message="Program Kerja deleted successfully")
-

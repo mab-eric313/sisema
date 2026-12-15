@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useState } from "react"
 
-import { type AnggaranResponse, KeuanganService } from "@/client"
+import { type AnggaranResponse, AnggaranService } from "@/client"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -22,7 +22,7 @@ const DeleteAnggaran = ({ anggaran }: { anggaran: AnggaranResponse }) => {
   const { showSuccessToast, showErrorToast } = useCustomToast()
   const mutation = useMutation({
     mutationFn: () =>
-      KeuanganService.deleteAnggaran({ path: { id: anggaran.id } }),
+      AnggaranService.deleteAnggaran({ path: { id: anggaran.id } }),
     onSuccess: () => {
       showSuccessToast("Anggaran berhasil dihapus")
       setOpen(false)

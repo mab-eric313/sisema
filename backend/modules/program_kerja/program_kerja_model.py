@@ -1,19 +1,23 @@
-from typing import TYPE_CHECKING, Optional
-from enum import StrEnum
 from datetime import datetime
+from enum import StrEnum
+from typing import TYPE_CHECKING, Optional
 
 from sqlalchemy import Column, Text
-from sqlmodel import SQLModel, Field, Relationship
+from sqlmodel import Field, Relationship, SQLModel
 
+from modules.periode_kepengurusan.periode_kepengurusan_model import (
+    PeriodeKepengurusanResponse,
+)
 from modules.utils.utils_service import get_datetime_utc
 
-
 if TYPE_CHECKING:
-    from modules.evaluasi.evaluasi_model import Evaluasi
     from modules.anggaran.anggaran_model import Anggaran
-    from modules.periode_kepengurusan.periode_kepengurusan_model import PeriodeKepengurusan
-    from modules.unit.unit_model import Unit
+    from modules.evaluasi.evaluasi_model import Evaluasi
     from modules.pengawasan.pengawasan_model import Pengawasan
+    from modules.periode_kepengurusan.periode_kepengurusan_model import (
+        PeriodeKepengurusan,
+    )
+    from modules.unit.unit_model import Unit
 
 
 class StatusEnum(StrEnum):
@@ -74,3 +78,13 @@ class ProgramKerjaResponse(ProgramKerjaBase):
 class ProgramKerjaResponses(SQLModel):
     data: list[ProgramKerjaResponse]
     count: int
+
+
+class ProgramKerjaUnitOption(SQLModel):
+    id: int
+    nama: str
+
+
+class ProgramKerjaOptions(SQLModel):
+    units: list[ProgramKerjaUnitOption]
+    periode_kepengurusan: list[PeriodeKepengurusanResponse]

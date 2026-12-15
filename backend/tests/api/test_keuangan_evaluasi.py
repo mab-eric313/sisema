@@ -6,19 +6,21 @@ from sqlmodel import Session, delete
 
 from api.deps import get_db
 from core.db import engine, init_db
+from modules.anggaran.anggaran_model import Anggaran
 from modules.anggaran_detail.anggaran_detail_model import AnggaranDetail
 from modules.evaluasi.evaluasi_model import (
     Evaluasi,
     NilaiEvaluasi,
 )
-from modules.keuangan.keuangan_model import Anggaran, TransaksiKeuangan
 from modules.manajemen_rbac.manajemen_rbac_model import (
     ManajemenRBAC,
     ManajemenRBACEnum,
     PermissionEnum,
 )
+from modules.periode_kepengurusan.periode_kepengurusan_model import PeriodeKepengurusan
 from modules.program_kerja.program_kerja_model import ProgramKerja
 from modules.role.role_model import Role
+from modules.transaksi.transaksi_model import TransaksiKeuangan
 from modules.unit.unit_model import Unit
 from modules.user.user_model import User
 from modules.user_role.user_role_model import UserRole
@@ -74,12 +76,14 @@ def _user_with_permissions(
 
 def _create_program_kerja(db: Session) -> ProgramKerja:
     unit = Unit(nama=f"Unit-{datetime.now(UTC).timestamp()}")
-    db.add(unit)
+    period = PeriodeKepengurusan(tahun_mulai=2026, tahun_berakhir=2027)
+    db.add_all([unit, period])
     db.commit()
     db.refresh(unit)
 
     program = ProgramKerja(
         id_unit=unit.id,
+        id_periode_kepengurusan=period.id,
         nama="Program Kerja Uji",
         tujuan="Tujuan uji",
         tanggal_mulai=datetime.now(UTC),

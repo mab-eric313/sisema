@@ -53,7 +53,7 @@ Scope mencakup 8 domain manajemen bisnis (`AKUN`, `PROGRAM_KERJA`, `REPOSITORI_D
 | `BPI` | Badan Pengawasan Internal | Pembina semua kegiatan; CRUD penuh di Evaluasi & Pengawasan |
 | `KOORLEG` | Koordinator Legislasi/Yudisial | Oversight lintas komisi; R+U di Pengawasan, Aspirasi, Persidangan |
 | `KOORYUD` | Koordinator Yudisial | Judicial oversight |
-| `KOM1` | Komisi I (Legislasi) | Oversight legislatif; R+U di Proker; CRUD di Repositori (khusus KDKM/Tap) |
+| `KOM1` | Komisi I (Legislasi) | Oversight legislatif; R di Proker; CRUD di Repositori (khusus KDKM/Tap) |
 | `KOM2` | Komisi II (Pengawasan) | **CRUD penuh di Pengawasan** |
 | `KOM3` | Komisi III (Aspirasi) | CRUD di Aspirasi |
 | `KOM4` | Komisi IV (Kepaniteraan) | Read-only di Proker & Repositori |
@@ -68,7 +68,7 @@ Legend: **CRUD** = Create, Read, Update, Delete · **R** = Read only · **R, U**
 | Modul (Domain) | ADMIN | KASEMA | SEKJ | BPI | KOORLEG | KOM1 | KOM2 | KOM3 | KOM4 | BMIP |
 |---|---|---|---|---|---|---|---|---|---|---|
 | **AKUN & RBAC** | CRUD | R | R | R | - | - | - | - | - | - |
-| **PROGRAM KERJA** | CRUD | R, U (Approve) | CRUD | R | R, U | R, U | R | R | R | R |
+| **PROGRAM KERJA** | CRUD | R, U (Approve) | CRUD | R | R, U | R | R | R | R | R |
 | **REPOSITORI DOKUMEN** | CRUD | R | CRUD | R | R | CRUD (KDKM/Tap) | R | R | R | R (Download) |
 | **KEUANGAN & ANGGARAN** | CRUD | R, U (Approve) | CRUD | R | R | R | R | R | R | R |
 | **EVALUASI INTERNAL** | CRUD | R | R | CRUD | - | - | - | - | - | - |
@@ -103,7 +103,7 @@ Hasil pengecekan real kode di `backend/modules/` dan `frontend/src/routes/_layou
 | Modul (ManajemenRBACEnum) | Folder Backend | Backend Status | Frontend Status | Keterangan |
 |---|---|---|---|---|
 | **UNIT** | `backend/modules/unit/` | ✅ Selesai (CRUD unit organisasi) | _(no explicit route)_ | Model & CRUD API sudah jadi, belum ada halaman frontend khusus |
-| **PROGRAM_KERJA** | `backend/modules/program_kerja/` | ✅ Selesai (CRUD proker) | _(no explicit route)_ | Model + repository + controller selesai. TODO: relasi `periode_kepengurusan`. Belum ada halaman frontend. |
+| **PROGRAM_KERJA** | `backend/modules/program_kerja/` | ✅ Selesai (CRUD dan pilihan unit/periode) | ✅ Selesai (daftar, pencarian, filter, paginasi, dan CRUD) | Periode kepengurusan wajib. Lihat §4.2. |
 | **REPOSITORI_DOKUMEN** | `backend/modules/repositori/` + `repositori_versi/` | ✅ Selesai (CRUD dokumen + upload Cloudinary versi) | _(no explicit route)_ | Upload file → Cloudinary simpan `id_public`, `link_file`, `resource_type`. Belum ada halaman frontend. |
 | **KEUANGAN** | `backend/modules/keuangan/` | ✅ **SELESAI** (CRUD anggaran, detail, transaksi) | ✅ **SELESAI** (daftar, filter, CRUD anggaran, detail transaksi) | Tabel ERD: `anggaran`, `anggaran_detail`, `transaksi_keuangan`. Endpoint + migration lengkap. Lihat §4.6 |
 | **EVALUASI** | `backend/modules/evaluasi/` | ✅ **SELESAI** (CRUD evaluasi + publish draft→final) | ✅ **SELESAI** (daftar, filter, CRUD evaluasi, detail) | Tabel ERD: `evaluasi`. Endpoint + migration lengkap. Lihat §4.4 |
@@ -115,7 +115,7 @@ Hasil pengecekan real kode di `backend/modules/` dan `frontend/src/routes/_layou
 
 | Tabel | Fungsi | Direferensikan oleh Modul |
 |---|---|---|
-| `periode_kepengurusan` | Tahun mulai-berakhir kepengurusan | `program_kerja` (FK, masih TODO di model) |
+| `periode_kepengurusan` | Tahun mulai-berakhir kepengurusan | `program_kerja` (FK wajib) |
 | `jabatan` | Definisi jabatan senate | `keanggotaan` (belum ada modul) |
 | `keanggotaan` | Keanggotaan user → unit + jabatan + periode | Belum ada |
 | `audit_log` | Log aktivitas CRUD/login/logout/approve/reject | Semua modul (opsional) |
@@ -146,20 +146,20 @@ Hasil pengecekan real kode di `backend/modules/` dan `frontend/src/routes/_layou
 
 **Entitas & Relasi**:
 - `ProgramKerja` ← FK `id_unit` → `Unit`
-- `ProgramKerja` ← FK `id_periode_kepengurusan` → `PeriodeKepengurusan` *(masih TODO)*
+- `ProgramKerja` ← FK wajib `id_periode_kepengurusan` → `PeriodeKepengurusan`
 - `ProgramKerja` → `Repositori` (1:N)
 - `ProgramKerja` → `Anggaran` (1:N)
 - `ProgramKerja` → `Evaluasi` (1:N)
 - `ProgramKerja` → `Pengawasan` (1:N)
 
-**Kolom ProgramKerja**: id, id_unit, nama, deskripsi, tujuan, tanggal_mulai, tanggal_berakhir, status (rencana/berjalan/selesai/dibatalkan), indikator_keberhasilan.
+**Kolom ProgramKerja**: id, id_unit, id_periode_kepengurusan, nama, deskripsi, tujuan, tanggal_mulai, tanggal_berakhir, status (rencana/berjalan/selesai/dibatalkan), indikator_keberhasilan.
 
 **Validasi Bisnis**:
 - `status` default = "rencana"
 - Range tanggal: `tanggal_berakhir` > `tanggal_mulai`
-- Approval status dikelola via RBAC (KASEMA dapat UPDATE/provoke approval)
+- Status tersebut menunjukkan pelaksanaan, bukan persetujuan. KASEMA sementara hanya dapat membaca melalui UI Program Kerja; backend masih menggunakan izin `UPDATE` umum. Alur persetujuan khusus belum tersedia.
 
-**TODO Backend**: Aktifkan FK `id_periode_kepengurusan` dan uncomment relationship di model.
+**Status implementasi frontend**: Route `/program-kerja` menyediakan pencarian nama, filter unit/periode/status, paginasi, serta dialog Tambah, Detail, Edit, dan Hapus. Menu dan akses halaman mensyaratkan `PROGRAM_KERJA.READ`. Pilihan unit dan periode diambil dari `GET /api/v1/program-kerja/options` dengan izin yang sama, sehingga tidak bergantung pada `AKUN.READ`. Aksi CRUD mengikuti RBAC dinamis, dengan pengecualian KASEMA di atas. Matriks default untuk KOM1 memberi akses baca; UI mengikuti izin aktual di database.
 
 ---
 

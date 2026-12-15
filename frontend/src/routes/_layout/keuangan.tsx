@@ -3,7 +3,7 @@ import { createFileRoute, redirect } from "@tanstack/react-router"
 import { Search } from "lucide-react"
 import { Suspense, useMemo, useState } from "react"
 
-import { KeuanganService, ProgramKerjaService } from "@/client"
+import { AnggaranService, ProgramKerjaService } from "@/client"
 import { DataTable } from "@/components/Common/DataTable"
 import AddAnggaran from "@/components/Keuangan/AddAnggaran"
 import {
@@ -30,7 +30,7 @@ function KeuanganContent() {
   const pageSize = 10
   const anggaran = useSuspenseQuery({
     queryKey: ["keuangan"],
-    queryFn: async () => (await KeuanganService.readAnggarans()).data,
+    queryFn: async () => (await AnggaranService.readAnggarans()).data,
   })
   const programKerja = useSuspenseQuery({
     queryKey: ["keuangan", "program-kerja"],
