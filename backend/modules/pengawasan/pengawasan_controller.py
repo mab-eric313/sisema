@@ -8,11 +8,12 @@ from modules.manajemen_rbac.manajemen_rbac_model import (
 )
 from modules.pengawasan import pengawasan_repository as crud
 from modules.pengawasan.pengawasan_model import (
-    PengawasanResponse, 
-    PengawasanCreate, 
     Pengawasan, 
-    PengawasanUpdate, 
-    PengawasanResponses
+    PengawasanCreate, 
+    PengawasanDetail, 
+    PengawasanResponse, 
+    PengawasanResponses,
+    PengawasanUpdate,
 )
 
 
@@ -26,10 +27,10 @@ router = APIRouter(prefix="/pengawasan", tags=["Pengawasan"])
             nama_manajemen=mre.PENGAWASAN, crud_action=pe.CREATE)
         )
     ],
-    response_model=PengawasanResponse,
+    response_model=PengawasanDetail,
 )
-def create_pengawasan(session: SessionDep, data_in: PengawasanCreate) -> Pengawasan:
-    return crud.create(session=session, data_in=data_in)
+def create_pengawasan(session: SessionDep, data_in: PengawasanCreate) -> PengawasanDetail:
+    return crud.create_with_relations(session=session, data_in=data_in)
 
 
 @router.get(
@@ -50,10 +51,10 @@ def read_pengawasans(session: SessionDep) -> Any:
     dependencies=[Depends(RequireManajemenAccess(
         nama_manajemen=mre.PENGAWASAN, crud_action=pe.READ
     ))],
-    response_model=PengawasanResponse
+    response_model=PengawasanDetail
 )
 def read_pengawasan(session: SessionDep, id: int) -> PengawasanResponse:
-    return crud.read_one(session=session, id=id)
+    return crud.read_one_with_relations(session=session, id=id)
 
 
 @router.patch(
@@ -62,12 +63,12 @@ def read_pengawasan(session: SessionDep, id: int) -> PengawasanResponse:
     dependencies=[Depends(RequireManajemenAccess(
         nama_manajemen=mre.PENGAWASAN, crud_action=pe.UPDATE
     ))],
-    response_model=PengawasanResponse,
+    response_model=PengawasanDetail,
 )
 def update_pengawasan(
     session: SessionDep, id: int, data_in: PengawasanUpdate
-) -> Pengawasan:
-    return crud.update(session=session, id=id, data_in=data_in)
+) -> PengawasanDetail:
+    return crud.update_with_relations(session=session, id=id, data_in=data_in)
 
 
 @router.delete(

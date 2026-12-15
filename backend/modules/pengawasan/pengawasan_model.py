@@ -66,3 +66,8 @@ class PengawasanResponse(PengawasanBase):
 class PengawasanResponses(SQLModel):
     data: list[PengawasanResponse]
     count: int
+
+
+class PengawasanDetail(PengawasanResponse):
+    program_kerja: ProgramKerja
+    user: User
