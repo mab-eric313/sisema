@@ -12,9 +12,10 @@ if TYPE_CHECKING:
     from modules.evaluasi.evaluasi_model import Evaluasi
     from modules.item.item_model import Item
     from modules.keanggotaan.keanggotaan_model import Keanggotaan
-    from modules.keuangan.keuangan_model import Anggaran
+    from modules.anggaran.anggaran_model import Anggaran
     from modules.repositori_versi.repositori_versi_model import RepositoriVersi
     from modules.user_role.user_role_model import UserRole
+    from modules.pengawasan.pengawasan_model import Pengawasan
 
 
 class UserBase(SQLModel):
@@ -68,6 +69,7 @@ class User(UserBase, table=True):
     keanggotaan: list["Keanggotaan"] = Relationship(back_populates="user")
     anggarans: list["Anggaran"] = Relationship(back_populates="user")  # type: ignore
     evaluasis: list["Evaluasi"] = Relationship(back_populates="user")  # type: ignore
+    pengawasans: list["Pengawasan"] = Relationship(back_populates="users")
 
 
 # Properties to return via API, id is always required
