@@ -1,3 +1,5 @@
+from modules.utils.utils_service import rel
+from sqlalchemy.orm import selectinload
 from typing import Any
 
 from fastapi import HTTPException
@@ -7,6 +9,7 @@ from modules.models import Message
 from modules.pengawasan.pengawasan_model import (
     Pengawasan, 
     PengawasanCreate, 
+    PengawasanDetail, 
     PengawasanResponses, 
     PengawasanResponse,
     PengawasanUpdate,
@@ -74,3 +77,54 @@ def delete(*, session: Session, id: int) -> Message:
     return Message(message="Pengawasan deleted successfully")
 
 
+def _select_with_relations(
+    *,
+    session: Session, 
+    pengawasan_obj: type[Pengawasan],
+    pengawasan: Pengawasan,
+) -> Pengawasan:
+    statement = select(Pengawasan).where(pengawasan_obj.id == pengawasan.id) \
+        .options(
+            selectinload(rel(Pengawasan.program_kerjas)),
+            selectinload(rel(Pengawasan.users)),
+        )
+
+    return session.exec(statement).one()
+
+
+def create_with_relations(
+    *,
+    session: Session,
+    data_in: PengawasanCreate
+) -> PengawasanDetail:
+    pengawasan = create(session=session, data_in=data_in)
+
+    return PengawasanDetail.model_validate(
+        _select_with_relations(
+            session=session, pengawasan_obj=Pengawasan, pengawasan=pengawasan
+        )
+    )
+
+
+def read_one_with_relations(*, session: Session, id: int) -> PengawasanDetail:
+    pengawasan = read_one(session=session, id=id)
+    return PengawasanDetail.model_validate(
+        _select_with_relations(
+            session=session, pengawasan_obj=Pengawasan, pengawasan=pengawasan
+        )
+    )
+
+
+def update_with_relations(
+    *,
+    session: Session,
+    id: int, 
+    data_in: PengawasanUpdate,
+) -> PengawasanDetail:
+    pengawasan = update(session=session, id=id, data_in=data_in)
+
+    return PengawasanDetail.model_validate(
+        _select_with_relations(
+            session=session, pengawasan_obj=Pengawasan, pengawasan=pengawasan
+        )
+    )

@@ -4,6 +4,8 @@ from modules.aspirasi_tindak_lanjut.aspirasi_tindak_lanjut_model import Aspirasi
 from modules.item.item_model import Item
 from modules.keanggotaan.keanggotaan_model import Keanggotaan
 from modules.manajemen_rbac.manajemen_rbac_model import ManajemenRBAC
+from modules.pengawasan.pengawasan_model import Pengawasan
+from modules.pengawasan_temuan.pengawasan_temuan_model import PengawasanTemuan
 from modules.periode_kepengurusan.periode_kepengurusan_model import PeriodeKepengurusan
 from modules.program_kerja.program_kerja_model import ProgramKerja
 from modules.repositori.repositori_model import Repositori
@@ -19,6 +21,8 @@ __all__ = [
     "Item",
     "Keanggotaan",
     "ManajemenRBAC",
+    "Pengawasan",
+    "PengawasanTemuan",
     "PeriodeKepengurusan",
     "ProgramKerja",
     "Repositori",

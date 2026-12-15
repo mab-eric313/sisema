@@ -10,14 +10,13 @@ from sqlmodel import Field, SQLModel, Relationship
 if TYPE_CHECKING:
     from modules.program_kerja.program_kerja_model import ProgramKerja
     from modules.user.user_model import User
-    # from modules.pengawasan_temuan.pengawasan_temuan_model import PengawasanTemuan
+    from modules.pengawasan_temuan.pengawasan_temuan_model import PengawasanTemuan
 
 
 class PengawasanStatusEnum(StrEnum):
     TERBUKA = "terbuka"
     PROSES = "proses"
     SELESAI = "selesai"
-
 
 
 class PengawasanBase(SQLModel):
@@ -39,7 +38,9 @@ class Pengawasan(PengawasanBase, table=True):
 
     program_kerjas: list["ProgramKerja"] = Relationship(back_populates="pengawasans")
     users: list["User"] = Relationship(back_populates="pengawasans")
-    # pengawasan_temuan: list[PengawasanTemuan] = Relationship(back_populates="pengawasan")
+    pengawasan_temuans: list["PengawasanTemuan"] = Relationship(
+        back_populates="pengawasans"
+    )
 
 
 class PengawasanCreate(PengawasanBase):
@@ -65,3 +66,8 @@ class PengawasanResponse(PengawasanBase):
 class PengawasanResponses(SQLModel):
     data: list[PengawasanResponse]
     count: int
+
+
+class PengawasanDetail(PengawasanResponse):
+    program_kerja: ProgramKerja
+    user: User
