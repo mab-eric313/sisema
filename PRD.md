@@ -102,23 +102,24 @@ Hasil pengecekan real kode di `backend/modules/` dan `frontend/src/routes/_layou
 
 | Modul (ManajemenRBACEnum) | Folder Backend | Backend Status | Frontend Status | Keterangan |
 |---|---|---|---|---|
-| **UNIT** | `backend/modules/unit/` | ✅ Selesai (CRUD unit organisasi) | _(no explicit route)_ | Model & CRUD API sudah jadi, belum ada halaman frontend khusus |
-| **PROGRAM_KERJA** | `backend/modules/program_kerja/` | ✅ Selesai (CRUD proker) | _(no explicit route)_ | Model + repository + controller selesai. TODO: relasi `periode_kepengurusan`. Belum ada halaman frontend. |
-| **REPOSITORI_DOKUMEN** | `backend/modules/repositori/` + `repositori_versi/` | ✅ Selesai (CRUD dokumen + upload Cloudinary versi) | _(no explicit route)_ | Upload file → Cloudinary simpan `id_public`, `link_file`, `resource_type`. Belum ada halaman frontend. |
-| **KEUANGAN** | `backend/modules/keuangan/` | ✅ **SELESAI** (CRUD anggaran, detail, transaksi) | ✅ **SELESAI** (daftar, filter, CRUD anggaran, detail transaksi) | Tabel ERD: `anggaran`, `anggaran_detail`, `transaksi_keuangan`. Endpoint + migration lengkap. Lihat §4.6 |
+| **UNIT** | `backend/modules/unit/` | ✅ Selesai (CRUD unit organisasi) | ❌ Belum ada halaman khusus | Model & CRUD API selesai |
+| **PROGRAM_KERJA** | `backend/modules/program_kerja/` | ✅ Selesai (CRUD proker + relasi `unit`, `periode_kepengurusan`) | ❌ Belum ada halaman khusus | Backend selesai lengkap; frontend belum dibuat |
+| **REPOSITORI_DOKUMEN** | `backend/modules/repositori/` + `repositori_versi/` | ✅ Selesai (CRUD dokumen + upload Cloudinary versi) | ❌ Belum ada halaman khusus | Upload file → Cloudinary simpan `id_public`, `link_file`, `resource_type`. Belum ada halaman frontend. |
+| **KEUANGAN** | `backend/modules/anggaran/` + `anggaran_detail/` + `transaksi/` | ✅ **SELESAI** (CRUD anggaran, detail, transaksi) | ✅ **SELESAI** (daftar, filter, CRUD anggaran, detail transaksi) | Tabel ERD: `anggaran`, `anggaran_detail`, `transaksi_keuangan`. Endpoint + migration lengkap. Lihat §4.6 |
 | **EVALUASI** | `backend/modules/evaluasi/` | ✅ **SELESAI** (CRUD evaluasi + publish draft→final) | ✅ **SELESAI** (daftar, filter, CRUD evaluasi, detail) | Tabel ERD: `evaluasi`. Endpoint + migration lengkap. Lihat §4.4 |
-| **PENGAWASAN** | _(belum ada folder)_ | ❌ **BELUM DIKERJAKAN** | ❌ **BELUM DIKERJAKAN** | Tabel ERD: `pengawasan` + `pengawasan_temuan`. Lihat §4.5 |
+| **PENGAWASAN** | `backend/modules/pengawasan/` + `pengawasan_temuan/` | ✅ **SELESAI** (CRUD pengawasan & temuan) | ❌ **BELUM DIKERJAKAN** | Tabel `pengawasan` + `pengawasan_temuan` & endpoint CRUD sudah ada; halaman UI belum dibuat. Lihat §4.5 |
 | **ASPIRASI** | `backend/modules/aspirasi/` + `aspirasi_tindak_lanjut/` | ✅ **SELESAI** (CRUD, RBAC, anonimisasi identitas, tindak lanjut, dan migrasi) | ✅ **SELESAI** (daftar, filter, CRUD, detail, tindak lanjut) | Backend dan frontend selesai; `id_periode_kepengurusan` opsional sesuai aturan §4.7. |
 | **PERSIDANGAN** | _(belum ada folder)_ | ❌ **BELUM DIKERJAKAN** | ❌ **BELUM DIKERJAKAN** | Tabel ERD: `persidangan`. Lihat §4.8 |
 
-### 3.3 Tabel Pendukung (Tidak Ada Modul Eksplisit)
+### 3.3 Modul & Tabel Pendukung Organisasi
 
-| Tabel | Fungsi | Direferensikan oleh Modul |
-|---|---|---|
-| `periode_kepengurusan` | Tahun mulai-berakhir kepengurusan | `program_kerja` (FK, masih TODO di model) |
-| `jabatan` | Definisi jabatan senate | `keanggotaan` (belum ada modul) |
-| `keanggotaan` | Keanggotaan user → unit + jabatan + periode | Belum ada |
-| `audit_log` | Log aktivitas CRUD/login/logout/approve/reject | Semua modul (opsional) |
+| Modul / Tabel | Folder Backend | Status Backend | Status Frontend | Keterangan |
+|---|---|---|---|---|
+| `periode_kepengurusan` | `backend/modules/periode_kepengurusan/` | ✅ Selesai (CRUD) | ❌ Belum ada halaman khusus | Direferensikan oleh `program_kerja`, `keanggotaan`, dan `aspirasi` |
+| `jabatan` | `backend/modules/jabatan/` | ✅ Selesai (CRUD) | ❌ Belum ada halaman khusus | Direferensikan oleh `keanggotaan` |
+| `keanggotaan` | `backend/modules/keanggotaan/` | ✅ Selesai (CRUD + detail relasi) | ❌ Belum ada halaman khusus | Keanggotaan `user` → `unit` + `jabatan` + `periode_kepengurusan` |
+| `audit_log` | _(belum ada folder)_ | ❌ Belum dikerjakan | ❌ Belum dikerjakan | Log aktivitas CRUD/login/logout/approve/reject (opsional) |
+| **Database Seeder** | `backend/scripts/seeder.py` | ✅ Selesai | N/A | 13 `user`, 13 `jabatan`, 13 `keanggotaan` (per role) + 1–2 data contoh tiap tabel operasional |
 
 ---
 
@@ -140,30 +141,29 @@ Hasil pengecekan real kode di `backend/modules/` dan `frontend/src/routes/_layou
 
 ---
 
-### 4.2 PROGRAM KERJA ✅ [SELESAI]
+### 4.2 PROGRAM KERJA 🟡 [BACKEND SELESAI · FRONTEND BELUM]
 
 **Tujuan**: Memplanning, mencatat, dan melacak Program Kerja setiap unit senate.
 
 **Entitas & Relasi**:
 - `ProgramKerja` ← FK `id_unit` → `Unit`
-- `ProgramKerja` ← FK `id_periode_kepengurusan` → `PeriodeKepengurusan` *(masih TODO)*
-- `ProgramKerja` → `Repositori` (1:N)
+- `ProgramKerja` ← FK `id_periode_kepengurusan` → `PeriodeKepengurusan`
 - `ProgramKerja` → `Anggaran` (1:N)
 - `ProgramKerja` → `Evaluasi` (1:N)
 - `ProgramKerja` → `Pengawasan` (1:N)
 
-**Kolom ProgramKerja**: id, id_unit, nama, deskripsi, tujuan, tanggal_mulai, tanggal_berakhir, status (rencana/berjalan/selesai/dibatalkan), indikator_keberhasilan.
+**Kolom ProgramKerja**: id, id_unit, nama, deskripsi, tujuan, tanggal_mulai, tanggal_berakhir, status (rencana/berjalan/selesai/dibatalkan), indikator_keberhasilan, id_periode_kepengurusan.
 
 **Validasi Bisnis**:
 - `status` default = "rencana"
 - Range tanggal: `tanggal_berakhir` > `tanggal_mulai`
 - Approval status dikelola via RBAC (KASEMA dapat UPDATE/provoke approval)
 
-**TODO Backend**: Aktifkan FK `id_periode_kepengurusan` dan uncomment relationship di model.
+**Status Implementasi**: Backend CRUD (`/api/v1/program-kerja/`) dan relasi `periode_kepengurusan` selesai; halaman frontend belum dibuat.
 
 ---
 
-### 4.3 REPOSITORI DOKUMEN ✅ [SELESAI]
+### 4.3 REPOSITORI DOKUMEN 🟡 [BACKEND SELESAI · FRONTEND BELUM]
 
 **Tujuan**: Arsipkan semua dokumen resmi senate — keputusan, tap, laporan — dengan riwayat versi.
 
@@ -179,6 +179,8 @@ Hasil pengecekan real kode di `backend/modules/` dan `frontend/src/routes/_layou
 **Validasi Bisnis**:
 - Cascade delete: `Repositori` → `RepositoriVersi` (`ondelete="CASCADE"` di FK, `cascade_delete=True` di Relationship).
 - KB/KDKM/Terhimpun Peraturan Mahkamah (Tap): khusus KOM1 boleh CRUD.
+
+**Status Implementasi**: Backend CRUD + upload Cloudinary selesai (`/api/v1/repositori/`); halaman frontend belum dibuat.
 
 ---
 
@@ -242,7 +244,9 @@ Sidebar label: `"Evaluasi"` dengan ikon `ClipboardCheck`.
 
 ---
 
-### 4.5 PENGAWASAN & TEMUAN ❌ [BELUM DIKERJAKAN]
+### 4.5 PENGAWASAN & TEMUAN 🟡 [BACKEND SELESAI · FRONTEND BELUM]
+
+> **Status implementasi**: Backend untuk `pengawasan` (`/api/v1/pengawasan/`) dan `pengawasan_temuan` (`/api/v1/pengawasan-temuan/`) beserta migrasi (`cbbac23cff7c_initialize_schemas.py`) **sudah selesai**. Halaman frontend (`_layout/pengawasan.tsx` & `components/Pengawasan/`) **belum dikerjakan**. *(Catatan: cek `ondelete="CASCADE"` pada `id_pengawasan` dan enum `StatusTindakLanjutEnum` saat menyempurnakan/menguji modul ini.)*
 
 #### 4.5.1 Tujuan & Alur Pengguna
 
@@ -508,9 +512,10 @@ Berdasarkan ketergantungan antar-modul, urutan prioritas logis:
 1. **[DONE]** KEUANGAN — backend + frontend selesai; `transaksi_keuangan` referensi FK ke `repositori`, `anggaran` ke `program_kerja`.
 2. **[DONE]** EVALUASI — backend + frontend selesai; dependen ke `program_kerja` dan `user`.
 3. **[DONE]** ASPIRASI — backend + frontend selesai; depend on `user` dan `role`.
-4. **[PRIORITY 1]** PENGAWASAN — dependen ke `program_kerja` dan `user`, plus memiliki child table `pengawasan_temuan`.
-5. **[PRIORITY 2]** PERSIDANGAN — relative standalone, depend on `user`.
-6. **[FUTURE]** PERIODE_KEPENGURUSAN + KEANGGOTAAN + AUDIT_LOG — perlu desain tersendiri, tidak ada modul domain eksplisit.
+4. **[PRIORITY 1]** PENGAWASAN — backend `pengawasan` + `pengawasan_temuan` selesai; perlu halaman UI frontend.
+5. **[PRIORITY 2]** FRONTEND MODUL BACKEND-READY — buat UI untuk `PROGRAM_KERJA`, `REPOSITORI_DOKUMEN`, serta master organisasi (`UNIT`, `JABATAN`, `PERIODE_KEPENGURUSAN`, `KEANGGOTAAN`).
+6. **[PRIORITY 3]** PERSIDANGAN — backend + frontend belum dikerjakan; relative standalone, depend on `user`.
+7. **[FUTURE]** AUDIT_LOG — belum ada modul maupun tabel.
 
 ---
 
