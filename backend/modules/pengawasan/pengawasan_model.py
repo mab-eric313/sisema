@@ -1,3 +1,5 @@
+from modules.user.user_model import UserPublic
+from modules.program_kerja.program_kerja_model import ProgramKerjaResponse
 from typing import TYPE_CHECKING
 from sqlalchemy import Column, Text
 from enum import StrEnum
@@ -69,5 +71,5 @@ class PengawasanResponses(SQLModel):
 
 
 class PengawasanDetail(PengawasanResponse):
-    program_kerja: ProgramKerja
-    user: User
+    program_kerja: ProgramKerjaResponse
+    user: UserPublic

@@ -14,6 +14,7 @@ from modules.manajemen_rbac import manajemen_rbac_controller
 from modules.pengawasan import pengawasan_controller
 from modules.pengawasan_temuan import pengawasan_temuan_controller
 from modules.periode_kepengurusan import periode_kepengurusan_controller
+from modules.persidangan import persidangan_controller
 from modules.program_kerja import program_kerja_controller
 from modules.repositori import repositori_controller
 from modules.role import role_controller
@@ -37,6 +38,7 @@ api_router.include_router(manajemen_rbac_controller.router)
 api_router.include_router(pengawasan_controller.router)
 api_router.include_router(pengawasan_temuan_controller.router)
 api_router.include_router(periode_kepengurusan_controller.router)
+api_router.include_router(persidangan_controller.router)
 api_router.include_router(program_kerja_controller.router)
 api_router.include_router(repositori_controller.router)
 api_router.include_router(role_controller.router)

@@ -1,8 +1,8 @@
 """initialize_schemas
 
-Revision ID: cbbac23cff7c
+Revision ID: 519ad60d9ac8
 Revises: 
-Create Date: 2026-12-15 19:02:42.710866
+Create Date: 2026-12-16 10:04:58.867800
 
 """
 from typing import Sequence, Union
@@ -13,7 +13,7 @@ import sqlmodel.sql.sqltypes
 from sqlalchemy.dialects import postgresql
 
 # revision identifiers, used by Alembic.
-revision: str = 'cbbac23cff7c'
+revision: str = '519ad60d9ac8'
 down_revision: Union[str, Sequence[str], None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
@@ -108,6 +108,21 @@ def upgrade() -> None:
     sa.Column('id_role', sa.Integer(), nullable=False),
     sa.Column('permission', postgresql.ARRAY(postgresql.ENUM('CREATE', 'READ', 'UPDATE', 'DELETE', name='permission_enum')), server_default='{}', nullable=False),
     sa.ForeignKeyConstraint(['id_role'], ['role.id'], ),
+    sa.PrimaryKeyConstraint('id')
+    )
+    op.create_table('persidangan',
+    sa.Column('jenis', sqlmodel.sql.sqltypes.AutoString(length=255), nullable=False),
+    sa.Column('judul', sqlmodel.sql.sqltypes.AutoString(length=255), nullable=False),
+    sa.Column('agenda', sa.Text(), nullable=True),
+    sa.Column('tanggal', sqlmodel.sql.sqltypes.UTCDateTime(), nullable=False),
+    sa.Column('waktu_mulai', sa.Time(), nullable=False),
+    sa.Column('waktu_berakhir', sa.Time(), nullable=False),
+    sa.Column('tempat', sqlmodel.sql.sqltypes.AutoString(length=255), nullable=False),
+    sa.Column('status', sa.Enum('TERJADWAL', 'BERLANGSUNG', 'SELESAI', 'DIBATALKAN', name='persidangan_status'), nullable=False),
+    sa.Column('id_pimpinan', sa.Uuid(), nullable=False),
+    sa.Column('hasil', sa.Text(), nullable=True),
+    sa.Column('id', sa.Integer(), nullable=False),
+    sa.ForeignKeyConstraint(['id_pimpinan'], ['user.id'], ),
     sa.PrimaryKeyConstraint('id')
     )
     op.create_table('program_kerja',
@@ -246,6 +261,7 @@ def downgrade() -> None:
     op.drop_table('user_role')
     op.drop_table('repositori_versi')
     op.drop_table('program_kerja')
+    op.drop_table('persidangan')
     op.drop_table('manajemen_rbac')
     op.drop_table('keanggotaan')
     op.drop_table('item')
@@ -264,6 +280,7 @@ def downgrade() -> None:
     sa.Enum(name="prioritasaspirasi").drop(bind, checkfirst=True)
     sa.Enum(name="keanggotaanstatusenum").drop(bind, checkfirst=True)
     sa.Enum(name="permission_enum").drop(bind, checkfirst=True)
+    sa.Enum(name="persidangan_status").drop(bind, checkfirst=True)
     sa.Enum(name="statusenum").drop(bind, checkfirst=True)
     sa.Enum(name="resourcetype").drop(bind, checkfirst=True)
     sa.Enum(name="statusanggaran").drop(bind, checkfirst=True)

@@ -1,7 +1,7 @@
 from sqlalchemy.orm import QueryableAttribute
 import logging
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, datetime, time
 from pathlib import Path
 from typing import Any
 
@@ -16,6 +16,10 @@ logger = logging.getLogger(__name__)
 
 def get_datetime_utc() -> datetime:
     return datetime.now(UTC)
+
+
+def get_time_utc() -> time:
+    return datetime.now().time()
 
 
 def get_current_year() -> int:
