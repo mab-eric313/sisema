@@ -1,4 +1,4 @@
-from datetime import timedelta
+from datetime import timedelta, datetime
 
 from sqlmodel import Session, select
 from sqlmodel.sql.expression import SelectOfScalar
@@ -25,6 +25,9 @@ from modules.pengawasan_temuan.pengawasan_temuan_model import (
     TemuanTingkatEnum,
     StatusTindakLanjutEnum,
 )
+from modules.persidangan.persidangan_model import (
+    Persidangan, PersidanganStatus
+)
 from modules.periode_kepengurusan.periode_kepengurusan_model import (
     PeriodeKepengurusan,
 )
@@ -39,7 +42,7 @@ from modules.transaksi.transaksi_model import JenisTransaksi, TransaksiKeuangan
 from modules.unit.unit_model import Unit
 from modules.user import user_repository as user_crud
 from modules.user.user_model import User, UserCreate
-from modules.utils.utils_service import get_datetime_utc
+from modules.utils.utils_service import get_datetime_utc, get_time_utc
 
 DEFAULT_SEED_PASSWORD = "Password123!"
 
@@ -490,6 +493,27 @@ def seed_all(session: Session) -> None:
             status_tindak_lanjut=StatusTindakLanjutEnum.SELESAI,
             tindak_lanjut="Template surat sudah diperbarui dan disahkan.",
         ),
+    )
+
+    get_time = get_time_utc()
+    _get_or_create(
+        session,
+        select(Persidangan).where(
+            Persidangan.id_pimpinan == admin_user.id,
+            Persidangan.judul.like("%KPU 2026%"), # type: ignore
+        ),
+        Persidangan(
+            jenis="KPU",
+            judul="KPU 2026",
+            agenda="",
+            tanggal=now,
+            waktu_mulai=get_time,
+            waktu_berakhir=get_time,
+            tempat="Auditorium Kampus B",
+            status=PersidanganStatus.BERLANGSUNG,
+            id_pimpinan=admin_user.id,
+            hasil="",
+        )
     )
 
 

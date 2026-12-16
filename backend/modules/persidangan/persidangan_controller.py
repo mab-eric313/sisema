@@ -1,3 +1,4 @@
+from pydantic import ValidationError
 from typing import Any
 
 from fastapi import APIRouter, Depends
@@ -53,7 +54,7 @@ def read_persidangans(session: SessionDep) -> Any:
     ))],
     response_model=PersidanganDetail
 )
-def read_persidangan(session: SessionDep, id: int) -> PersidanganResponse:
+def read_persidangan(session: SessionDep, id: int) -> PersidanganDetail:
     return crud.read_one_with_relations(session=session, id=id)
 
 

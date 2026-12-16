@@ -75,4 +75,4 @@ class PersidanganResponses(SQLModel):
 
 
 class PersidanganDetail(PersidanganResponse):
-    user: UserPublic
+    users: UserPublic

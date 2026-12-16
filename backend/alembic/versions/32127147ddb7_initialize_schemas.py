@@ -1,8 +1,8 @@
 """initialize_schemas
 
-Revision ID: 519ad60d9ac8
+Revision ID: 32127147ddb7
 Revises: 
-Create Date: 2026-12-16 10:04:58.867800
+Create Date: 2026-12-16 18:12:14.314311
 
 """
 from typing import Sequence, Union
@@ -13,7 +13,7 @@ import sqlmodel.sql.sqltypes
 from sqlalchemy.dialects import postgresql
 
 # revision identifiers, used by Alembic.
-revision: str = '519ad60d9ac8'
+revision: str = '32127147ddb7'
 down_revision: Union[str, Sequence[str], None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
@@ -273,21 +273,4 @@ def downgrade() -> None:
     op.drop_table('repositori')
     op.drop_table('periode_kepengurusan')
     op.drop_table('jabatan')
-
-    bind = op.get_bind()
-    sa.Enum(name="prodiaspirasi").drop(bind, checkfirst=True)
-    sa.Enum(name="statusaspirasi").drop(bind, checkfirst=True)
-    sa.Enum(name="prioritasaspirasi").drop(bind, checkfirst=True)
-    sa.Enum(name="keanggotaanstatusenum").drop(bind, checkfirst=True)
-    sa.Enum(name="permission_enum").drop(bind, checkfirst=True)
-    sa.Enum(name="persidangan_status").drop(bind, checkfirst=True)
-    sa.Enum(name="statusenum").drop(bind, checkfirst=True)
-    sa.Enum(name="resourcetype").drop(bind, checkfirst=True)
-    sa.Enum(name="statusanggaran").drop(bind, checkfirst=True)
-    sa.Enum(name="nilaievaluasi").drop(bind, checkfirst=True)
-    sa.Enum(name="statusevaluasi").drop(bind, checkfirst=True)
-    sa.Enum(name="pengawasanstatusenum").drop(bind, checkfirst=True)
-    sa.Enum(name="temuantingkatenum").drop(bind, checkfirst=True)
-    sa.Enum(name="statustindaklanjutenum").drop(bind, checkfirst=True)
-    sa.Enum(name="jenistransaksi").drop(bind, checkfirst=True)
     # ### end Alembic commands ###
