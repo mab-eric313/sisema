@@ -7,11 +7,11 @@ import { z } from "zod"
 
 import {
   type AnggaranResponse,
-  KeuanganService,
   ProgramKerjaService,
   RepositoriService,
   type TransaksiKeuanganCreate,
   type TransaksiKeuanganResponse,
+  TransaksiKeuanganService,
   type TransaksiKeuanganUpdate,
 } from "@/client"
 import { Button } from "@/components/ui/button"
@@ -89,7 +89,7 @@ const AddTransaksi = ({ anggaranId }: { anggaranId: number }) => {
   })
   const mutation = useMutation({
     mutationFn: (body: TransaksiKeuanganCreate) =>
-      KeuanganService.createTransaksiKeuangan({
+      TransaksiKeuanganService.createTransaksiKeuangan({
         path: { anggaran_id: anggaranId },
         body,
       }),
@@ -277,7 +277,7 @@ const EditTransaksi = ({
   })
   const mutation = useMutation({
     mutationFn: (body: TransaksiKeuanganUpdate) =>
-      KeuanganService.updateTransaksiKeuangan({
+      TransaksiKeuanganService.updateTransaksiKeuangan({
         path: { anggaran_id: anggaranId, id: transaksi.id },
         body,
       }),
@@ -443,7 +443,7 @@ const DeleteTransaksi = ({
   const { hasPermission } = useRbac()
   const mutation = useMutation({
     mutationFn: () =>
-      KeuanganService.deleteTransaksiKeuangan({
+      TransaksiKeuanganService.deleteTransaksiKeuangan({
         path: { anggaran_id: anggaranId, id },
       }),
     onSuccess: () => showSuccessToast("Transaksi berhasil dihapus"),
@@ -480,7 +480,7 @@ const DetailAnggaran = ({
     queryKey: ["keuangan", "transaksi", anggaran.id],
     queryFn: async () =>
       (
-        await KeuanganService.readTransaksiAnggaran({
+        await TransaksiKeuanganService.readTransaksiAnggaran({
           path: { anggaran_id: anggaran.id },
         })
       ).data?.data || [],

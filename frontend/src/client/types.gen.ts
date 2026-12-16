@@ -712,6 +712,132 @@ export type JabatanUpdate = {
 export type JenisTransaksi = 'pemasukan' | 'pengeluaran';
 
 /**
+ * KeanggotaanCreate
+ */
+export type KeanggotaanCreate = {
+    /**
+     * Id User
+     */
+    id_user: string;
+    /**
+     * Id Unit
+     */
+    id_unit: number;
+    /**
+     * Id Jabatan
+     */
+    id_jabatan: number;
+    /**
+     * Id Periode Kepengurusan
+     */
+    id_periode_kepengurusan: number;
+    status?: KeanggotaanStatusEnum;
+};
+
+/**
+ * KeanggotaanDetail
+ */
+export type KeanggotaanDetail = {
+    /**
+     * Id User
+     */
+    id_user: string;
+    /**
+     * Id Unit
+     */
+    id_unit: number;
+    /**
+     * Id Jabatan
+     */
+    id_jabatan: number;
+    /**
+     * Id Periode Kepengurusan
+     */
+    id_periode_kepengurusan: number;
+    status?: KeanggotaanStatusEnum;
+    /**
+     * Id
+     */
+    id: number;
+    user: UserPublic;
+    unit: UnitResponse;
+    jabatan: JabatanResponse;
+    periode_kepengurusan: PeriodeKepengurusanResponse;
+};
+
+/**
+ * KeanggotaanResponse
+ */
+export type KeanggotaanResponse = {
+    /**
+     * Id User
+     */
+    id_user: string;
+    /**
+     * Id Unit
+     */
+    id_unit: number;
+    /**
+     * Id Jabatan
+     */
+    id_jabatan: number;
+    /**
+     * Id Periode Kepengurusan
+     */
+    id_periode_kepengurusan: number;
+    status?: KeanggotaanStatusEnum;
+    /**
+     * Id
+     */
+    id: number;
+};
+
+/**
+ * KeanggotaanResponses
+ */
+export type KeanggotaanResponses = {
+    /**
+     * Data
+     */
+    data: Array<KeanggotaanResponse>;
+    /**
+     * Count
+     */
+    count: number;
+};
+
+/**
+ * KeanggotaanStatusEnum
+ */
+export type KeanggotaanStatusEnum = 'aktif' | 'nonaktif' | 'diberhentikan';
+
+/**
+ * KeanggotaanUpdate
+ */
+export type KeanggotaanUpdate = {
+    /**
+     * Id User
+     */
+    id_user?: string | null;
+    /**
+     * Id Unit
+     */
+    id_unit?: number | null;
+    /**
+     * Id Jabatan
+     */
+    id_jabatan?: number | null;
+    /**
+     * Id Periode Kepengurusan
+     */
+    id_periode_kepengurusan?: number | null;
+    /**
+     * Status
+     */
+    status?: string | null;
+};
+
+/**
  * ManajemenRBACCreate
  */
 export type ManajemenRBACCreate = {
@@ -814,6 +940,112 @@ export type NewPassword = {
  * NilaiEvaluasi
  */
 export type NilaiEvaluasi = 'sangat_baik' | 'baik' | 'cukup' | 'kurang' | 'sangat_kurang';
+
+/**
+ * PengawasanCreate
+ */
+export type PengawasanCreate = {
+    /**
+     * Id Program Kerja
+     */
+    id_program_kerja: number;
+    /**
+     * Id User
+     */
+    id_user: string;
+    /**
+     * Tanggal
+     */
+    tanggal?: string;
+    /**
+     * Jenis
+     */
+    jenis: string | null;
+    status?: PengawasanStatusEnum;
+    /**
+     * Kesimpulan
+     */
+    kesimpulan?: string | null;
+};
+
+/**
+ * PengawasanResponse
+ */
+export type PengawasanResponse = {
+    /**
+     * Id Program Kerja
+     */
+    id_program_kerja: number;
+    /**
+     * Id User
+     */
+    id_user: string;
+    /**
+     * Tanggal
+     */
+    tanggal?: string;
+    /**
+     * Jenis
+     */
+    jenis: string | null;
+    status?: PengawasanStatusEnum;
+    /**
+     * Kesimpulan
+     */
+    kesimpulan?: string | null;
+    /**
+     * Id
+     */
+    id: number;
+};
+
+/**
+ * PengawasanResponses
+ */
+export type PengawasanResponses = {
+    /**
+     * Data
+     */
+    data: Array<PengawasanResponse>;
+    /**
+     * Count
+     */
+    count: number;
+};
+
+/**
+ * PengawasanStatusEnum
+ */
+export type PengawasanStatusEnum = 'terbuka' | 'proses' | 'selesai';
+
+/**
+ * PengawasanUpdate
+ *
+ * Jenis: Administratif/lapangan/keuangan
+ */
+export type PengawasanUpdate = {
+    /**
+     * Id Program Kerja
+     */
+    id_program_kerja?: number | null;
+    /**
+     * Id User
+     */
+    id_user?: string | null;
+    /**
+     * Tanggal
+     */
+    tanggal?: string | null;
+    /**
+     * Jenis
+     */
+    jenis: string | null;
+    status?: PengawasanStatusEnum | null;
+    /**
+     * Kesimpulan
+     */
+    kesimpulan?: string | null;
+};
 
 /**
  * PeriodeKepengurusanCreate
@@ -948,7 +1180,21 @@ export type ProgramKerjaCreate = {
     /**
      * Id Periode Kepengurusan
      */
-    id_periode_kepengurusan?: number | null;
+    id_periode_kepengurusan: number;
+};
+
+/**
+ * ProgramKerjaOptions
+ */
+export type ProgramKerjaOptions = {
+    /**
+     * Units
+     */
+    units: Array<ProgramKerjaUnitOption>;
+    /**
+     * Periode Kepengurusan
+     */
+    periode_kepengurusan: Array<PeriodeKepengurusanResponse>;
 };
 
 /**
@@ -987,7 +1233,7 @@ export type ProgramKerjaResponse = {
     /**
      * Id Periode Kepengurusan
      */
-    id_periode_kepengurusan?: number | null;
+    id_periode_kepengurusan: number;
     /**
      * Id
      */
@@ -1006,6 +1252,20 @@ export type ProgramKerjaResponses = {
      * Count
      */
     count: number;
+};
+
+/**
+ * ProgramKerjaUnitOption
+ */
+export type ProgramKerjaUnitOption = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Nama
+     */
+    nama: string;
 };
 
 /**
@@ -1680,6 +1940,288 @@ export type helloApiV1HelloWorldGetResponses = {
      */
     200: unknown;
 };
+
+export type readAnggaransData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Id Program Kerja
+         */
+        id_program_kerja?: number | null;
+    };
+    url: '/api/v1/anggaran/';
+};
+
+export type readAnggaransErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type readAnggaransError = readAnggaransErrors[keyof readAnggaransErrors];
+
+export type readAnggaransResponses = {
+    /**
+     * Successful Response
+     */
+    200: AnggaranResponses;
+};
+
+export type readAnggaransResponse = readAnggaransResponses[keyof readAnggaransResponses];
+
+export type createAnggaranData = {
+    body: AnggaranCreate;
+    path?: never;
+    query?: never;
+    url: '/api/v1/anggaran/';
+};
+
+export type createAnggaranErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type createAnggaranError = createAnggaranErrors[keyof createAnggaranErrors];
+
+export type createAnggaranResponses = {
+    /**
+     * Successful Response
+     */
+    200: AnggaranResponse;
+};
+
+export type createAnggaranResponse = createAnggaranResponses[keyof createAnggaranResponses];
+
+export type deleteAnggaranData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: number;
+    };
+    query?: never;
+    url: '/api/v1/anggaran/{id}';
+};
+
+export type deleteAnggaranErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type deleteAnggaranError = deleteAnggaranErrors[keyof deleteAnggaranErrors];
+
+export type deleteAnggaranResponses = {
+    /**
+     * Successful Response
+     */
+    200: Message;
+};
+
+export type deleteAnggaranResponse = deleteAnggaranResponses[keyof deleteAnggaranResponses];
+
+export type readAnggaranData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: number;
+    };
+    query?: never;
+    url: '/api/v1/anggaran/{id}';
+};
+
+export type readAnggaranErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type readAnggaranError = readAnggaranErrors[keyof readAnggaranErrors];
+
+export type readAnggaranResponses = {
+    /**
+     * Successful Response
+     */
+    200: AnggaranResponse;
+};
+
+export type readAnggaranResponse = readAnggaranResponses[keyof readAnggaranResponses];
+
+export type updateAnggaranData = {
+    body: AnggaranUpdate;
+    path: {
+        /**
+         * Id
+         */
+        id: number;
+    };
+    query?: never;
+    url: '/api/v1/anggaran/{id}';
+};
+
+export type updateAnggaranErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type updateAnggaranError = updateAnggaranErrors[keyof updateAnggaranErrors];
+
+export type updateAnggaranResponses = {
+    /**
+     * Successful Response
+     */
+    200: AnggaranResponse;
+};
+
+export type updateAnggaranResponse = updateAnggaranResponses[keyof updateAnggaranResponses];
+
+export type readAnggaranDetailsData = {
+    body?: never;
+    path: {
+        /**
+         * Anggaran Id
+         */
+        anggaran_id: number;
+    };
+    query?: {
+        /**
+         * Skip
+         */
+        skip?: number;
+        /**
+         * Limit
+         */
+        limit?: number;
+    };
+    url: '/api/v1/anggaran-detail/{anggaran_id}/detail';
+};
+
+export type readAnggaranDetailsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type readAnggaranDetailsError = readAnggaranDetailsErrors[keyof readAnggaranDetailsErrors];
+
+export type readAnggaranDetailsResponses = {
+    /**
+     * Successful Response
+     */
+    200: AnggaranDetailResponses;
+};
+
+export type readAnggaranDetailsResponse = readAnggaranDetailsResponses[keyof readAnggaranDetailsResponses];
+
+export type createAnggaranDetailData = {
+    body: AnggaranDetailCreate;
+    path: {
+        /**
+         * Anggaran Id
+         */
+        anggaran_id: number;
+    };
+    query?: never;
+    url: '/api/v1/anggaran-detail/{anggaran_id}/detail';
+};
+
+export type createAnggaranDetailErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type createAnggaranDetailError = createAnggaranDetailErrors[keyof createAnggaranDetailErrors];
+
+export type createAnggaranDetailResponses = {
+    /**
+     * Successful Response
+     */
+    200: AnggaranDetailResponse;
+};
+
+export type createAnggaranDetailResponse = createAnggaranDetailResponses[keyof createAnggaranDetailResponses];
+
+export type deleteAnggaranDetailData = {
+    body?: never;
+    path: {
+        /**
+         * Anggaran Id
+         */
+        anggaran_id: number;
+        /**
+         * Id
+         */
+        id: number;
+    };
+    query?: never;
+    url: '/api/v1/anggaran-detail/{anggaran_id}/detail/{id}';
+};
+
+export type deleteAnggaranDetailErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type deleteAnggaranDetailError = deleteAnggaranDetailErrors[keyof deleteAnggaranDetailErrors];
+
+export type deleteAnggaranDetailResponses = {
+    /**
+     * Successful Response
+     */
+    200: Message;
+};
+
+export type deleteAnggaranDetailResponse = deleteAnggaranDetailResponses[keyof deleteAnggaranDetailResponses];
+
+export type updateAnggaranDetailData = {
+    body: AnggaranDetailUpdate;
+    path: {
+        /**
+         * Anggaran Id
+         */
+        anggaran_id: number;
+        /**
+         * Id
+         */
+        id: number;
+    };
+    query?: never;
+    url: '/api/v1/anggaran-detail/{anggaran_id}/detail/{id}';
+};
+
+export type updateAnggaranDetailErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type updateAnggaranDetailError = updateAnggaranDetailErrors[keyof updateAnggaranDetailErrors];
+
+export type updateAnggaranDetailResponses = {
+    /**
+     * Successful Response
+     */
+    200: AnggaranDetailResponse;
+};
+
+export type updateAnggaranDetailResponse = updateAnggaranDetailResponses[keyof updateAnggaranDetailResponses];
 
 export type readAspirasiesData = {
     body?: never;
@@ -2438,6 +2980,135 @@ export type updateJabatanResponses = {
 
 export type updateJabatanResponse = updateJabatanResponses[keyof updateJabatanResponses];
 
+export type readKeanggotaansData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/keanggotaan/';
+};
+
+export type readKeanggotaansResponses = {
+    /**
+     * Successful Response
+     */
+    200: KeanggotaanResponses;
+};
+
+export type readKeanggotaansResponse = readKeanggotaansResponses[keyof readKeanggotaansResponses];
+
+export type createKeanggotaanData = {
+    body: KeanggotaanCreate;
+    path?: never;
+    query?: never;
+    url: '/api/v1/keanggotaan/';
+};
+
+export type createKeanggotaanErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type createKeanggotaanError = createKeanggotaanErrors[keyof createKeanggotaanErrors];
+
+export type createKeanggotaanResponses = {
+    /**
+     * Successful Response
+     */
+    200: KeanggotaanDetail;
+};
+
+export type createKeanggotaanResponse = createKeanggotaanResponses[keyof createKeanggotaanResponses];
+
+export type deleteKeanggotaanData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: number;
+    };
+    query?: never;
+    url: '/api/v1/keanggotaan/{id}';
+};
+
+export type deleteKeanggotaanErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type deleteKeanggotaanError = deleteKeanggotaanErrors[keyof deleteKeanggotaanErrors];
+
+export type deleteKeanggotaanResponses = {
+    /**
+     * Successful Response
+     */
+    200: unknown;
+};
+
+export type readKeanggotaanData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: number;
+    };
+    query?: never;
+    url: '/api/v1/keanggotaan/{id}';
+};
+
+export type readKeanggotaanErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type readKeanggotaanError = readKeanggotaanErrors[keyof readKeanggotaanErrors];
+
+export type readKeanggotaanResponses = {
+    /**
+     * Successful Response
+     */
+    200: KeanggotaanDetail;
+};
+
+export type readKeanggotaanResponse = readKeanggotaanResponses[keyof readKeanggotaanResponses];
+
+export type updateKeanggotaanData = {
+    body: KeanggotaanUpdate;
+    path: {
+        /**
+         * Id
+         */
+        id: number;
+    };
+    query?: never;
+    url: '/api/v1/keanggotaan/{id}';
+};
+
+export type updateKeanggotaanErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type updateKeanggotaanError = updateKeanggotaanErrors[keyof updateKeanggotaanErrors];
+
+export type updateKeanggotaanResponses = {
+    /**
+     * Successful Response
+     */
+    200: KeanggotaanDetail;
+};
+
+export type updateKeanggotaanResponse = updateKeanggotaanResponses[keyof updateKeanggotaanResponses];
+
 export type readManajemenRbacsData = {
     body?: never;
     path?: never;
@@ -2611,6 +3282,135 @@ export type updateManajemenRbacResponses = {
 
 export type updateManajemenRbacResponse = updateManajemenRbacResponses[keyof updateManajemenRbacResponses];
 
+export type readPengawasansData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/pengawasan/';
+};
+
+export type readPengawasansResponses = {
+    /**
+     * Successful Response
+     */
+    200: PengawasanResponses;
+};
+
+export type readPengawasansResponse = readPengawasansResponses[keyof readPengawasansResponses];
+
+export type createPengawasanData = {
+    body: PengawasanCreate;
+    path?: never;
+    query?: never;
+    url: '/api/v1/pengawasan/';
+};
+
+export type createPengawasanErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type createPengawasanError = createPengawasanErrors[keyof createPengawasanErrors];
+
+export type createPengawasanResponses = {
+    /**
+     * Successful Response
+     */
+    200: PengawasanResponse;
+};
+
+export type createPengawasanResponse = createPengawasanResponses[keyof createPengawasanResponses];
+
+export type deletePengawasanData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: number;
+    };
+    query?: never;
+    url: '/api/v1/pengawasan/{id}';
+};
+
+export type deletePengawasanErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type deletePengawasanError = deletePengawasanErrors[keyof deletePengawasanErrors];
+
+export type deletePengawasanResponses = {
+    /**
+     * Successful Response
+     */
+    200: unknown;
+};
+
+export type readPengawasanData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: number;
+    };
+    query?: never;
+    url: '/api/v1/pengawasan/{id}';
+};
+
+export type readPengawasanErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type readPengawasanError = readPengawasanErrors[keyof readPengawasanErrors];
+
+export type readPengawasanResponses = {
+    /**
+     * Successful Response
+     */
+    200: PengawasanResponse;
+};
+
+export type readPengawasanResponse = readPengawasanResponses[keyof readPengawasanResponses];
+
+export type updatePengawasanData = {
+    body: PengawasanUpdate;
+    path: {
+        /**
+         * Id
+         */
+        id: number;
+    };
+    query?: never;
+    url: '/api/v1/pengawasan/{id}';
+};
+
+export type updatePengawasanErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type updatePengawasanError = updatePengawasanErrors[keyof updatePengawasanErrors];
+
+export type updatePengawasanResponses = {
+    /**
+     * Successful Response
+     */
+    200: PengawasanResponse;
+};
+
+export type updatePengawasanResponse = updatePengawasanResponses[keyof updatePengawasanResponses];
+
 export type readPeriodeKepengurusansData = {
     body?: never;
     path?: never;
@@ -2781,6 +3581,22 @@ export type createProgramKerjaResponses = {
 
 export type createProgramKerjaResponse = createProgramKerjaResponses[keyof createProgramKerjaResponses];
 
+export type readProgramKerjaOptionsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/program-kerja/options';
+};
+
+export type readProgramKerjaOptionsResponses = {
+    /**
+     * Successful Response
+     */
+    200: ProgramKerjaOptions;
+};
+
+export type readProgramKerjaOptionsResponse = readProgramKerjaOptionsResponses[keyof readProgramKerjaOptionsResponses];
+
 export type deleteProgramKerjaData = {
     body?: never;
     path: {
@@ -2806,8 +3622,10 @@ export type deleteProgramKerjaResponses = {
     /**
      * Successful Response
      */
-    200: unknown;
+    200: Message;
 };
+
+export type deleteProgramKerjaResponse = deleteProgramKerjaResponses[keyof deleteProgramKerjaResponses];
 
 export type readProgramKerjaData = {
     body?: never;
@@ -3156,6 +3974,139 @@ export type updateRoleResponses = {
 };
 
 export type updateRoleResponse = updateRoleResponses[keyof updateRoleResponses];
+
+export type readTransaksiAnggaranData = {
+    body?: never;
+    path: {
+        /**
+         * Anggaran Id
+         */
+        anggaran_id: number;
+    };
+    query?: {
+        /**
+         * Jenis
+         */
+        jenis?: string | null;
+    };
+    url: '/api/v1/transaksi/{anggaran_id}/transaksi';
+};
+
+export type readTransaksiAnggaranErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type readTransaksiAnggaranError = readTransaksiAnggaranErrors[keyof readTransaksiAnggaranErrors];
+
+export type readTransaksiAnggaranResponses = {
+    /**
+     * Successful Response
+     */
+    200: TransaksiKeuanganResponses;
+};
+
+export type readTransaksiAnggaranResponse = readTransaksiAnggaranResponses[keyof readTransaksiAnggaranResponses];
+
+export type createTransaksiKeuanganData = {
+    body: TransaksiKeuanganCreate;
+    path: {
+        /**
+         * Anggaran Id
+         */
+        anggaran_id: number;
+    };
+    query?: never;
+    url: '/api/v1/transaksi/{anggaran_id}/transaksi';
+};
+
+export type createTransaksiKeuanganErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type createTransaksiKeuanganError = createTransaksiKeuanganErrors[keyof createTransaksiKeuanganErrors];
+
+export type createTransaksiKeuanganResponses = {
+    /**
+     * Successful Response
+     */
+    200: TransaksiKeuanganResponse;
+};
+
+export type createTransaksiKeuanganResponse = createTransaksiKeuanganResponses[keyof createTransaksiKeuanganResponses];
+
+export type deleteTransaksiKeuanganData = {
+    body?: never;
+    path: {
+        /**
+         * Anggaran Id
+         */
+        anggaran_id: number;
+        /**
+         * Id
+         */
+        id: number;
+    };
+    query?: never;
+    url: '/api/v1/transaksi/{anggaran_id}/transaksi/{id}';
+};
+
+export type deleteTransaksiKeuanganErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type deleteTransaksiKeuanganError = deleteTransaksiKeuanganErrors[keyof deleteTransaksiKeuanganErrors];
+
+export type deleteTransaksiKeuanganResponses = {
+    /**
+     * Successful Response
+     */
+    200: Message;
+};
+
+export type deleteTransaksiKeuanganResponse = deleteTransaksiKeuanganResponses[keyof deleteTransaksiKeuanganResponses];
+
+export type updateTransaksiKeuanganData = {
+    body: TransaksiKeuanganUpdate;
+    path: {
+        /**
+         * Anggaran Id
+         */
+        anggaran_id: number;
+        /**
+         * Id
+         */
+        id: number;
+    };
+    query?: never;
+    url: '/api/v1/transaksi/{anggaran_id}/transaksi/{id}';
+};
+
+export type updateTransaksiKeuanganErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type updateTransaksiKeuanganError = updateTransaksiKeuanganErrors[keyof updateTransaksiKeuanganErrors];
+
+export type updateTransaksiKeuanganResponses = {
+    /**
+     * Successful Response
+     */
+    200: TransaksiKeuanganResponse;
+};
+
+export type updateTransaksiKeuanganResponse = updateTransaksiKeuanganResponses[keyof updateTransaksiKeuanganResponses];
 
 export type readUnitsData = {
     body?: never;
@@ -3718,421 +4669,6 @@ export type healthCheckResponses = {
 };
 
 export type healthCheckResponse = healthCheckResponses[keyof healthCheckResponses];
-
-export type readAnggaranDetailsData = {
-    body?: never;
-    path: {
-        /**
-         * Anggaran Id
-         */
-        anggaran_id: number;
-    };
-    query?: {
-        /**
-         * Skip
-         */
-        skip?: number;
-        /**
-         * Limit
-         */
-        limit?: number;
-    };
-    url: '/api/v1/anggaran/{anggaran_id}/detail';
-};
-
-export type readAnggaranDetailsErrors = {
-    /**
-     * Validation Error
-     */
-    422: HTTPValidationError;
-};
-
-export type readAnggaranDetailsError = readAnggaranDetailsErrors[keyof readAnggaranDetailsErrors];
-
-export type readAnggaranDetailsResponses = {
-    /**
-     * Successful Response
-     */
-    200: AnggaranDetailResponses;
-};
-
-export type readAnggaranDetailsResponse = readAnggaranDetailsResponses[keyof readAnggaranDetailsResponses];
-
-export type createAnggaranDetailData = {
-    body: AnggaranDetailCreate;
-    path: {
-        /**
-         * Anggaran Id
-         */
-        anggaran_id: number;
-    };
-    query?: never;
-    url: '/api/v1/anggaran/{anggaran_id}/detail';
-};
-
-export type createAnggaranDetailErrors = {
-    /**
-     * Validation Error
-     */
-    422: HTTPValidationError;
-};
-
-export type createAnggaranDetailError = createAnggaranDetailErrors[keyof createAnggaranDetailErrors];
-
-export type createAnggaranDetailResponses = {
-    /**
-     * Successful Response
-     */
-    200: AnggaranDetailResponse;
-};
-
-export type createAnggaranDetailResponse = createAnggaranDetailResponses[keyof createAnggaranDetailResponses];
-
-export type deleteAnggaranDetailData = {
-    body?: never;
-    path: {
-        /**
-         * Anggaran Id
-         */
-        anggaran_id: number;
-        /**
-         * Id
-         */
-        id: number;
-    };
-    query?: never;
-    url: '/api/v1/anggaran/{anggaran_id}/detail/{id}';
-};
-
-export type deleteAnggaranDetailErrors = {
-    /**
-     * Validation Error
-     */
-    422: HTTPValidationError;
-};
-
-export type deleteAnggaranDetailError = deleteAnggaranDetailErrors[keyof deleteAnggaranDetailErrors];
-
-export type deleteAnggaranDetailResponses = {
-    /**
-     * Successful Response
-     */
-    200: Message;
-};
-
-export type deleteAnggaranDetailResponse = deleteAnggaranDetailResponses[keyof deleteAnggaranDetailResponses];
-
-export type updateAnggaranDetailData = {
-    body: AnggaranDetailUpdate;
-    path: {
-        /**
-         * Anggaran Id
-         */
-        anggaran_id: number;
-        /**
-         * Id
-         */
-        id: number;
-    };
-    query?: never;
-    url: '/api/v1/anggaran/{anggaran_id}/detail/{id}';
-};
-
-export type updateAnggaranDetailErrors = {
-    /**
-     * Validation Error
-     */
-    422: HTTPValidationError;
-};
-
-export type updateAnggaranDetailError = updateAnggaranDetailErrors[keyof updateAnggaranDetailErrors];
-
-export type updateAnggaranDetailResponses = {
-    /**
-     * Successful Response
-     */
-    200: AnggaranDetailResponse;
-};
-
-export type updateAnggaranDetailResponse = updateAnggaranDetailResponses[keyof updateAnggaranDetailResponses];
-
-export type readAnggaransData = {
-    body?: never;
-    path?: never;
-    query?: {
-        /**
-         * Id Program Kerja
-         */
-        id_program_kerja?: number | null;
-    };
-    url: '/api/v1/anggaran/';
-};
-
-export type readAnggaransErrors = {
-    /**
-     * Validation Error
-     */
-    422: HTTPValidationError;
-};
-
-export type readAnggaransError = readAnggaransErrors[keyof readAnggaransErrors];
-
-export type readAnggaransResponses = {
-    /**
-     * Successful Response
-     */
-    200: AnggaranResponses;
-};
-
-export type readAnggaransResponse = readAnggaransResponses[keyof readAnggaransResponses];
-
-export type createAnggaranData = {
-    body: AnggaranCreate;
-    path?: never;
-    query?: never;
-    url: '/api/v1/anggaran/';
-};
-
-export type createAnggaranErrors = {
-    /**
-     * Validation Error
-     */
-    422: HTTPValidationError;
-};
-
-export type createAnggaranError = createAnggaranErrors[keyof createAnggaranErrors];
-
-export type createAnggaranResponses = {
-    /**
-     * Successful Response
-     */
-    200: AnggaranResponse;
-};
-
-export type createAnggaranResponse = createAnggaranResponses[keyof createAnggaranResponses];
-
-export type deleteAnggaranData = {
-    body?: never;
-    path: {
-        /**
-         * Id
-         */
-        id: number;
-    };
-    query?: never;
-    url: '/api/v1/anggaran/{id}';
-};
-
-export type deleteAnggaranErrors = {
-    /**
-     * Validation Error
-     */
-    422: HTTPValidationError;
-};
-
-export type deleteAnggaranError = deleteAnggaranErrors[keyof deleteAnggaranErrors];
-
-export type deleteAnggaranResponses = {
-    /**
-     * Successful Response
-     */
-    200: Message;
-};
-
-export type deleteAnggaranResponse = deleteAnggaranResponses[keyof deleteAnggaranResponses];
-
-export type readAnggaranData = {
-    body?: never;
-    path: {
-        /**
-         * Id
-         */
-        id: number;
-    };
-    query?: never;
-    url: '/api/v1/anggaran/{id}';
-};
-
-export type readAnggaranErrors = {
-    /**
-     * Validation Error
-     */
-    422: HTTPValidationError;
-};
-
-export type readAnggaranError = readAnggaranErrors[keyof readAnggaranErrors];
-
-export type readAnggaranResponses = {
-    /**
-     * Successful Response
-     */
-    200: AnggaranResponse;
-};
-
-export type readAnggaranResponse = readAnggaranResponses[keyof readAnggaranResponses];
-
-export type updateAnggaranData = {
-    body: AnggaranUpdate;
-    path: {
-        /**
-         * Id
-         */
-        id: number;
-    };
-    query?: never;
-    url: '/api/v1/anggaran/{id}';
-};
-
-export type updateAnggaranErrors = {
-    /**
-     * Validation Error
-     */
-    422: HTTPValidationError;
-};
-
-export type updateAnggaranError = updateAnggaranErrors[keyof updateAnggaranErrors];
-
-export type updateAnggaranResponses = {
-    /**
-     * Successful Response
-     */
-    200: AnggaranResponse;
-};
-
-export type updateAnggaranResponse = updateAnggaranResponses[keyof updateAnggaranResponses];
-
-export type readTransaksiAnggaranData = {
-    body?: never;
-    path: {
-        /**
-         * Anggaran Id
-         */
-        anggaran_id: number;
-    };
-    query?: {
-        /**
-         * Jenis
-         */
-        jenis?: string | null;
-    };
-    url: '/api/v1/anggaran/{anggaran_id}/transaksi';
-};
-
-export type readTransaksiAnggaranErrors = {
-    /**
-     * Validation Error
-     */
-    422: HTTPValidationError;
-};
-
-export type readTransaksiAnggaranError = readTransaksiAnggaranErrors[keyof readTransaksiAnggaranErrors];
-
-export type readTransaksiAnggaranResponses = {
-    /**
-     * Successful Response
-     */
-    200: TransaksiKeuanganResponses;
-};
-
-export type readTransaksiAnggaranResponse = readTransaksiAnggaranResponses[keyof readTransaksiAnggaranResponses];
-
-export type createTransaksiKeuanganData = {
-    body: TransaksiKeuanganCreate;
-    path: {
-        /**
-         * Anggaran Id
-         */
-        anggaran_id: number;
-    };
-    query?: never;
-    url: '/api/v1/anggaran/{anggaran_id}/transaksi';
-};
-
-export type createTransaksiKeuanganErrors = {
-    /**
-     * Validation Error
-     */
-    422: HTTPValidationError;
-};
-
-export type createTransaksiKeuanganError = createTransaksiKeuanganErrors[keyof createTransaksiKeuanganErrors];
-
-export type createTransaksiKeuanganResponses = {
-    /**
-     * Successful Response
-     */
-    200: TransaksiKeuanganResponse;
-};
-
-export type createTransaksiKeuanganResponse = createTransaksiKeuanganResponses[keyof createTransaksiKeuanganResponses];
-
-export type deleteTransaksiKeuanganData = {
-    body?: never;
-    path: {
-        /**
-         * Anggaran Id
-         */
-        anggaran_id: number;
-        /**
-         * Id
-         */
-        id: number;
-    };
-    query?: never;
-    url: '/api/v1/anggaran/{anggaran_id}/transaksi/{id}';
-};
-
-export type deleteTransaksiKeuanganErrors = {
-    /**
-     * Validation Error
-     */
-    422: HTTPValidationError;
-};
-
-export type deleteTransaksiKeuanganError = deleteTransaksiKeuanganErrors[keyof deleteTransaksiKeuanganErrors];
-
-export type deleteTransaksiKeuanganResponses = {
-    /**
-     * Successful Response
-     */
-    200: Message;
-};
-
-export type deleteTransaksiKeuanganResponse = deleteTransaksiKeuanganResponses[keyof deleteTransaksiKeuanganResponses];
-
-export type updateTransaksiKeuanganData = {
-    body: TransaksiKeuanganUpdate;
-    path: {
-        /**
-         * Anggaran Id
-         */
-        anggaran_id: number;
-        /**
-         * Id
-         */
-        id: number;
-    };
-    query?: never;
-    url: '/api/v1/anggaran/{anggaran_id}/transaksi/{id}';
-};
-
-export type updateTransaksiKeuanganErrors = {
-    /**
-     * Validation Error
-     */
-    422: HTTPValidationError;
-};
-
-export type updateTransaksiKeuanganError = updateTransaksiKeuanganErrors[keyof updateTransaksiKeuanganErrors];
-
-export type updateTransaksiKeuanganResponses = {
-    /**
-     * Successful Response
-     */
-    200: TransaksiKeuanganResponse;
-};
-
-export type updateTransaksiKeuanganResponse = updateTransaksiKeuanganResponses[keyof updateTransaksiKeuanganResponses];
 
 export type readEvaluasiesData = {
     body?: never;

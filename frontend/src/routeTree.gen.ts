@@ -20,6 +20,7 @@ import { Route as LayoutEvaluasiRouteImport } from './routes/_layout/evaluasi'
 import { Route as LayoutItemsRouteImport } from './routes/_layout/items'
 import { Route as LayoutKeuanganRouteImport } from './routes/_layout/keuangan'
 import { Route as LayoutManajemenRbacRouteImport } from './routes/_layout/manajemen-rbac'
+import { Route as LayoutProgramKerjaRouteImport } from './routes/_layout/program-kerja'
 import { Route as LayoutRolesRouteImport } from './routes/_layout/roles'
 import { Route as LayoutSettingsRouteImport } from './routes/_layout/settings'
 import { Route as LayoutUsersRouteImport } from './routes/_layout/users'
@@ -78,6 +79,11 @@ const LayoutManajemenRbacRoute = LayoutManajemenRbacRouteImport.update({
   path: '/manajemen-rbac',
   getParentRoute: () => LayoutRoute,
 } as any)
+const LayoutProgramKerjaRoute = LayoutProgramKerjaRouteImport.update({
+  id: '/program-kerja',
+  path: '/program-kerja',
+  getParentRoute: () => LayoutRoute,
+} as any)
 const LayoutRolesRoute = LayoutRolesRouteImport.update({
   id: '/roles',
   path: '/roles',
@@ -105,6 +111,7 @@ export interface FileRoutesByFullPath {
   '/items': typeof LayoutItemsRoute
   '/keuangan': typeof LayoutKeuanganRoute
   '/manajemen-rbac': typeof LayoutManajemenRbacRoute
+  '/program-kerja': typeof LayoutProgramKerjaRoute
   '/roles': typeof LayoutRolesRoute
   '/settings': typeof LayoutSettingsRoute
   '/users': typeof LayoutUsersRoute
@@ -119,6 +126,7 @@ export interface FileRoutesByTo {
   '/items': typeof LayoutItemsRoute
   '/keuangan': typeof LayoutKeuanganRoute
   '/manajemen-rbac': typeof LayoutManajemenRbacRoute
+  '/program-kerja': typeof LayoutProgramKerjaRoute
   '/roles': typeof LayoutRolesRoute
   '/settings': typeof LayoutSettingsRoute
   '/users': typeof LayoutUsersRoute
@@ -136,6 +144,7 @@ export interface FileRoutesById {
   '/_layout/items': typeof LayoutItemsRoute
   '/_layout/keuangan': typeof LayoutKeuanganRoute
   '/_layout/manajemen-rbac': typeof LayoutManajemenRbacRoute
+  '/_layout/program-kerja': typeof LayoutProgramKerjaRoute
   '/_layout/roles': typeof LayoutRolesRoute
   '/_layout/settings': typeof LayoutSettingsRoute
   '/_layout/users': typeof LayoutUsersRoute
@@ -154,6 +163,7 @@ export interface FileRouteTypes {
     | '/items'
     | '/keuangan'
     | '/manajemen-rbac'
+    | '/program-kerja'
     | '/roles'
     | '/settings'
     | '/users'
@@ -168,6 +178,7 @@ export interface FileRouteTypes {
     | '/items'
     | '/keuangan'
     | '/manajemen-rbac'
+    | '/program-kerja'
     | '/roles'
     | '/settings'
     | '/users'
@@ -184,6 +195,7 @@ export interface FileRouteTypes {
     | '/_layout/items'
     | '/_layout/keuangan'
     | '/_layout/manajemen-rbac'
+    | '/_layout/program-kerja'
     | '/_layout/roles'
     | '/_layout/settings'
     | '/_layout/users'
@@ -277,6 +289,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutManajemenRbacRouteImport
       parentRoute: typeof LayoutRoute
     }
+    '/_layout/program-kerja': {
+      id: '/_layout/program-kerja'
+      path: '/program-kerja'
+      fullPath: '/program-kerja'
+      preLoaderRoute: typeof LayoutProgramKerjaRouteImport
+      parentRoute: typeof LayoutRoute
+    }
     '/_layout/roles': {
       id: '/_layout/roles'
       path: '/roles'
@@ -307,6 +326,7 @@ interface LayoutRouteChildren {
   LayoutItemsRoute: typeof LayoutItemsRoute
   LayoutKeuanganRoute: typeof LayoutKeuanganRoute
   LayoutManajemenRbacRoute: typeof LayoutManajemenRbacRoute
+  LayoutProgramKerjaRoute: typeof LayoutProgramKerjaRoute
   LayoutRolesRoute: typeof LayoutRolesRoute
   LayoutSettingsRoute: typeof LayoutSettingsRoute
   LayoutUsersRoute: typeof LayoutUsersRoute
@@ -319,6 +339,7 @@ const LayoutRouteChildren: LayoutRouteChildren = {
   LayoutItemsRoute: LayoutItemsRoute,
   LayoutKeuanganRoute: LayoutKeuanganRoute,
   LayoutManajemenRbacRoute: LayoutManajemenRbacRoute,
+  LayoutProgramKerjaRoute: LayoutProgramKerjaRoute,
   LayoutRolesRoute: LayoutRolesRoute,
   LayoutSettingsRoute: LayoutSettingsRoute,
   LayoutUsersRoute: LayoutUsersRoute,

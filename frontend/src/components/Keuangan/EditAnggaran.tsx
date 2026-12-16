@@ -6,8 +6,8 @@ import { z } from "zod"
 
 import {
   type AnggaranResponse,
+  AnggaranService,
   type AnggaranUpdate,
-  KeuanganService,
   type StatusAnggaran,
 } from "@/client"
 import { Button } from "@/components/ui/button"
@@ -69,7 +69,7 @@ const EditAnggaran = ({
   })
   const mutation = useMutation({
     mutationFn: (body: AnggaranUpdate) =>
-      KeuanganService.updateAnggaran({ path: { id: anggaran.id }, body }),
+      AnggaranService.updateAnggaran({ path: { id: anggaran.id }, body }),
     onSuccess: () => {
       showSuccessToast("Anggaran berhasil diperbarui")
       setOpen(false)

@@ -1,6 +1,7 @@
 import {
   Briefcase,
   ClipboardCheck,
+  ClipboardList,
   Home,
   KeyRound,
   Megaphone,
@@ -33,6 +34,12 @@ const akunItems: Item[] = [
   { icon: KeyRound, title: "Manajemen RBAC", path: "/manajemen-rbac" },
 ]
 
+const programKerjaItem: Item = {
+  icon: ClipboardList,
+  title: "Program Kerja",
+  path: "/program-kerja",
+}
+
 const aspirasiItem: Item = {
   icon: Megaphone,
   title: "Aspirasi",
@@ -56,12 +63,14 @@ export function AppSidebar() {
   const { hasPermission } = useRbac()
 
   const canReadAkun = hasPermission("AKUN", "READ")
+  const canReadProgramKerja = hasPermission("PROGRAM_KERJA", "READ")
   const canReadAspirasi = hasPermission("ASPIRASI", "READ")
   const canReadKeuangan = hasPermission("KEUANGAN", "READ")
   const canReadEvaluasi = hasPermission("EVALUASI", "READ")
 
   const items = [...baseItems]
   if (canReadAkun) items.push(...akunItems)
+  if (canReadProgramKerja) items.push(programKerjaItem)
   if (canReadAspirasi) items.push(aspirasiItem)
   if (canReadKeuangan) items.push(keuanganItem)
   if (canReadEvaluasi) items.push(evaluasiItem)

@@ -7,7 +7,7 @@ import { z } from "zod"
 
 import {
   type AnggaranCreate,
-  KeuanganService,
+  AnggaranService,
   type StatusAnggaran,
 } from "@/client"
 import { Button } from "@/components/ui/button"
@@ -72,7 +72,7 @@ const AddAnggaran = ({
   })
   const mutation = useMutation({
     mutationFn: (body: AnggaranCreate) =>
-      KeuanganService.createAnggaran({ body }),
+      AnggaranService.createAnggaran({ body }),
     onSuccess: () => {
       showSuccessToast("Anggaran berhasil ditambahkan")
       form.reset()
