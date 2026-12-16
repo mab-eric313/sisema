@@ -46,22 +46,22 @@ Scope mencakup 8 domain manajemen bisnis (`AKUN`, `PROGRAM_KERJA`, `REPOSITORI_D
 | Enum Code | Nama Lengkap | Peran dalam Senate |
 |---|---|---|
 | `ADMIN` | Admin Sistem | Superuser teknis; mengelola seluruh fitur termasuk CRUD akun & RBAC |
-| `KASEMA` | Ketua Senat Mahasiswa | Pimpinan utama; approve proker & anggaran |
-| `SEKJ` | Sekretaris Jenderal | Administrasi harian; read-only ke most modules |
-| `ASSEKJ1` | Asisten Sekretaris I | Support sekretaris |
-| `ASSEKJ2` | Asisten Sekretaris II | Support sekretaris |
-| `BPI` | Badan Pengawasan Internal | Pembina semua kegiatan; CRUD penuh di Evaluasi & Pengawasan |
-| `KOORLEG` | Koordinator Legislasi/Yudisial | Oversight lintas komisi; R+U di Pengawasan, Aspirasi, Persidangan |
-| `KOORYUD` | Koordinator Yudisial | Judicial oversight |
-| `KOM1` | Komisi I (Legislasi) | Oversight legislatif; R di Proker; CRUD di Repositori (khusus KDKM/Tap) |
-| `KOM2` | Komisi II (Pengawasan) | **CRUD penuh di Pengawasan** |
-| `KOM3` | Komisi III (Aspirasi) | CRUD di Aspirasi |
-| `KOM4` | Komisi IV (Kepaniteraan) | Read-only di Proker & Repositori |
-| `BMIP` | Badan Media & Informasi Publik | Download Repositori; read-only others |
+| `KASEMA` | Ketua Senat Mahasiswa | Pimpinan utama; R+U di Proker (UI sementara read-only) dan Keuangan (approval status) |
+| `SEKJ` | Sekretaris Jenderal | Administrasi harian; CRUD di Proker, Repositori, dan Keuangan; R di modul lain |
+| `ASSEKJ1` | Asisten Sekretaris I | CRUD di Proker, Repositori, dan Keuangan; R di modul lain |
+| `ASSEKJ2` | Asisten Sekretaris II | CRUD di Proker, Repositori, dan Keuangan; R di modul lain |
+| `BPI` | Badan Pengawasan Internal | Pembina semua kegiatan; CRUD penuh di Evaluasi, R di Pengawasan dan modul lain |
+| `KOORLEG` | Koordinator Legislasi/Yudisial | Oversight lintas komisi; R+U di Proker, Pengawasan, dan Persidangan; R di Repositori/Keuangan/Aspirasi |
+| `KOORYUD` | Koordinator Yudisial | R+U di Proker, Pengawasan, dan Persidangan; R di Repositori/Keuangan/Aspirasi |
+| `KOM1` | Komisi I (Legislasi) | Oversight legislatif; R di Proker; CRUD di Repositori (khusus KDKM/Tap); R di Keuangan |
+| `KOM2` | Komisi II (Pengawasan) | **CRUD penuh di Pengawasan**; R di Proker, Repositori, dan Keuangan |
+| `KOM3` | Komisi III (Aspirasi) | CRUD di Aspirasi; R di Proker, Repositori, dan Keuangan |
+| `KOM4` | Komisi IV (Kepaniteraan) | Read-only di Proker, Repositori, dan Keuangan; CRUD di Persidangan |
+| `BMIP` | Badan Media & Informasi Publik | R di Proker, Repositori (Download), dan Keuangan; tanpa akses modul lain |
 
 ### 2.2 Matriks Hak Akses CRUD per Domain Manajemen
 
-Sumber: `references/RBAC_SISEMA.csv` + `ManajemenRBACEnum` di `backend/modules/manajemen_rbac/manajemen_rbac_model.py`.
+Sumber: `DEFAULT_RBAC_MATRIX` di `backend/core/db.py` (default seed) dan `references/RBAC_SISEMA.csv`; nama domain mengikuti `ManajemenRBACEnum` di `backend/modules/manajemen_rbac/manajemen_rbac_model.py`.
 
 Legend: **CRUD** = Create, Read, Update, Delete · **R** = Read only · **R, U** = Read & Update · **(Approve)** = aksi update khusus persetujuan · **Download** = akses baca untuk unduh · **-** = tidak ada akses.
 
@@ -72,11 +72,13 @@ Legend: **CRUD** = Create, Read, Update, Delete · **R** = Read only · **R, U**
 | **REPOSITORI DOKUMEN** | CRUD | R | CRUD | R | R | CRUD (KDKM/Tap) | R | R | R | R (Download) |
 | **KEUANGAN & ANGGARAN** | CRUD | R, U (Approve) | CRUD | R | R | R | R | R | R | R |
 | **EVALUASI INTERNAL** | CRUD | R | R | CRUD | - | - | - | - | - | - |
-| **PENGAWASAN** | CRUD | R | R | CRUD | R, U | - | CRUD | - | - | - |
-| **ASPIRASI** | CRUD | R | R | CRUD | R, U | - | - | CRUD | - | - |
-| **PERSIDANGAN** | CRUD | R | R | CRUD | R, U | R | - | - | CRUD | - |
+| **PENGAWASAN** | CRUD | R | R | R | R, U | - | CRUD | - | - | - |
+| **ASPIRASI** | CRUD | R | R | R | R, U | - | - | CRUD | - | - |
+| **PERSIDANGAN** | CRUD | R | R | R | R, U | R | - | - | CRUD | - |
 
 **Catatan penting:**
+- Kode (`DEFAULT_RBAC_MATRIX`) juga memberi akses default untuk role yang tidak ditampilkan sebagai kolom di tabel: `ASSEKJ1`/`ASSEKJ2` mendapat CRUD di Proker, Repositori, dan Keuangan serta `READ` di modul lain; `KOORYUD` mendapat `R+U` di Proker, Pengawasan, dan Persidangan serta `READ` di Repositori/Keuangan/Aspirasi.
+- Modul pendukung (`UNIT`, `JABATAN`, `PERIODE_KEPENGURUSAN`, `KEANGGOTAAN`) menggunakan domain RBAC `AKUN`, bukan enum domain terpisah.
 - Setiap modul menggunakan endpoint-protection middleware `RequireManajemenAccess(nama_manajemen=ManajemenRBACEnum.<DOMAIN>, crud_action=PermissionEnum.<ACTION>)` dari `backend/api/deps.py`.
 - Sidebar visibility & tombol aksi frontend dibatasi berdasarkan izin `READ` (sidebar) dan `CREATE`/`UPDATE`/`DELETE` (tombol), tapi **backend tetap menjadi otoritas terakhir**.
 - Database tabel `manajemen_rbac` menyimpan mapping `(id_role, nama_domain, permission_set)` secara dinamis — memungkinkan perubahan hak akses tanpa kode.
@@ -91,7 +93,7 @@ Hasil pengecekan real kode di `backend/modules/` dan `frontend/src/routes/_layou
 
 | Modul | Folder Backend | Backend Status | Folder Frontend | Frontend Status |
 |---|---|---|---|---|
-| `auth` | `backend/modules/auth/` | ✅ Selesai (login/register/JWT/token refresh) | _(routes autentikasi)_ | ✅ Selesai (login, signup, recover, reset) |
+| `auth` | `backend/modules/auth/` | ✅ Selesai (login/register/JWT access token; endpoint refresh token belum tersedia) | _(routes autentikasi)_ | ✅ Selesai (login, signup, recover, reset) |
 | `user` | `backend/modules/user/` | ✅ Selesai (CRUD user via admin) | `_layout/users.tsx` | ✅ Selesai |
 | `role` | `backend/modules/role/` | ✅ Selesai (CRUD role) | `_layout/roles.tsx` | ✅ Selesai |
 | `user_role` | `backend/modules/user_role/` | ✅ Selesai (assign role ke user) | _(no explicit route; managed via users or RBAC panel)_ | ⚠️ Terintegrasi via manajemen akun |
@@ -109,7 +111,7 @@ Hasil pengecekan real kode di `backend/modules/` dan `frontend/src/routes/_layou
 | **EVALUASI** | `backend/modules/evaluasi/` | ✅ **SELESAI** (CRUD evaluasi + publish draft→final) | ✅ **SELESAI** (daftar, filter, CRUD evaluasi, detail) | Tabel ERD: `evaluasi`. Endpoint + migration lengkap. Lihat §4.4 |
 | **PENGAWASAN** | `backend/modules/pengawasan/` + `pengawasan_temuan/` | ✅ **SELESAI** (CRUD pengawasan & temuan) | ❌ **BELUM DIKERJAKAN** | Tabel `pengawasan` + `pengawasan_temuan` & endpoint CRUD sudah ada; halaman UI belum dibuat. Lihat §4.5 |
 | **ASPIRASI** | `backend/modules/aspirasi/` + `aspirasi_tindak_lanjut/` | ✅ **SELESAI** (CRUD, RBAC, anonimisasi identitas, tindak lanjut, dan migrasi) | ✅ **SELESAI** (daftar, filter, CRUD, detail, tindak lanjut) | Backend dan frontend selesai; `id_periode_kepengurusan` opsional sesuai aturan §4.7. |
-| **PERSIDANGAN** | _(belum ada folder)_ | ❌ **BELUM DIKERJAKAN** | ❌ **BELUM DIKERJAKAN** | Tabel ERD: `persidangan`. Lihat §4.8 |
+| **PERSIDANGAN** | `backend/modules/persidangan/` | ✅ **Selesai** (CRUD persidangan + migration + seeder) | ❌ **BELUM DIKERJAKAN** | Tabel ERD: `persidangan`. Backend tersedia di `/api/v1/persidangan/`; halaman frontend belum dibuat. Lihat §4.8 |
 
 ### 3.3 Modul & Tabel Pendukung Organisasi
 
@@ -119,7 +121,7 @@ Hasil pengecekan real kode di `backend/modules/` dan `frontend/src/routes/_layou
 | `jabatan` | `backend/modules/jabatan/` | ✅ Selesai (CRUD) | ❌ Belum ada halaman khusus | Definisi jabatan senat. Direferensikan oleh `keanggotaan` |
 | `keanggotaan` | `backend/modules/keanggotaan/` | ✅ Selesai (CRUD + detail relasi) | ❌ Belum ada halaman khusus | Keanggotaan `user` → `unit` + `jabatan` + `periode_kepengurusan` |
 | `audit_log` | _(belum ada folder)_ | ❌ Belum dikerjakan | ❌ Belum dikerjakan | Log aktivitas CRUD/login/logout/approve/reject (opsional, direferensikan semua modul) |
-| **Database Seeder** | `backend/scripts/seeder.py` | ✅ Selesai | N/A | 13 `user`, 13 `jabatan`, 13 `keanggotaan` (per role) + 1–2 data contoh tiap tabel operasional |
+| **Database Seeder** | `backend/scripts/seeder.py` | ✅ Selesai | N/A | 13 `user`, 13 `jabatan`, 13 `keanggotaan` (per role) + 1–2 data contoh tiap tabel operasional (termasuk `persidangan`) |
 
 ---
 
@@ -148,7 +150,7 @@ Hasil pengecekan real kode di `backend/modules/` dan `frontend/src/routes/_layou
 **Entitas & Relasi**:
 - `ProgramKerja` ← FK `id_unit` → `Unit`
 - `ProgramKerja` ← FK wajib `id_periode_kepengurusan` → `PeriodeKepengurusan`
-- `ProgramKerja` → `Repositori` (1:N)
+- `ProgramKerja` → `Repositori` (1:N, **belum diimplementasikan di model/migration backend**; kolom `id_program_kerja` hanya ada di ERD)
 - `ProgramKerja` → `Anggaran` (1:N)
 - `ProgramKerja` → `Evaluasi` (1:N)
 - `ProgramKerja` → `Pengawasan` (1:N)
@@ -157,10 +159,10 @@ Hasil pengecekan real kode di `backend/modules/` dan `frontend/src/routes/_layou
 
 **Validasi Bisnis**:
 - `status` default = "rencana"
-- Range tanggal: `tanggal_berakhir` > `tanggal_mulai`
+- Range tanggal: `tanggal_berakhir` > `tanggal_mulai` — saat ini hanya divalidasi di frontend (zod); backend belum menolak tanggal tidak valid.
 - Status tersebut menunjukkan pelaksanaan, bukan persetujuan. KASEMA sementara hanya dapat membaca melalui UI Program Kerja; backend masih menggunakan izin `UPDATE` umum. Alur persetujuan khusus belum tersedia.
 
-**Status Implementasi**: Backend CRUD (`/api/v1/program-kerja/`) dan relasi wajib `periode_kepengurusan` selesai, termasuk endpoint `GET /api/v1/program-kerja/options`. Route `/program-kerja` menyediakan pencarian nama, filter unit/periode/status, paginasi, serta dialog Tambah, Detail, Edit, dan Hapus. Menu dan akses halaman mensyaratkan `PROGRAM_KERJA.READ`. Pilihan unit dan periode diambil dari `GET /api/v1/program-kerja/options` dengan izin yang sama, sehingga tidak bergantung pada `AKUN.READ`. Aksi CRUD mengikuti RBAC dinamis, dengan pengecualian KASEMA di atas. Matriks default untuk KOM1 memberi akses baca; UI mengikuti izin aktual di database.
+**Status Implementasi**: Backend CRUD (`/api/v1/program-kerja/`) dan relasi wajib `periode_kepengurusan` selesai, termasuk endpoint `GET /api/v1/program-kerja/options`. Route `/program-kerja` menyediakan pencarian nama, filter unit/periode/status, paginasi, serta dialog Tambah, Detail, Edit, dan Hapus. Menu dan akses halaman mensyaratkan `PROGRAM_KERJA.READ`. Pilihan unit dan periode diambil dari `GET /api/v1/program-kerja/options` dengan izin yang sama, sehingga tidak bergantung pada `AKUN.READ`. Aksi CRUD mengikuti RBAC dinamis, dengan pengecualian KASEMA di atas. Matriks default untuk KOM1 memberi akses baca; UI mengikuti izin aktual di database. *Catatan kesesuaian kode: validasi rentang tanggal belum ada di backend, dan relasi ke `Repositori` belum ada di model/migration.*
 
 ---
 
@@ -169,8 +171,8 @@ Hasil pengecekan real kode di `backend/modules/` dan `frontend/src/routes/_layou
 **Tujuan**: Arsipkan semua dokumen resmi senate — keputusan, tap, laporan — dengan riwayat versi.
 
 **Entitas & Relasi**:
-- `Repositori` — id, nama_dokumen, jenis_dokumen, created_at
-- `RepositoriVersi` — id, id_repositori (FK), id_public (Cloudinary), nama_file, link_file, versi, resource_type (raw/image), id_uploaded_by (FK user), created_at
+- `Repositori` — id (UUID), nama_dokumen, jenis_dokumen, created_at. (ERD juga mendefinisikan `id_program_kerja` nullable, tetapi kolom/FK ini belum ada di model maupun migration backend.)
+- `RepositoriVersi` — id (int), id_repositori (FK → repositori.id, UUID), id_public (Cloudinary), nama_file, link_file, versi, resource_type (raw/image), id_uploaded_by (FK user.id, UUID), created_at
 
 **Upload File Flow**:
 1. Endpoint POST `/api/v1/repositori/` menerima form data + file binary.
@@ -178,10 +180,10 @@ Hasil pengecekan real kode di `backend/modules/` dan `frontend/src/routes/_layou
 3. Simpan metadata versi di `RepositoriVersi` (`id_public`, `link_file`, `resource_type`).
 
 **Validasi Bisnis**:
-- Cascade delete: `Repositori` → `RepositoriVersi` (`ondelete="CASCADE"` di FK, `cascade_delete=True` di Relationship).
-- KB/KDKM/Terhimpun Peraturan Mahkamah (Tap): khusus KOM1 boleh CRUD.
+- Cascade delete: `Repositori` → `RepositoriVersi` — `cascade_delete=True` sudah ada di Relationship parent, tetapi `ondelete="CASCADE"` pada FK `id_repositori` belum diterapkan di model/migration.
+- KB/KDKM/Terhimpun Peraturan Mahkamah (Tap): khusus KOM1 boleh CRUD — pembatasan jenis dokumen belum divalidasi di backend (KOM1 mendapat CRUD untuk seluruh dokumen Repositori).
 
-**Status Implementasi**: Backend CRUD + upload Cloudinary selesai (`/api/v1/repositori/`); halaman frontend belum dibuat.
+**Status Implementasi**: Backend CRUD + upload Cloudinary selesai (`/api/v1/repositori/`); halaman frontend belum dibuat. *Catatan kesesuaian kode: `update_form` memperbarui `RepositoriVersi` pertama yang ditemukan, bukan menambah versi baru; `read_one_form` berpotensi `UnboundLocalError` bila repositori belum punya versi; belum ada controller/router untuk daftar riwayat versi; `RepositoriFormResponse` belum menyertakan `id` repositori; kolom `id_public` masih nullable di migration.*
 
 ---
 
@@ -205,9 +207,9 @@ Tabel ERD: `evaluasi` (`references/database/erd_diagram.sql` line 157–181).
 |---|---|---|---|
 | `id` | `int` (PK auto-increment) | NOT NULL | Primary key |
 | `id_program_kerja` | `int` (FK → program_kerja.id) | NOT NULL | Proker yang dievaluasi |
-| `id_user` | `int` (FK → user.id) | NOT NULL | Pembuat evaluasi |
+| `id_user` | `uuid.UUID` (FK → user.id) | NOT NULL | Pembuat evaluasi |
 | `tanggal` | `datetime` | NOT NULL | Tanggal penilaian |
-| `capaian` | `str = Field(sa_column=Column(Text))` | NOT NULL | Capaian proker |
+| `capaian` | `str = Field(sa_column=Column(Text))` | NULL di model/migration (belum `NOT NULL` seperti PRD/ERD) | Capaian proker |
 | `kendala` | `str \| None = Field(default=None, sa_column=Column(Text))` | NULL | Kendala encountered |
 | `rekomendasi` | `str \| None = Field(default=None, sa_column=Column(Text))` | NULL | Rekomendasi perbaikan |
 | `nilai` | `StrEnum` ("sangat_baik", "baik", "cukup", "kurang", "sangat_kurang") | NOT NULL | Penilaian kualitatif |
@@ -222,7 +224,8 @@ Tabel ERD: `evaluasi` (`references/database/erd_diagram.sql` line 157–181).
 - Hanya role **ADMIN**, **BPI** yang bisa CREATE.
 - **KASEMA** & **SEKJ** hanya READ.
 - Field `capaian` wajib diisi; `kendala` & `rekomendasi` opsional.
-- Validasi: satu evaluasi tidak boleh memiliki duplikat untuk satu proker di satu tanggal (cek uniqueness).
+- Validasi: satu evaluasi tidak boleh memiliki duplikat untuk satu proker di satu tanggal (cek uniqueness) — **belum diimplementasikan di repository maupun constraint migration**.
+- Catatan kesesuaian kode: `update_evaluasi` masih mengizinkan perubahan status `final` → `draft`, dan `EvaluasiCreate` menerima `id_user` dari payload (bukan otomatis dari user aktif).
 
 #### 4.4.4 Kebutuhan Halaman UI
 
@@ -241,13 +244,13 @@ frontend/src/
 
 Sidebar label: `"Evaluasi"` dengan ikon `ClipboardCheck`.
 
-**Status implementasi**: Backend (CRUD + publish draft→final) dan frontend (halaman `_layout/evaluasi.tsx`, dialog Add/Edit/Detail/Delete, actions menu, kolom tabel, skeleton `PendingEvaluasi`, menu sidebar berbasis izin `EVALUASI` READ) **selesai**. Endpoint list mengembalikan `{data, count}` yang benar (lihat §4.9).
+**Status implementasi**: Backend (CRUD + publish draft→final) dan frontend (halaman `_layout/evaluasi.tsx`, dialog Add/Edit/Detail/Delete, actions menu, kolom tabel, skeleton `PendingEvaluasi`, menu sidebar berbasis izin `EVALUASI` READ) **selesai**. Endpoint list mengembalikan `{data, count}` yang benar (lihat §4.9). *Catatan kesesuaian kode: validasi duplikat belum ada, `capaian` masih nullable di migration, dan update masih mengizinkan `final` → `draft`.*
 
 ---
 
 ### 4.5 PENGAWASAN & TEMUAN 🟡 [BACKEND SELESAI · FRONTEND BELUM]
 
-> **Status implementasi**: Backend untuk `pengawasan` (`/api/v1/pengawasan/`) dan `pengawasan_temuan` (`/api/v1/pengawasan-temuan/`) beserta migrasi (`cbbac23cff7c_initialize_schemas.py`) **sudah selesai**. Halaman frontend (`_layout/pengawasan.tsx` & `components/Pengawasan/`) **belum dikerjakan**. *(Catatan: cek `ondelete="CASCADE"` pada `id_pengawasan` dan enum `StatusTindakLanjutEnum` saat menyempurnakan/menguji modul ini.)*
+> **Status implementasi**: Backend untuk `pengawasan` (`/api/v1/pengawasan/`) dan `pengawasan_temuan` (`/api/v1/pengawasan-temuan/`) beserta migrasi (`32127147ddb7_initialize_schemas.py`) **sudah selesai** dan `app.openapi()` berhasil dibuat. Halaman frontend (`_layout/pengawasan.tsx` & `components/Pengawasan/`) **belum dikerjakan**. *Catatan kesesuaian kode: `ondelete="CASCADE"` pada `id_pengawasan` dan `cascade_delete=True` pada Relationship `pengawasan_temuans` belum diterapkan; validasi urutan status belum ada; `jenis` belum memiliki default `None` sehingga wajib dikirim (boleh `null`); `uraian` di `pengawasan_temuan` masih nullable di migration; endpoint DELETE belum memiliki `response_model`/return type eksplisit.*
 
 #### 4.5.1 Tujuan & Alur Pengguna
 
@@ -269,7 +272,7 @@ Pengawasan dipakai untuk memonitor pelaksanaan Program Kerja secara berkala. Pro
 |---|---|---|---|
 | `id` | `int` (PK auto-increment) | NOT NULL | Primary key |
 | `id_program_kerja` | `int` (FK → program_kerja.id) | NOT NULL | Proker yang diawasi |
-| `id_user` | `int` (FK → user.id) | NOT NULL | Who conducts supervision |
+| `id_user` | `uuid.UUID` (FK → user.id) | NOT NULL | Who conducts supervision |
 | `tanggal` | `datetime` | NOT NULL | Tanggal pengawasan |
 | `jenis` | `str \| None = Field(default=None, max_length=255)` | NULL | administratif/lapangan/keuangan |
 | `status` | `StrEnum` ("terbuka", "proses", "selesai") | NOT NULL | Fase oversight |
@@ -281,7 +284,7 @@ Pengawasan dipakai untuk memonitor pelaksanaan Program Kerja secara berkala. Pro
 |---|---|---|---|
 | `id` | `int` (PK auto-increment) | NOT NULL | Primary key |
 | `id_pengawasan` | `int` (FK → pengawasan.id) | NOT NULL | Parent pengawasan |
-| `uraian` | `str = Field(sa_column=Column(Text))` | NOT NULL | Deskripsi temuan |
+| `uraian` | `str = Field(sa_column=Column(Text))` | NULL di migration (belum `NOT NULL` seperti PRD) | Deskripsi temuan |
 | `tingkat` | `StrEnum` ("rendah", "sedang", "tinggi") | NOT NULL | Severity level |
 | `rekomendasi` | `str \| None = Field(default=None, sa_column=Column(Text))` | NULL | Rekomendasi perbaikan temuan |
 | `status_tindak_lanjut` | `StrEnum` ("belum", "proses", "selesai") | NOT NULL | Follow-up status |
@@ -290,21 +293,21 @@ Pengawasan dipakai untuk memonitor pelaksanaan Program Kerja secara berkala. Pro
 **Relasi**:
 - `pengawasan` ← FK `id_program_kerja` → `program_kerja` (1:N)
 - `pengawasan` ← FK `id_user` → `user` (1:N)
-- `pengawasan_temuan` ← FK `id_pengawasan` → `pengawasan` (1:N, **harus cascade delete**)
-- Sesuai konvensi AGENTS.md line 76: pasangkan `ondelete="CASCADE"` pada FK child dan `cascade_delete=True` pada Relationship parent.
+- `pengawasan_temuan` ← FK `id_pengawasan` → `pengawasan` (1:N, **CASCADE belum diterapkan** di model/migration)
+- Sesuai konvensi AGENTS.md: target idealnya `ondelete="CASCADE"` pada FK child dan `cascade_delete=True` pada Relationship parent; saat ini keduanya belum ada.
 
 **Upload file**: Tidak ada di ERD. Pertimbangkan penambahan field attachment jika diperlukan untuk bukti lapangan.
 
 #### 4.5.3 Aturan Bisnis & Validasi
 
 - **Komisi II (KOM2)** punya **CRUD penuh** di Pengawasan.
-- **BPI** punya CRUD penuh.
+- **BPI** hanya **Read** di Pengawasan (CRUD penuh BPI ada di Evaluasi), sesuai kode dan `RBAC_SISEMA.csv`.
 - **KOORLEG** punya **Read + Update** (oversight lintas komisi).
 - **ADMIN** punya CRUD penuh.
 - **KASEMA & SEKJ** hanya Read.
 - Default status saat create: `"terbuka"`.
-- Urutan status yang valid: `terbuka` → `proses` → `selesai` (tidak boleh mundur).
-- Temuan otomatis terhapus jika pengawasan parent dihapus (CASCADE).
+- Urutan status yang valid: `terbuka` → `proses` → `selesai` (tidak boleh mundur) — **belum divalidasi di backend**.
+- Temuan otomatis terhapus jika pengawasan parent dihapus (CASCADE) — **belum diterapkan di model/migration**.
 
 #### 4.5.4 Kebutuhan Halaman UI
 
@@ -346,7 +349,7 @@ Mengelola rencana anggaran dan realisasi pengeluaran/pemasukan tiap Program Kerj
 Anggaran
   ├─ id_program_kerja → ProgramKerja (N:1)
   ├─ approved_by → User (N:1, nullable)
-  ├─ anggaran_details → AnggganDetail (1:N)
+  ├─ anggaran_details → AnggaranDetail (1:N)
   └─ transaksi_keuangan → TransaksiKeuangan (1:N)
 
 AnggaranDetail
@@ -359,9 +362,11 @@ TransaksiKeuangan
   └─ jenis (pemasukan/pengeluaran), nominal, keterangan, tanggal
 ```
 
-**Kolom utama Anggaran**: id, id_program_kerja, tahun_anggaran, total_anggaran (DECIMAL 10,0), status (diajukan/disetujui/ditolak), approved_by (FK user, nullable), approved_at (nullable).
+**Kolom utama Anggaran**: id, id_program_kerja, tahun_anggaran, total_anggaran (`Float` di model/migration, bukan DECIMAL), status (diajukan/disetujui/ditolak), approved_by (FK user, UUID, nullable), approved_at (nullable).
 
 **RBAC**: ADMIN CRUD, KASEMA R+U(Approve), SEKJ CRUD, semua role lain R.
+
+**Catatan kesesuaian kode**: approval belum tersimpan — `update_anggaran` selalu mengosongkan `approved_by`/`approved_at` dan melakukan `pop` field tersebut dari payload, sehingga kedua field praktis tidak pernah terisi lewat API. KASEMA hanya dibatasi pada perubahan `status`, tetapi masih dapat mengubah field lain (mis. `total_anggaran`). Nominal uang memakai `float`/`Float`, bukan `DECIMAL(10,0)`.
 
 #### 4.6.3 Kebutuhan Halaman UI
 
@@ -370,7 +375,7 @@ TransaksiKeuangan
 - Halaman Realisasi Keuangan: daftar `transaksi_keuangan` terkait anggran tertentu.
 - Upload bukti transaksi → terhubung ke Repositori (`id_bukti_dokumen`).
 
-**Status implementasi**: Backend (CRUD anggaran, detail, transaksi) dan frontend (halaman `_layout/keuangan.tsx` dengan filter status/tahun & paginasi, dialog `AddAnggaran`/`EditAnggaran`/`DetailAnggaran`/`DeleteAnggaran`, actions menu, kolom tabel, skeleton `PendingKeuangan`, menu sidebar berbasis izin `KEUANGAN` READ) **selesai**. Halaman detail menampilkan transaksi & dokumen bukti. Endpoint list mengembalikan `{data, count}` yang benar (lihat §4.9).
+**Status implementasi**: Backend (CRUD anggaran, detail, transaksi) dan frontend (halaman `_layout/keuangan.tsx` dengan filter status/tahun & paginasi, dialog `AddAnggaran`/`EditAnggaran`/`DetailAnggaran`/`DeleteAnggaran`, actions menu, kolom tabel, skeleton `PendingKeuangan`, menu sidebar berbasis izin `KEUANGAN` READ) **selesai**. Halaman detail menampilkan transaksi & referensi dokumen bukti. Endpoint list mengembalikan `{data, count}` yang benar (lihat §4.9). *Catatan kesesuaian kode: sub-form `anggaran_detail` inline/add-row belum diimplementasikan di frontend; unggah bukti transaksi belum ada (UI hanya memilih dokumen Repositori yang sudah ada); detail transaksi baru menampilkan UUID `id_bukti_dokumen`; approval `approved_by`/`approved_at` belum tersimpan.*
 
 ---
 
@@ -384,23 +389,29 @@ TransaksiKeuangan
 
 **Aturan periode**: Aspirasi tidak wajib terkait dengan periode kepengurusan karena dapat masuk kapan saja. Jangan menetapkan periode aktif secara otomatis. Kolom `id_periode_kepengurusan` tetap nullable; isi hanya bila aspirasi secara eksplisit perlu dikelompokkan atau ditugaskan ke suatu periode. Tidak diperlukan backfill maupun perubahan menjadi `NOT NULL` berdasarkan aturan saat ini.
 
-**Status implementasi backend**: CRUD, RBAC, penyembunyian identitas pelapor ketika `anonim=true`, tindak lanjut dengan cascade delete, dan migrasi telah diuji.
+**Status implementasi backend**: CRUD, RBAC, penyembunyian identitas pelapor ketika `anonim=true`, tindak lanjut dengan cascade delete, dan migrasi tersedia.
 
-**Status implementasi frontend**: Halaman `_layout/aspirasi.tsx` (daftar + filter kategori/status + pencarian), dialog `AddAspirasi`/`EditAspirasi`/`DetailAspirasi`/`DeleteAspirasi`, actions menu, kolom tabel, dan skeleton `PendingAspirasi` **selesai**. Menu sidebar muncul berdasarkan izin `ASPIRASI` READ.
+**Status implementasi frontend**: Halaman `_layout/aspirasi.tsx` (daftar + filter kategori/status + pencarian), dialog `AddAspirasi`/`EditAspirasi`/`DetailAspirasi`/`DeleteAspirasi`, actions menu, kolom tabel, dan skeleton `PendingAspirasi` **selesai**. Menu sidebar muncul berdasarkan izin `ASPIRASI` READ. *Catatan kesesuaian kode: untuk role read-only (`canUpdate=false` dan `canDelete=false`, mis. KASEMA/SEKJ/BPI) tombol elipsis tetap tampil tetapi `DetailAspirasi` tidak terbuka; kontrol tindak lanjut di `DetailAspirasi` belum dicek dengan izin RBAC; `EditAspirasi` dipanggil dengan `periodeOptions={[]}` sehingga pilihan periode kosong.*
 
-**RBAC**: ADMIN CRUD, KASEMA/SEKJ/BPI R, KOORLEG R+U, KOM3 CRUD, lainnya -.
+**RBAC**: ADMIN CRUD, KASEMA/SEKJ/ASSEKJ1/ASSEKJ2/BPI R, KOORLEG/KOORYUD R+U, KOM3 CRUD, lainnya -.
 
 ---
 
-### 4.8 PERSIDANGAN ❌ [BELUM DIKERJAKAN]
+### 4.8 PERSIDANGAN 🟡 [BACKEND SELESAI · FRONTEND BELUM]
 
 **Tabel ERD**: `persidangan`.
 
 **Tujuan**: Jadwal & dokumentasi sidang pleno, rapat, perkara senate.
 
-**Kolom utama**: id, jenis (sidang pleno/rapat/dll), judul, agenda, tanggal (DATE), waktu_mulai (TIME), waktu_berakhir (TIME), tempat, status (terjadwal/berlangsung/selesai/dibatalkan), id_pimpinan (FK user), hasil (TEXT).
+**Status implementasi**: Backend berada di `backend/modules/persidangan/` (`persidangan_model.py`, `persidangan_repository.py`, `persidangan_controller.py`), router `/api/v1/persidangan/` sudah terdaftar di `api/api.py`, migration `32127147ddb7_initialize_schemas.py` membuat tabel + enum `persidangan_status`, dan `backend/scripts/seeder.py` mengisi 1 data contoh. Endpoint CRUD: `POST /`, `GET /`, `GET /{id}`, `PATCH /{id}`, `DELETE /{id}` dengan RBAC `ManajemenRBACEnum.PERSIDANGAN`. Halaman frontend belum dibuat.
 
-**RBAC**: ADMIN CRUD, KASEMA/SEKJ/BPI R, KOORLEG R+U, KOM1 R, KOM4 CRUD, lainnya -.
+**Kolom utama**: id (int), jenis (str max 255; sidang pleno/rapat/dll), judul (str max 255), agenda (TEXT nullable), tanggal (`datetime` / `UTCDateTime` di kode, bukan `DATE`), waktu_mulai (`time`), waktu_berakhir (`time`), tempat (str max 255), status (`StrEnum`: terjadwal/berlangsung/selesai/dibatalkan; nilai API lowercase), id_pimpinan (FK `user.id`, UUID), hasil (TEXT nullable).
+
+**Relasi**: `User.persidangans` (1:N) ↔ `Persidangan.users` (many-to-one via `id_pimpinan`; SQLAlchemy memetakan `uselist=False` meski anotasi model menulis `list["User"]`). `PersidanganDetail` menambahkan field `users: UserPublic` (objek tunggal dengan nama plural).
+
+**RBAC**: ADMIN CRUD, KASEMA/SEKJ/ASSEKJ1/ASSEKJ2/BPI R, KOORLEG/KOORYUD R+U, KOM1 R, KOM4 CRUD, lainnya -.
+
+*Catatan kesesuaian kode: `get_time_utc()` masih memakai waktu lokal naive (`datetime.now().time()`), dipakai sebagai default `waktu_mulai`/`waktu_berakhir`; endpoint DELETE belum memiliki `response_model`/return type eksplisit; field `users` pada `PersidanganDetail` bernama plural untuk relasi pimpinan tunggal.*
 
 ---
 
@@ -409,11 +420,13 @@ TransaksiKeuangan
 Perbaikan lintas-modul yang menyangkut keandalan endpoint list dan penanganan error:
 
 - **Query count yang benar**: Endpoint list Keuangan (`read_anggarans`, `read_transaksi`) dan Evaluasi (`read_evaluasies`) sebelumnya memakai `select(col(Model.id))...` lalu `.one()`, yang melempar `NoResultFound` saat tabel kosong dan `MultipleResultsFound` saat >1 baris (menyebabkan HTTP 500 saat initial fetch). Kini seluruhnya memakai `select(func.count()).select_from(Model)` + `count or 0`, konsisten dengan modul lain.
-- **Regression test**: `backend/tests/api/test_keuangan_evaluasi.py` memverifikasi `count == 0` saat kosong dan `count` akurat (>1 baris) untuk kedua endpoint list.
+- **Regression test**: `backend/tests/api/test_keuangan_evaluasi.py` memverifikasi `count == 0` saat kosong dan `count` akurat (>1 baris) untuk endpoint list `/anggaran/` dan `/evaluasi/`. Endpoint list transaksi (`read_transaksi`) belum dicakup regression test ini.
 - **CORS**: `settings.cors_origins` mengizinkan baik `http://localhost:5173` maupun `http://127.0.0.1:5173` (dan varian host lain), menggantikan `allow_origins=[FRONTEND_HOST]` tunggal.
 - **DB error handling**: `OperationalError` (kegagalan koneksi database) kini ditangkap oleh exception handler global dan dikembalikan sebagai **503** dengan pesan jelas + header CORS, bukan 500 tanpa header yang tampak seperti error CORS di browser.
 
 Aturan untuk modul baru: **selalu** gunakan `select(func.count()).select_from(Model)` untuk query hitung, jangan pernah `select(col(Model.id))` + `.one()`.
+
+*Catatan kondisi kode saat ini: test migrasi (`backend/tests/test_aspirasi_migration.py`, `backend/tests/test_bridge_migration.py`) masih mereferensikan revision lama (`2f45d7adde78`, `cfbc77f8bd28`, `bri20261212`, `8a760bb4e719`), padahal migrasi saat ini hanya satu file `32127147ddb7_initialize_schemas.py`.*
 
 ---
 
@@ -441,6 +454,8 @@ Setiap modul domain di `backend/modules/<nama_domain>/`:
 7. Gunakan `def` (sync), bukan `async def`, untuk endpoint yang akses SQLModel Session.
 8. Timestamp: `get_datetime_utc()` dari `modules.utils.utils_service`.
 9. Cascade delete pada parent-child relation: `ondelete="CASCADE"` di FK child, `cascade_delete=True` di Relationship parent.
+
+*Catatan kondisi kode saat ini: `get_time_utc()` masih memakai `datetime.now().time()` (lokal naive) sehingga belum memenuhi konvensi UTC; beberapa modul juga belum menerapkan cascade delete (lihat §4.3 dan §4.5).*
 
 ### 5.2 Struktur Frontend Module
 
@@ -510,13 +525,14 @@ components/Pending/
 
 Berdasarkan ketergantungan antar-modul, urutan prioritas logis:
 
-1. **[DONE]** KEUANGAN — backend + frontend selesai; `transaksi_keuangan` referensi FK ke `repositori`, `anggaran` ke `program_kerja`.
-2. **[DONE]** EVALUASI — backend + frontend selesai; dependen ke `program_kerja` dan `user`.
-3. **[DONE]** ASPIRASI — backend + frontend selesai; depend on `user` dan `role`.
-4. **[PRIORITY 1]** PENGAWASAN — backend `pengawasan` + `pengawasan_temuan` selesai; perlu halaman UI frontend.
-5. **[PRIORITY 2]** FRONTEND MODUL BACKEND-READY — buat UI untuk `PROGRAM_KERJA`, `REPOSITORI_DOKUMEN`, serta master organisasi (`UNIT`, `JABATAN`, `PERIODE_KEPENGURUSAN`, `KEANGGOTAAN`).
-6. **[PRIORITY 3]** PERSIDANGAN — backend + frontend belum dikerjakan; relative standalone, depend on `user`.
-7. **[FUTURE]** AUDIT_LOG — belum ada modul maupun tabel.
+1. **[DONE]** KEUANGAN — backend + frontend selesai; `transaksi_keuangan` referensi FK ke `repositori`, `anggaran` ke `program_kerja`. (Catatan gap: approval `approved_by`/`approved_at` belum tersimpan, nominal masih `float`, sub-form `anggaran_detail` & upload bukti transaksi belum ada di frontend.)
+2. **[DONE]** EVALUASI — backend + frontend selesai; dependen ke `program_kerja` dan `user`. (Catatan gap: validasi duplikat belum ada, `capaian` masih nullable.)
+3. **[DONE]** ASPIRASI — backend + frontend selesai; depend on `user` dan `role`. (Catatan gap: bug akses detail untuk role read-only dan kontrol tindak lanjut belum dibatasi izin.)
+4. **[DONE]** PROGRAM KERJA — backend + frontend selesai (termasuk endpoint `options`); validasi rentang tanggal masih di frontend.
+5. **[PRIORITY 1]** PENGAWASAN — backend `pengawasan` + `pengawasan_temuan` selesai; perlu halaman UI frontend. (Catatan gap backend: cascade delete, urutan status, dan `jenis` default belum sesuai konvensi.)
+6. **[PRIORITY 2]** FRONTEND MODUL BACKEND-READY — buat UI untuk `REPOSITORI_DOKUMEN`, serta master organisasi (`UNIT`, `JABATAN`, `PERIODE_KEPENGURUSAN`, `KEANGGOTAAN`).
+7. **[PRIORITY 3]** PERSIDANGAN — backend selesai (API CRUD, migration, seeder); frontend belum dikerjakan; relative standalone, depend on `user`.
+8. **[FUTURE]** AUDIT_LOG — belum ada modul maupun tabel.
 
 ---
 
