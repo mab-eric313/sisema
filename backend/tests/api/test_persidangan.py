@@ -1,6 +1,10 @@
 from datetime import time as time_value
 from datetime import timedelta
+from types import SimpleNamespace
+from unittest.mock import Mock
+from uuid import uuid4
 
+import pytest
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
 from sqlmodel import Session
@@ -11,8 +15,12 @@ from modules.manajemen_rbac.manajemen_rbac_model import (
     ManajemenRBACEnum,
     PermissionEnum,
 )
-from modules.persidangan.persidangan_model import Persidangan
-from modules.persidangan.persidangan_repository import _validate_schedule
+from modules.persidangan.persidangan_model import Persidangan, PersidanganUpdate
+from modules.persidangan.persidangan_repository import (
+    _validate_pimpinan,
+    _validate_schedule,
+    update,
+)
 from modules.role.role_model import Role
 from modules.user_role.user_role_model import UserRole
 from tests.utils.user import create_random_user
@@ -22,14 +30,46 @@ BASE = "/api/v1/persidangan"
 
 def test_schedule_requires_end_after_start() -> None:
     _validate_schedule(waktu_mulai=time_value(9, 0), waktu_berakhir=time_value(10, 0))
-    try:
+    with pytest.raises(HTTPException) as error:
         _validate_schedule(
             waktu_mulai=time_value(10, 0), waktu_berakhir=time_value(9, 0)
         )
-    except HTTPException as error:
-        assert error.status_code == 422
-    else:
-        raise AssertionError("Expected invalid hearing schedule to be rejected")
+    assert error.value.status_code == 422
+
+
+def test_pimpinan_must_be_active() -> None:
+    session = Mock()
+    session.get.return_value = SimpleNamespace(is_active=True)
+    _validate_pimpinan(session=session, id_pimpinan=uuid4())
+
+    for user in (None, SimpleNamespace(is_active=False)):
+        session.get.return_value = user
+        with pytest.raises(HTTPException) as error:
+            _validate_pimpinan(session=session, id_pimpinan=uuid4())
+        assert error.value.status_code == 422
+
+
+def test_update_can_clear_optional_text() -> None:
+    session = Mock()
+    persidangan = Persidangan(
+        jenis="Sidang uji",
+        judul="Sidang uji",
+        tempat="Ruang uji",
+        id_pimpinan=uuid4(),
+        agenda="Agenda lama",
+        hasil="Hasil lama",
+    )
+    persidangan.id = 1
+    session.get.return_value = persidangan
+
+    update(
+        session=session,
+        id=1,
+        data_in=PersidanganUpdate(agenda=None, hasil=None),
+    )
+
+    assert persidangan.agenda is None
+    assert persidangan.hasil is None
 
 
 def test_pimpinan_options_require_persidangan_read(
