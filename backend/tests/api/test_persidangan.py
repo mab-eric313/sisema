@@ -1,5 +1,7 @@
+from datetime import time as time_value
 from datetime import timedelta
 
+from fastapi import HTTPException
 from fastapi.testclient import TestClient
 from sqlmodel import Session
 
@@ -9,11 +11,24 @@ from modules.manajemen_rbac.manajemen_rbac_model import (
     ManajemenRBACEnum,
     PermissionEnum,
 )
+from modules.persidangan.persidangan_repository import _validate_schedule
 from modules.role.role_model import Role
 from modules.user_role.user_role_model import UserRole
 from tests.utils.user import create_random_user
 
 BASE = "/api/v1/persidangan"
+
+
+def test_schedule_requires_end_after_start() -> None:
+    _validate_schedule(waktu_mulai=time_value(9, 0), waktu_berakhir=time_value(10, 0))
+    try:
+        _validate_schedule(
+            waktu_mulai=time_value(10, 0), waktu_berakhir=time_value(9, 0)
+        )
+    except HTTPException as error:
+        assert error.status_code == 422
+    else:
+        raise AssertionError("Expected invalid hearing schedule to be rejected")
 
 
 def test_pimpinan_options_require_persidangan_read(

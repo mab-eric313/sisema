@@ -1,4 +1,5 @@
 import uuid
+from datetime import time
 from typing import Any
 
 from fastapi import HTTPException
@@ -28,11 +29,22 @@ def _validate_pimpinan(*, session: Session, id_pimpinan: uuid.UUID) -> None:
         )
 
 
+def _validate_schedule(*, waktu_mulai: time, waktu_berakhir: time) -> None:
+    if waktu_berakhir <= waktu_mulai:
+        raise HTTPException(
+            status_code=422,
+            detail="Waktu berakhir harus setelah waktu mulai pada hari yang sama",
+        )
+
+
 def create(
     *, session: Session, 
     data_in: PersidanganCreate
 ) -> Persidangan:
     _validate_pimpinan(session=session, id_pimpinan=data_in.id_pimpinan)
+    _validate_schedule(
+        waktu_mulai=data_in.waktu_mulai, waktu_berakhir=data_in.waktu_berakhir
+    )
     data = Persidangan.model_validate(data_in)
 
     session.add(data)
@@ -97,6 +109,10 @@ def update(
     for nullable_field in ("agenda", "hasil"):
         if nullable_field in data_in.model_fields_set:
             update_data[nullable_field] = getattr(data_in, nullable_field)
+    _validate_schedule(
+        waktu_mulai=update_data.get("waktu_mulai", data.waktu_mulai),
+        waktu_berakhir=update_data.get("waktu_berakhir", data.waktu_berakhir),
+    )
     data.sqlmodel_update(update_data)
 
     session.add(data)
