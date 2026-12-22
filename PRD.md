@@ -111,7 +111,7 @@ Hasil pengecekan real kode di `backend/modules/` dan `frontend/src/routes/_layou
 | **EVALUASI** | `backend/modules/evaluasi/` | ✅ **SELESAI** (CRUD evaluasi + publish draft→final) | ✅ **SELESAI** (daftar, filter, CRUD evaluasi, detail) | Tabel ERD: `evaluasi`. Endpoint + migration lengkap. Lihat §4.4 |
 | **PENGAWASAN** | `backend/modules/pengawasan/` + `pengawasan_temuan/` | ✅ **SELESAI** (CRUD pengawasan & temuan) | ❌ **BELUM DIKERJAKAN** | Tabel `pengawasan` + `pengawasan_temuan` & endpoint CRUD sudah ada; halaman UI belum dibuat. Lihat §4.5 |
 | **ASPIRASI** | `backend/modules/aspirasi/` + `aspirasi_tindak_lanjut/` | ✅ **SELESAI** (CRUD, RBAC, anonimisasi identitas, tindak lanjut, dan migrasi) | ✅ **SELESAI** (daftar, filter, CRUD, detail, tindak lanjut) | Backend dan frontend selesai; `id_periode_kepengurusan` opsional sesuai aturan §4.7. |
-| **PERSIDANGAN** | `backend/modules/persidangan/` | ✅ **Selesai** (CRUD persidangan + migration + seeder) | ❌ **BELUM DIKERJAKAN** | Tabel ERD: `persidangan`. Backend tersedia di `/api/v1/persidangan/`; halaman frontend belum dibuat. Lihat §4.8 |
+| **PERSIDANGAN** | `backend/modules/persidangan/` | ✅ **Selesai** (CRUD persidangan + migration + seeder) | ✅ **SELESAI** (daftar, filter, detail, CRUD, RBAC) | Tabel ERD: `persidangan`. Backend tersedia di `/api/v1/persidangan/`. Lihat §4.8 |
 
 ### 3.3 Modul & Tabel Pendukung Organisasi
 
@@ -397,13 +397,13 @@ TransaksiKeuangan
 
 ---
 
-### 4.8 PERSIDANGAN 🟡 [BACKEND SELESAI · FRONTEND BELUM]
+### 4.8 PERSIDANGAN ✅ [BACKEND & FRONTEND SELESAI]
 
 **Tabel ERD**: `persidangan`.
 
 **Tujuan**: Jadwal & dokumentasi sidang pleno, rapat, perkara senate.
 
-**Status implementasi**: Backend berada di `backend/modules/persidangan/` (`persidangan_model.py`, `persidangan_repository.py`, `persidangan_controller.py`), router `/api/v1/persidangan/` sudah terdaftar di `api/api.py`, migration `32127147ddb7_initialize_schemas.py` membuat tabel + enum `persidangan_status`, dan `backend/scripts/seeder.py` mengisi 1 data contoh. Endpoint: `POST /`, `GET /`, `GET /{id}`, `PATCH /{id}`, `DELETE /`, serta `GET /options` untuk pilihan pimpinan aktif; semuanya dilindungi RBAC `ManajemenRBACEnum.PERSIDANGAN` sesuai aksi. Respons daftar dan detail menyertakan `users: UserPublic` untuk menampilkan pimpinan, sementara opsi hanya mengembalikan ID, nama, dan email pengguna aktif. Halaman frontend belum dibuat.
+**Status implementasi**: Backend berada di `backend/modules/persidangan/` (`persidangan_model.py`, `persidangan_repository.py`, `persidangan_controller.py`), router `/api/v1/persidangan/` sudah terdaftar di `api/api.py`, migration `32127147ddb7_initialize_schemas.py` membuat tabel + enum `persidangan_status`, dan `backend/scripts/seeder.py` mengisi 1 data contoh. Endpoint: `POST /`, `GET /`, `GET /{id}`, `PATCH /{id}`, `DELETE /{id}`, serta `GET /options` untuk pilihan pimpinan aktif; semuanya dilindungi RBAC `ManajemenRBACEnum.PERSIDANGAN` sesuai aksi. Respons daftar dan detail menyertakan `users: UserPublic` untuk menampilkan pimpinan, sementara opsi hanya mengembalikan ID, nama, dan email pengguna aktif. Frontend tersedia pada route `/persidangan` dengan pencarian, filter status/jenis/tanggal WIB, pagination lokal, detail, tambah, edit parsial, hapus, validasi waktu WIB, dan visibilitas aksi berbasis izin.
 
 **Kolom utama**: id (int), jenis (str max 255; sidang pleno/rapat/dll), judul (str max 255), agenda (TEXT nullable), tanggal (`datetime` / `UTCDateTime` di kode, bukan `DATE`), waktu_mulai (`time`), waktu_berakhir (`time`), tempat (str max 255), status (`StrEnum`: terjadwal/berlangsung/selesai/dibatalkan; nilai API lowercase), id_pimpinan (FK `user.id`, UUID), hasil (TEXT nullable).
 
