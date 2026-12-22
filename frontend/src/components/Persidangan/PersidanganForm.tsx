@@ -133,6 +133,7 @@ export function PersidanganForm({
     resolver: zodResolver(schema),
     defaultValues: toFormValues(persidangan),
   })
+  const { dirtyFields } = form.formState
 
   function submit(values: FormValues) {
     const body: PersidanganCreate = {
@@ -143,7 +144,7 @@ export function PersidanganForm({
       waktu_berakhir: `${values.waktu_berakhir}:00`,
       hasil: values.hasil || null,
     }
-    onSubmit(body, form.formState.dirtyFields)
+    onSubmit(body, dirtyFields)
   }
 
   return (
