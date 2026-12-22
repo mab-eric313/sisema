@@ -1,3 +1,4 @@
+import uuid
 from typing import Any
 
 from fastapi import HTTPException
@@ -19,10 +20,19 @@ from modules.user.user_model import User
 from modules.utils.utils_service import rel
 
 
+def _validate_pimpinan(*, session: Session, id_pimpinan: uuid.UUID) -> None:
+    user = session.get(User, id_pimpinan)
+    if not user or not user.is_active:
+        raise HTTPException(
+            status_code=422, detail="Pimpinan sidang harus merupakan pengguna aktif"
+        )
+
+
 def create(
     *, session: Session, 
     data_in: PersidanganCreate
 ) -> Persidangan:
+    _validate_pimpinan(session=session, id_pimpinan=data_in.id_pimpinan)
     data = Persidangan.model_validate(data_in)
 
     session.add(data)
@@ -74,6 +84,14 @@ def update(
     data = read_one(session=session, id=id)
     if not data:
         raise HTTPException(status_code=404, detail="Persidangan not found")
+
+    if "id_pimpinan" in data_in.model_fields_set:
+        if data_in.id_pimpinan is None:
+            raise HTTPException(
+                status_code=422,
+                detail="Pimpinan sidang harus merupakan pengguna aktif",
+            )
+        _validate_pimpinan(session=session, id_pimpinan=data_in.id_pimpinan)
 
     update_data = data_in.model_dump(exclude_unset=True, exclude_none=True)
     data.sqlmodel_update(update_data)
