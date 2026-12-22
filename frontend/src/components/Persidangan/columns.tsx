@@ -1,6 +1,7 @@
 import type { ColumnDef } from "@tanstack/react-table"
 
 import type { DataTableFeatures } from "@/components/Common/DataTable"
+import { PersidanganActionsMenu } from "./PersidanganActionsMenu"
 import { PersidanganStatus } from "./PersidanganStatus"
 import {
   formatPersidanganDate,
@@ -61,6 +62,11 @@ export function getPersidanganColumns(): ColumnDef<
       id: "status",
       header: "Status",
       cell: ({ row }) => <PersidanganStatus status={row.original.status} />,
+    },
+    {
+      id: "aksi",
+      header: () => <span className="sr-only">Aksi</span>,
+      cell: ({ row }) => <PersidanganActionsMenu persidangan={row.original} />,
     },
   ]
 }
