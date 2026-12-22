@@ -11,6 +11,7 @@ from modules.manajemen_rbac.manajemen_rbac_model import (
     ManajemenRBACEnum,
     PermissionEnum,
 )
+from modules.persidangan.persidangan_model import Persidangan
 from modules.persidangan.persidangan_repository import _validate_schedule
 from modules.role.role_model import Role
 from modules.user_role.user_role_model import UserRole
@@ -40,7 +41,13 @@ def test_pimpinan_options_require_persidangan_read(
     db.commit()
     assert role.id is not None
     user_role = UserRole(id_user=member.id, id_role=role.id)
-    db.add(user_role)
+    persidangan = Persidangan(
+        jenis="Sidang uji",
+        judul="Sidang uji pimpinan",
+        tempat="Ruang uji",
+        id_pimpinan=member.id,
+    )
+    db.add_all([user_role, persidangan])
     db.commit()
     headers = {
         "Authorization": f"Bearer {create_access_token(member.id, timedelta(minutes=5))}"
@@ -64,6 +71,16 @@ def test_pimpinan_options_require_persidangan_read(
     assert any(user["id"] == str(member.id) for user in payload["data"])
     assert all("hashed_password" not in user for user in payload["data"])
 
+    persidangans = client.get(f"{BASE}/", headers=headers)
+    assert persidangans.status_code == 200, persidangans.text
+    listed = next(
+        item
+        for item in persidangans.json()["data"]
+        if item["id"] == persidangan.id
+    )
+    assert listed["users"]["id"] == str(member.id)
+
+    db.delete(persidangan)
     db.delete(rule)
     db.delete(user_role)
     db.delete(role)

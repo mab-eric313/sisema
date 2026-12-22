@@ -1409,6 +1409,7 @@ export type PersidanganResponse = {
      * Id
      */
     id: number;
+    users: UserPublic;
 };
 
 /**

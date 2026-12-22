@@ -65,6 +65,7 @@ class PersidanganUpdate(SQLModel):
 
 class PersidanganResponse(PersidanganBase):
     id: int
+    users: UserPublic
 
 
 class PersidanganResponses(SQLModel):
@@ -84,4 +85,4 @@ class PersidanganPimpinanOptions(SQLModel):
 
 
 class PersidanganDetail(PersidanganResponse):
-    users: UserPublic
+    pass

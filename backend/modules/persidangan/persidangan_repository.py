@@ -57,7 +57,7 @@ def create(
 def read_all(*, session: Session) -> PersidanganResponses:
     count_statement = select(func.count()).select_from(Persidangan)
     count = session.exec(count_statement).one()
-    statement = select(Persidangan)
+    statement = select(Persidangan).options(selectinload(rel(Persidangan.users)))
     st_select_all = session.exec(statement).all()
 
     datas = [PersidanganResponse.model_validate(data) for data in st_select_all]
