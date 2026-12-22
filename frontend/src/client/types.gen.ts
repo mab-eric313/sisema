@@ -969,6 +969,39 @@ export type PengawasanCreate = {
 };
 
 /**
+ * PengawasanDetail
+ */
+export type PengawasanDetail = {
+    /**
+     * Id Program Kerja
+     */
+    id_program_kerja: number;
+    /**
+     * Id User
+     */
+    id_user: string;
+    /**
+     * Tanggal
+     */
+    tanggal?: string;
+    /**
+     * Jenis
+     */
+    jenis: string | null;
+    status?: PengawasanStatusEnum;
+    /**
+     * Kesimpulan
+     */
+    kesimpulan?: string | null;
+    /**
+     * Id
+     */
+    id: number;
+    program_kerja: ProgramKerjaResponse;
+    user: UserPublic;
+};
+
+/**
  * PengawasanResponse
  */
 export type PengawasanResponse = {
@@ -1017,6 +1050,96 @@ export type PengawasanResponses = {
  * PengawasanStatusEnum
  */
 export type PengawasanStatusEnum = 'terbuka' | 'proses' | 'selesai';
+
+/**
+ * PengawasanTemuanCreate
+ */
+export type PengawasanTemuanCreate = {
+    /**
+     * Id Pengawasan
+     */
+    id_pengawasan: number;
+    /**
+     * Uraian
+     */
+    uraian: string;
+    tingkat?: TemuanTingkatEnum;
+    /**
+     * Rekomendasi
+     */
+    rekomendasi?: string | null;
+    status_tindak_lanjut?: StatusTindakLanjutEnum;
+    /**
+     * Tindak Lanjut
+     */
+    tindak_lanjut?: string | null;
+};
+
+/**
+ * PengawasanTemuanResponse
+ */
+export type PengawasanTemuanResponse = {
+    /**
+     * Id Pengawasan
+     */
+    id_pengawasan: number;
+    /**
+     * Uraian
+     */
+    uraian: string;
+    tingkat?: TemuanTingkatEnum;
+    /**
+     * Rekomendasi
+     */
+    rekomendasi?: string | null;
+    status_tindak_lanjut?: StatusTindakLanjutEnum;
+    /**
+     * Tindak Lanjut
+     */
+    tindak_lanjut?: string | null;
+    /**
+     * Id
+     */
+    id: number;
+};
+
+/**
+ * PengawasanTemuanResponses
+ */
+export type PengawasanTemuanResponses = {
+    /**
+     * Data
+     */
+    data: Array<PengawasanTemuanResponse>;
+    /**
+     * Count
+     */
+    count: number;
+};
+
+/**
+ * PengawasanTemuanUpdate
+ */
+export type PengawasanTemuanUpdate = {
+    /**
+     * Id Pengawasan
+     */
+    id_pengawasan?: number | null;
+    /**
+     * Uraian
+     */
+    uraian?: string | null;
+    tingkat?: TemuanTingkatEnum | null;
+    /**
+     * Rekomendasi
+     */
+    rekomendasi?: string | null;
+    status_tindak_lanjut?: StatusTindakLanjutEnum | null;
+    /**
+     * Tindak Lanjut
+     */
+    tindak_lanjut?: string | null;
+};
 
 /**
  * PengawasanUpdate
@@ -1111,6 +1234,247 @@ export type PeriodeKepengurusanUpdate = {
  * PermissionEnum
  */
 export type PermissionEnum = 'CREATE' | 'READ' | 'UPDATE' | 'DELETE';
+
+/**
+ * PersidanganCreate
+ */
+export type PersidanganCreate = {
+    /**
+     * Jenis
+     *
+     * sidang pleno, rapat, dll
+     */
+    jenis: string;
+    /**
+     * Judul
+     */
+    judul: string;
+    /**
+     * Agenda
+     */
+    agenda?: string | null;
+    /**
+     * Tanggal
+     */
+    tanggal?: string;
+    /**
+     * Waktu Mulai
+     */
+    waktu_mulai?: string;
+    /**
+     * Waktu Berakhir
+     */
+    waktu_berakhir?: string;
+    /**
+     * Tempat
+     */
+    tempat: string;
+    status?: PersidanganStatus;
+    /**
+     * Id Pimpinan
+     */
+    id_pimpinan: string;
+    /**
+     * Hasil
+     */
+    hasil?: string | null;
+};
+
+/**
+ * PersidanganDetail
+ */
+export type PersidanganDetail = {
+    /**
+     * Jenis
+     *
+     * sidang pleno, rapat, dll
+     */
+    jenis: string;
+    /**
+     * Judul
+     */
+    judul: string;
+    /**
+     * Agenda
+     */
+    agenda?: string | null;
+    /**
+     * Tanggal
+     */
+    tanggal?: string;
+    /**
+     * Waktu Mulai
+     */
+    waktu_mulai?: string;
+    /**
+     * Waktu Berakhir
+     */
+    waktu_berakhir?: string;
+    /**
+     * Tempat
+     */
+    tempat: string;
+    status?: PersidanganStatus;
+    /**
+     * Id Pimpinan
+     */
+    id_pimpinan: string;
+    /**
+     * Hasil
+     */
+    hasil?: string | null;
+    /**
+     * Id
+     */
+    id: number;
+    users: UserPublic;
+};
+
+/**
+ * PersidanganPimpinanOption
+ */
+export type PersidanganPimpinanOption = {
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Full Name
+     */
+    full_name: string | null;
+    /**
+     * Email
+     */
+    email: string;
+};
+
+/**
+ * PersidanganPimpinanOptions
+ */
+export type PersidanganPimpinanOptions = {
+    /**
+     * Data
+     */
+    data: Array<PersidanganPimpinanOption>;
+    /**
+     * Count
+     */
+    count: number;
+};
+
+/**
+ * PersidanganResponse
+ */
+export type PersidanganResponse = {
+    /**
+     * Jenis
+     *
+     * sidang pleno, rapat, dll
+     */
+    jenis: string;
+    /**
+     * Judul
+     */
+    judul: string;
+    /**
+     * Agenda
+     */
+    agenda?: string | null;
+    /**
+     * Tanggal
+     */
+    tanggal?: string;
+    /**
+     * Waktu Mulai
+     */
+    waktu_mulai?: string;
+    /**
+     * Waktu Berakhir
+     */
+    waktu_berakhir?: string;
+    /**
+     * Tempat
+     */
+    tempat: string;
+    status?: PersidanganStatus;
+    /**
+     * Id Pimpinan
+     */
+    id_pimpinan: string;
+    /**
+     * Hasil
+     */
+    hasil?: string | null;
+    /**
+     * Id
+     */
+    id: number;
+};
+
+/**
+ * PersidanganResponses
+ */
+export type PersidanganResponses = {
+    /**
+     * Data
+     */
+    data: Array<PersidanganResponse>;
+    /**
+     * Count
+     */
+    count: number;
+};
+
+/**
+ * PersidanganStatus
+ */
+export type PersidanganStatus = 'terjadwal' | 'berlangsung' | 'selesai' | 'dibatalkan';
+
+/**
+ * PersidanganUpdate
+ *
+ * Jenis: sidang pleno, rapat, dll
+ *
+ */
+export type PersidanganUpdate = {
+    /**
+     * Jenis
+     */
+    jenis?: string | null;
+    /**
+     * Judul
+     */
+    judul?: string | null;
+    /**
+     * Agenda
+     */
+    agenda?: string | null;
+    /**
+     * Tanggal
+     */
+    tanggal?: string | null;
+    /**
+     * Waktu Mulai
+     */
+    waktu_mulai?: string | null;
+    /**
+     * Waktu Berakhir
+     */
+    waktu_berakhir?: string | null;
+    /**
+     * Tempat
+     */
+    tempat?: string | null;
+    status?: PersidanganStatus | null;
+    /**
+     * Id Pimpinan
+     */
+    id_pimpinan?: string | null;
+    /**
+     * Hasil
+     */
+    hasil?: string | null;
+};
 
 /**
  * PrioritasAspirasi
@@ -1496,6 +1860,16 @@ export type StatusEnum = 'rencana' | 'berjalan' | 'selesai' | 'dibatalkan';
  * StatusEvaluasi
  */
 export type StatusEvaluasi = 'draft' | 'final';
+
+/**
+ * StatusTindakLanjutEnum
+ */
+export type StatusTindakLanjutEnum = 'belum' | 'proses' | 'selesai';
+
+/**
+ * TemuanTingkatEnum
+ */
+export type TemuanTingkatEnum = 'rendah' | 'sedang' | 'tinggi';
 
 /**
  * Token
@@ -3318,7 +3692,7 @@ export type createPengawasanResponses = {
     /**
      * Successful Response
      */
-    200: PengawasanResponse;
+    200: PengawasanDetail;
 };
 
 export type createPengawasanResponse = createPengawasanResponses[keyof createPengawasanResponses];
@@ -3376,7 +3750,7 @@ export type readPengawasanResponses = {
     /**
      * Successful Response
      */
-    200: PengawasanResponse;
+    200: PengawasanDetail;
 };
 
 export type readPengawasanResponse = readPengawasanResponses[keyof readPengawasanResponses];
@@ -3406,10 +3780,139 @@ export type updatePengawasanResponses = {
     /**
      * Successful Response
      */
-    200: PengawasanResponse;
+    200: PengawasanDetail;
 };
 
 export type updatePengawasanResponse = updatePengawasanResponses[keyof updatePengawasanResponses];
+
+export type readPengawasanTemuansData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/pengawasan-temuan/';
+};
+
+export type readPengawasanTemuansResponses = {
+    /**
+     * Successful Response
+     */
+    200: PengawasanTemuanResponses;
+};
+
+export type readPengawasanTemuansResponse = readPengawasanTemuansResponses[keyof readPengawasanTemuansResponses];
+
+export type createPengawasanTemuanData = {
+    body: PengawasanTemuanCreate;
+    path?: never;
+    query?: never;
+    url: '/api/v1/pengawasan-temuan/';
+};
+
+export type createPengawasanTemuanErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type createPengawasanTemuanError = createPengawasanTemuanErrors[keyof createPengawasanTemuanErrors];
+
+export type createPengawasanTemuanResponses = {
+    /**
+     * Successful Response
+     */
+    200: PengawasanTemuanResponse;
+};
+
+export type createPengawasanTemuanResponse = createPengawasanTemuanResponses[keyof createPengawasanTemuanResponses];
+
+export type deletePengawasanTemuanData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: number;
+    };
+    query?: never;
+    url: '/api/v1/pengawasan-temuan/{id}';
+};
+
+export type deletePengawasanTemuanErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type deletePengawasanTemuanError = deletePengawasanTemuanErrors[keyof deletePengawasanTemuanErrors];
+
+export type deletePengawasanTemuanResponses = {
+    /**
+     * Successful Response
+     */
+    200: unknown;
+};
+
+export type readPengawasanTemuanData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: number;
+    };
+    query?: never;
+    url: '/api/v1/pengawasan-temuan/{id}';
+};
+
+export type readPengawasanTemuanErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type readPengawasanTemuanError = readPengawasanTemuanErrors[keyof readPengawasanTemuanErrors];
+
+export type readPengawasanTemuanResponses = {
+    /**
+     * Successful Response
+     */
+    200: PengawasanTemuanResponse;
+};
+
+export type readPengawasanTemuanResponse = readPengawasanTemuanResponses[keyof readPengawasanTemuanResponses];
+
+export type updatePengawasanTemuanData = {
+    body: PengawasanTemuanUpdate;
+    path: {
+        /**
+         * Id
+         */
+        id: number;
+    };
+    query?: never;
+    url: '/api/v1/pengawasan-temuan/{id}';
+};
+
+export type updatePengawasanTemuanErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type updatePengawasanTemuanError = updatePengawasanTemuanErrors[keyof updatePengawasanTemuanErrors];
+
+export type updatePengawasanTemuanResponses = {
+    /**
+     * Successful Response
+     */
+    200: PengawasanTemuanResponse;
+};
+
+export type updatePengawasanTemuanResponse = updatePengawasanTemuanResponses[keyof updatePengawasanTemuanResponses];
 
 export type readPeriodeKepengurusansData = {
     body?: never;
@@ -3539,6 +4042,153 @@ export type updatePeriodeKepengurusanResponses = {
 };
 
 export type updatePeriodeKepengurusanResponse = updatePeriodeKepengurusanResponses[keyof updatePeriodeKepengurusanResponses];
+
+export type readPersidangansData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/persidangan/';
+};
+
+export type readPersidangansResponses = {
+    /**
+     * Successful Response
+     */
+    200: PersidanganResponses;
+};
+
+export type readPersidangansResponse = readPersidangansResponses[keyof readPersidangansResponses];
+
+export type createPersidanganData = {
+    body: PersidanganCreate;
+    path?: never;
+    query?: never;
+    url: '/api/v1/persidangan/';
+};
+
+export type createPersidanganErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type createPersidanganError = createPersidanganErrors[keyof createPersidanganErrors];
+
+export type createPersidanganResponses = {
+    /**
+     * Successful Response
+     */
+    200: PersidanganDetail;
+};
+
+export type createPersidanganResponse = createPersidanganResponses[keyof createPersidanganResponses];
+
+export type readPersidanganPimpinanOptionsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/persidangan/options';
+};
+
+export type readPersidanganPimpinanOptionsResponses = {
+    /**
+     * Successful Response
+     */
+    200: PersidanganPimpinanOptions;
+};
+
+export type readPersidanganPimpinanOptionsResponse = readPersidanganPimpinanOptionsResponses[keyof readPersidanganPimpinanOptionsResponses];
+
+export type deletePersidanganData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: number;
+    };
+    query?: never;
+    url: '/api/v1/persidangan/{id}';
+};
+
+export type deletePersidanganErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type deletePersidanganError = deletePersidanganErrors[keyof deletePersidanganErrors];
+
+export type deletePersidanganResponses = {
+    /**
+     * Successful Response
+     */
+    200: Message;
+};
+
+export type deletePersidanganResponse = deletePersidanganResponses[keyof deletePersidanganResponses];
+
+export type readPersidanganData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: number;
+    };
+    query?: never;
+    url: '/api/v1/persidangan/{id}';
+};
+
+export type readPersidanganErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type readPersidanganError = readPersidanganErrors[keyof readPersidanganErrors];
+
+export type readPersidanganResponses = {
+    /**
+     * Successful Response
+     */
+    200: PersidanganDetail;
+};
+
+export type readPersidanganResponse = readPersidanganResponses[keyof readPersidanganResponses];
+
+export type updatePersidanganData = {
+    body: PersidanganUpdate;
+    path: {
+        /**
+         * Id
+         */
+        id: number;
+    };
+    query?: never;
+    url: '/api/v1/persidangan/{id}';
+};
+
+export type updatePersidanganErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type updatePersidanganError = updatePersidanganErrors[keyof updatePersidanganErrors];
+
+export type updatePersidanganResponses = {
+    /**
+     * Successful Response
+     */
+    200: PersidanganDetail;
+};
+
+export type updatePersidanganResponse = updatePersidanganResponses[keyof updatePersidanganResponses];
 
 export type readProgramKerjasData = {
     body?: never;

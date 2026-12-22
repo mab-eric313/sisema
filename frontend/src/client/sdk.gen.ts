@@ -2,7 +2,7 @@
 
 import { type Client, formDataBodySerializer, type Options as Options2, type TDataShape, urlSearchParamsBodySerializer } from './client';
 import { client } from './client.gen';
-import type { createAnggaranData, createAnggaranDetailData, createAnggaranDetailErrors, createAnggaranDetailResponses, createAnggaranErrors, createAnggaranResponses, createAspirasiData, createAspirasiErrors, createAspirasiResponses, createAspirasiTindakLanjutData, createAspirasiTindakLanjutErrors, createAspirasiTindakLanjutResponses, createEvaluasiData, createEvaluasiErrors, createEvaluasiResponses, createItemData, createItemErrors, createItemResponses, createJabatanData, createJabatanErrors, createJabatanResponses, createKeanggotaanData, createKeanggotaanErrors, createKeanggotaanResponses, createManajemenRbacData, createManajemenRbacErrors, createManajemenRbacResponses, createPengawasanData, createPengawasanErrors, createPengawasanResponses, createPeriodeKepengurusanData, createPeriodeKepengurusanErrors, createPeriodeKepengurusanResponses, createPrivateUserData, createPrivateUserErrors, createPrivateUserResponses, createProgramKerjaData, createProgramKerjaErrors, createProgramKerjaResponses, createRepositoriData, createRepositoriErrors, createRepositoriResponses, createRoleData, createRoleErrors, createRoleResponses, createTransaksiKeuanganData, createTransaksiKeuanganErrors, createTransaksiKeuanganResponses, createUnitData, createUnitErrors, createUnitResponses, createUserData, createUserErrors, createUserResponses, createUserRoleData, createUserRoleErrors, createUserRoleResponses, deleteAnggaranData, deleteAnggaranDetailData, deleteAnggaranDetailErrors, deleteAnggaranDetailResponses, deleteAnggaranErrors, deleteAnggaranResponses, deleteAspirasiData, deleteAspirasiErrors, deleteAspirasiResponses, deleteAspirasiTindakLanjutData, deleteAspirasiTindakLanjutErrors, deleteAspirasiTindakLanjutResponses, deleteEvaluasiData, deleteEvaluasiErrors, deleteEvaluasiResponses, deleteItemData, deleteItemErrors, deleteItemResponses, deleteJabatanData, deleteJabatanErrors, deleteJabatanResponses, deleteKeanggotaanData, deleteKeanggotaanErrors, deleteKeanggotaanResponses, deleteManajemenRbacData, deleteManajemenRbacErrors, deleteManajemenRbacResponses, deletePengawasanData, deletePengawasanErrors, deletePengawasanResponses, deletePeriodeKepengurusanData, deletePeriodeKepengurusanErrors, deletePeriodeKepengurusanResponses, deleteProgramKerjaData, deleteProgramKerjaErrors, deleteProgramKerjaResponses, deleteRepositoriData, deleteRepositoriErrors, deleteRepositoriResponses, deleteRoleData, deleteRoleErrors, deleteRoleResponses, deleteTransaksiKeuanganData, deleteTransaksiKeuanganErrors, deleteTransaksiKeuanganResponses, deleteUnitData, deleteUnitErrors, deleteUnitResponses, deleteUserData, deleteUserErrors, deleteUserMeData, deleteUserMeResponses, deleteUserResponses, deleteUserRoleData, deleteUserRoleErrors, deleteUserRoleResponses, healthCheckData, healthCheckResponses, helloApiV1HelloWorldGetData, helloApiV1HelloWorldGetResponses, loginAccessTokenData, loginAccessTokenErrors, loginAccessTokenResponses, readAnggaranData, readAnggaranDetailsData, readAnggaranDetailsErrors, readAnggaranDetailsResponses, readAnggaranErrors, readAnggaranResponses, readAnggaransData, readAnggaransErrors, readAnggaransResponses, readAspirasiData, readAspirasiErrors, readAspirasiesData, readAspirasiesErrors, readAspirasiesResponses, readAspirasiResponses, readAspirasiTindakLanjutData, readAspirasiTindakLanjutErrors, readAspirasiTindakLanjutResponses, readAspirasiTindakLanjutsData, readAspirasiTindakLanjutsErrors, readAspirasiTindakLanjutsResponses, readEvaluasiData, readEvaluasiErrors, readEvaluasiesData, readEvaluasiesErrors, readEvaluasiesResponses, readEvaluasiResponses, readItemData, readItemErrors, readItemResponses, readItemsData, readItemsErrors, readItemsResponses, readJabatanData, readJabatanErrors, readJabatanResponses, readJabatansData, readJabatansResponses, readKeanggotaanData, readKeanggotaanErrors, readKeanggotaanResponses, readKeanggotaansData, readKeanggotaansResponses, readManajemenRbacData, readManajemenRbacErrors, readManajemenRbacResponses, readManajemenRbacsData, readManajemenRbacsErrors, readManajemenRbacsResponses, readMyManajemenRbacsData, readMyManajemenRbacsResponses, readPengawasanData, readPengawasanErrors, readPengawasanResponses, readPengawasansData, readPengawasansResponses, readPeriodeKepengurusanData, readPeriodeKepengurusanErrors, readPeriodeKepengurusanResponses, readPeriodeKepengurusansData, readPeriodeKepengurusansResponses, readProgramKerjaData, readProgramKerjaErrors, readProgramKerjaOptionsData, readProgramKerjaOptionsResponses, readProgramKerjaResponses, readProgramKerjasData, readProgramKerjasResponses, readRepositoriData, readRepositoriErrors, readRepositoriesData, readRepositoriesResponses, readRepositoriResponses, readRoleData, readRoleErrors, readRoleResponses, readRolesData, readRolesErrors, readRolesResponses, readTransaksiAnggaranData, readTransaksiAnggaranErrors, readTransaksiAnggaranResponses, readUnitData, readUnitErrors, readUnitResponses, readUnitsData, readUnitsResponses, readUserByIdData, readUserByIdErrors, readUserByIdResponses, readUserMeData, readUserMeResponses, readUserRoleData, readUserRoleErrors, readUserRoleResponses, readUserRolesData, readUserRolesResponses, readUsersData, readUsersErrors, readUsersResponses, recoverPasswordData, recoverPasswordErrors, recoverPasswordHtmlContentData, recoverPasswordHtmlContentErrors, recoverPasswordHtmlContentResponses, recoverPasswordResponses, registerUserData, registerUserErrors, registerUserResponses, resetPasswordData, resetPasswordErrors, resetPasswordResponses, testEmailData, testEmailErrors, testEmailResponses, testTokenData, testTokenResponses, updateAnggaranData, updateAnggaranDetailData, updateAnggaranDetailErrors, updateAnggaranDetailResponses, updateAnggaranErrors, updateAnggaranResponses, updateAspirasiData, updateAspirasiErrors, updateAspirasiResponses, updateAspirasiTindakLanjutData, updateAspirasiTindakLanjutErrors, updateAspirasiTindakLanjutResponses, updateEvaluasiData, updateEvaluasiErrors, updateEvaluasiResponses, updateItemData, updateItemErrors, updateItemResponses, updateJabatanData, updateJabatanErrors, updateJabatanResponses, updateKeanggotaanData, updateKeanggotaanErrors, updateKeanggotaanResponses, updateManajemenRbacData, updateManajemenRbacErrors, updateManajemenRbacResponses, updatePasswordMeData, updatePasswordMeErrors, updatePasswordMeResponses, updatePengawasanData, updatePengawasanErrors, updatePengawasanResponses, updatePeriodeKepengurusanData, updatePeriodeKepengurusanErrors, updatePeriodeKepengurusanResponses, updateProgramKerjaData, updateProgramKerjaErrors, updateProgramKerjaResponses, updateRepositoriData, updateRepositoriErrors, updateRepositoriResponses, updateRoleData, updateRoleErrors, updateRoleResponses, updateTransaksiKeuanganData, updateTransaksiKeuanganErrors, updateTransaksiKeuanganResponses, updateUnitData, updateUnitErrors, updateUnitResponses, updateUserData, updateUserErrors, updateUserMeData, updateUserMeErrors, updateUserMeResponses, updateUserResponses, updateUserRoleData, updateUserRoleErrors, updateUserRoleResponses } from './types.gen';
+import type { createAnggaranData, createAnggaranDetailData, createAnggaranDetailErrors, createAnggaranDetailResponses, createAnggaranErrors, createAnggaranResponses, createAspirasiData, createAspirasiErrors, createAspirasiResponses, createAspirasiTindakLanjutData, createAspirasiTindakLanjutErrors, createAspirasiTindakLanjutResponses, createEvaluasiData, createEvaluasiErrors, createEvaluasiResponses, createItemData, createItemErrors, createItemResponses, createJabatanData, createJabatanErrors, createJabatanResponses, createKeanggotaanData, createKeanggotaanErrors, createKeanggotaanResponses, createManajemenRbacData, createManajemenRbacErrors, createManajemenRbacResponses, createPengawasanData, createPengawasanErrors, createPengawasanResponses, createPengawasanTemuanData, createPengawasanTemuanErrors, createPengawasanTemuanResponses, createPeriodeKepengurusanData, createPeriodeKepengurusanErrors, createPeriodeKepengurusanResponses, createPersidanganData, createPersidanganErrors, createPersidanganResponses, createPrivateUserData, createPrivateUserErrors, createPrivateUserResponses, createProgramKerjaData, createProgramKerjaErrors, createProgramKerjaResponses, createRepositoriData, createRepositoriErrors, createRepositoriResponses, createRoleData, createRoleErrors, createRoleResponses, createTransaksiKeuanganData, createTransaksiKeuanganErrors, createTransaksiKeuanganResponses, createUnitData, createUnitErrors, createUnitResponses, createUserData, createUserErrors, createUserResponses, createUserRoleData, createUserRoleErrors, createUserRoleResponses, deleteAnggaranData, deleteAnggaranDetailData, deleteAnggaranDetailErrors, deleteAnggaranDetailResponses, deleteAnggaranErrors, deleteAnggaranResponses, deleteAspirasiData, deleteAspirasiErrors, deleteAspirasiResponses, deleteAspirasiTindakLanjutData, deleteAspirasiTindakLanjutErrors, deleteAspirasiTindakLanjutResponses, deleteEvaluasiData, deleteEvaluasiErrors, deleteEvaluasiResponses, deleteItemData, deleteItemErrors, deleteItemResponses, deleteJabatanData, deleteJabatanErrors, deleteJabatanResponses, deleteKeanggotaanData, deleteKeanggotaanErrors, deleteKeanggotaanResponses, deleteManajemenRbacData, deleteManajemenRbacErrors, deleteManajemenRbacResponses, deletePengawasanData, deletePengawasanErrors, deletePengawasanResponses, deletePengawasanTemuanData, deletePengawasanTemuanErrors, deletePengawasanTemuanResponses, deletePeriodeKepengurusanData, deletePeriodeKepengurusanErrors, deletePeriodeKepengurusanResponses, deletePersidanganData, deletePersidanganErrors, deletePersidanganResponses, deleteProgramKerjaData, deleteProgramKerjaErrors, deleteProgramKerjaResponses, deleteRepositoriData, deleteRepositoriErrors, deleteRepositoriResponses, deleteRoleData, deleteRoleErrors, deleteRoleResponses, deleteTransaksiKeuanganData, deleteTransaksiKeuanganErrors, deleteTransaksiKeuanganResponses, deleteUnitData, deleteUnitErrors, deleteUnitResponses, deleteUserData, deleteUserErrors, deleteUserMeData, deleteUserMeResponses, deleteUserResponses, deleteUserRoleData, deleteUserRoleErrors, deleteUserRoleResponses, healthCheckData, healthCheckResponses, helloApiV1HelloWorldGetData, helloApiV1HelloWorldGetResponses, loginAccessTokenData, loginAccessTokenErrors, loginAccessTokenResponses, readAnggaranData, readAnggaranDetailsData, readAnggaranDetailsErrors, readAnggaranDetailsResponses, readAnggaranErrors, readAnggaranResponses, readAnggaransData, readAnggaransErrors, readAnggaransResponses, readAspirasiData, readAspirasiErrors, readAspirasiesData, readAspirasiesErrors, readAspirasiesResponses, readAspirasiResponses, readAspirasiTindakLanjutData, readAspirasiTindakLanjutErrors, readAspirasiTindakLanjutResponses, readAspirasiTindakLanjutsData, readAspirasiTindakLanjutsErrors, readAspirasiTindakLanjutsResponses, readEvaluasiData, readEvaluasiErrors, readEvaluasiesData, readEvaluasiesErrors, readEvaluasiesResponses, readEvaluasiResponses, readItemData, readItemErrors, readItemResponses, readItemsData, readItemsErrors, readItemsResponses, readJabatanData, readJabatanErrors, readJabatanResponses, readJabatansData, readJabatansResponses, readKeanggotaanData, readKeanggotaanErrors, readKeanggotaanResponses, readKeanggotaansData, readKeanggotaansResponses, readManajemenRbacData, readManajemenRbacErrors, readManajemenRbacResponses, readManajemenRbacsData, readManajemenRbacsErrors, readManajemenRbacsResponses, readMyManajemenRbacsData, readMyManajemenRbacsResponses, readPengawasanData, readPengawasanErrors, readPengawasanResponses, readPengawasansData, readPengawasansResponses, readPengawasanTemuanData, readPengawasanTemuanErrors, readPengawasanTemuanResponses, readPengawasanTemuansData, readPengawasanTemuansResponses, readPeriodeKepengurusanData, readPeriodeKepengurusanErrors, readPeriodeKepengurusanResponses, readPeriodeKepengurusansData, readPeriodeKepengurusansResponses, readPersidanganData, readPersidanganErrors, readPersidanganPimpinanOptionsData, readPersidanganPimpinanOptionsResponses, readPersidanganResponses, readPersidangansData, readPersidangansResponses, readProgramKerjaData, readProgramKerjaErrors, readProgramKerjaOptionsData, readProgramKerjaOptionsResponses, readProgramKerjaResponses, readProgramKerjasData, readProgramKerjasResponses, readRepositoriData, readRepositoriErrors, readRepositoriesData, readRepositoriesResponses, readRepositoriResponses, readRoleData, readRoleErrors, readRoleResponses, readRolesData, readRolesErrors, readRolesResponses, readTransaksiAnggaranData, readTransaksiAnggaranErrors, readTransaksiAnggaranResponses, readUnitData, readUnitErrors, readUnitResponses, readUnitsData, readUnitsResponses, readUserByIdData, readUserByIdErrors, readUserByIdResponses, readUserMeData, readUserMeResponses, readUserRoleData, readUserRoleErrors, readUserRoleResponses, readUserRolesData, readUserRolesResponses, readUsersData, readUsersErrors, readUsersResponses, recoverPasswordData, recoverPasswordErrors, recoverPasswordHtmlContentData, recoverPasswordHtmlContentErrors, recoverPasswordHtmlContentResponses, recoverPasswordResponses, registerUserData, registerUserErrors, registerUserResponses, resetPasswordData, resetPasswordErrors, resetPasswordResponses, testEmailData, testEmailErrors, testEmailResponses, testTokenData, testTokenResponses, updateAnggaranData, updateAnggaranDetailData, updateAnggaranDetailErrors, updateAnggaranDetailResponses, updateAnggaranErrors, updateAnggaranResponses, updateAspirasiData, updateAspirasiErrors, updateAspirasiResponses, updateAspirasiTindakLanjutData, updateAspirasiTindakLanjutErrors, updateAspirasiTindakLanjutResponses, updateEvaluasiData, updateEvaluasiErrors, updateEvaluasiResponses, updateItemData, updateItemErrors, updateItemResponses, updateJabatanData, updateJabatanErrors, updateJabatanResponses, updateKeanggotaanData, updateKeanggotaanErrors, updateKeanggotaanResponses, updateManajemenRbacData, updateManajemenRbacErrors, updateManajemenRbacResponses, updatePasswordMeData, updatePasswordMeErrors, updatePasswordMeResponses, updatePengawasanData, updatePengawasanErrors, updatePengawasanResponses, updatePengawasanTemuanData, updatePengawasanTemuanErrors, updatePengawasanTemuanResponses, updatePeriodeKepengurusanData, updatePeriodeKepengurusanErrors, updatePeriodeKepengurusanResponses, updatePersidanganData, updatePersidanganErrors, updatePersidanganResponses, updateProgramKerjaData, updateProgramKerjaErrors, updateProgramKerjaResponses, updateRepositoriData, updateRepositoriErrors, updateRepositoriResponses, updateRoleData, updateRoleErrors, updateRoleResponses, updateTransaksiKeuanganData, updateTransaksiKeuanganErrors, updateTransaksiKeuanganResponses, updateUnitData, updateUnitErrors, updateUnitResponses, updateUserData, updateUserErrors, updateUserMeData, updateUserMeErrors, updateUserMeResponses, updateUserResponses, updateUserRoleData, updateUserRoleErrors, updateUserRoleResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -778,6 +778,76 @@ export class PengawasanService {
     }
 }
 
+export class PengawasanTemuanService {
+    /**
+     * Read Pengawasan Temuans
+     */
+    public static readPengawasanTemuans<ThrowOnError extends boolean = true>(options?: Options<readPengawasanTemuansData, ThrowOnError>) {
+        return (options?.client ?? client).get<readPengawasanTemuansResponses, unknown, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/pengawasan-temuan/',
+            ...options
+        });
+    }
+    
+    /**
+     * Create Pengawasan Temuan
+     */
+    public static createPengawasanTemuan<ThrowOnError extends boolean = true>(options: Options<createPengawasanTemuanData, ThrowOnError>) {
+        return (options.client ?? client).post<createPengawasanTemuanResponses, createPengawasanTemuanErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/pengawasan-temuan/',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Delete Pengawasan Temuan
+     */
+    public static deletePengawasanTemuan<ThrowOnError extends boolean = true>(options: Options<deletePengawasanTemuanData, ThrowOnError>) {
+        return (options.client ?? client).delete<deletePengawasanTemuanResponses, deletePengawasanTemuanErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/pengawasan-temuan/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Read Pengawasan Temuan
+     */
+    public static readPengawasanTemuan<ThrowOnError extends boolean = true>(options: Options<readPengawasanTemuanData, ThrowOnError>) {
+        return (options.client ?? client).get<readPengawasanTemuanResponses, readPengawasanTemuanErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/pengawasan-temuan/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Update Pengawasan Temuan
+     */
+    public static updatePengawasanTemuan<ThrowOnError extends boolean = true>(options: Options<updatePengawasanTemuanData, ThrowOnError>) {
+        return (options.client ?? client).patch<updatePengawasanTemuanResponses, updatePengawasanTemuanErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/pengawasan-temuan/{id}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+}
+
 export class PeriodeKepengurusanService {
     /**
      * Read Periode Kepengurusans
@@ -839,6 +909,88 @@ export class PeriodeKepengurusanService {
             responseType: 'json',
             security: [{ scheme: 'bearer', type: 'http' }],
             url: '/api/v1/periode_kepengurusan/{id}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+}
+
+export class PersidanganService {
+    /**
+     * Read Persidangans
+     */
+    public static readPersidangans<ThrowOnError extends boolean = true>(options?: Options<readPersidangansData, ThrowOnError>) {
+        return (options?.client ?? client).get<readPersidangansResponses, unknown, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/persidangan/',
+            ...options
+        });
+    }
+    
+    /**
+     * Create Persidangan
+     */
+    public static createPersidangan<ThrowOnError extends boolean = true>(options: Options<createPersidanganData, ThrowOnError>) {
+        return (options.client ?? client).post<createPersidanganResponses, createPersidanganErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/persidangan/',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Read Persidangan Pimpinan Options
+     */
+    public static readPersidanganPimpinanOptions<ThrowOnError extends boolean = true>(options?: Options<readPersidanganPimpinanOptionsData, ThrowOnError>) {
+        return (options?.client ?? client).get<readPersidanganPimpinanOptionsResponses, unknown, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/persidangan/options',
+            ...options
+        });
+    }
+    
+    /**
+     * Delete Persidangan
+     */
+    public static deletePersidangan<ThrowOnError extends boolean = true>(options: Options<deletePersidanganData, ThrowOnError>) {
+        return (options.client ?? client).delete<deletePersidanganResponses, deletePersidanganErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/persidangan/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Read Persidangan
+     */
+    public static readPersidangan<ThrowOnError extends boolean = true>(options: Options<readPersidanganData, ThrowOnError>) {
+        return (options.client ?? client).get<readPersidanganResponses, readPersidanganErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/persidangan/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Update Persidangan
+     */
+    public static updatePersidangan<ThrowOnError extends boolean = true>(options: Options<updatePersidanganData, ThrowOnError>) {
+        return (options.client ?? client).patch<updatePersidanganResponses, updatePersidanganErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/persidangan/{id}',
             ...options,
             headers: {
                 'Content-Type': 'application/json',
