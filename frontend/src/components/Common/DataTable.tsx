@@ -42,12 +42,13 @@ interface DataTableProps<TData extends RowData> {
   columns: ColumnDef<DataTableFeatures, TData>[]
   data: TData[]
   locale?: "en" | "id"
+  entityLabel?: string
 }
 
 const tableLabels = {
   en: {
     empty: "No results found.",
-    range: (first: number, last: number, total: number) =>
+    range: (first: number, last: number, total: number, _entityLabel: string) =>
       `Showing ${first} to ${last} of ${total} entries`,
     rows: "Rows per page",
     page: "Page",
@@ -59,8 +60,8 @@ const tableLabels = {
   },
   id: {
     empty: "Tidak ada hasil.",
-    range: (first: number, last: number, total: number) =>
-      `Menampilkan ${first}–${last} dari ${total} program kerja`,
+    range: (first: number, last: number, total: number, entityLabel: string) =>
+      `Menampilkan ${first}–${last} dari ${total} ${entityLabel}`,
     rows: "Baris per halaman",
     page: "Halaman",
     of: "dari",
@@ -75,6 +76,7 @@ export function DataTable<TData extends RowData>({
   columns,
   data,
   locale = "en",
+  entityLabel = "program kerja",
 }: DataTableProps<TData>) {
   const labels = tableLabels[locale]
   const table = useTable({
@@ -142,6 +144,7 @@ export function DataTable<TData extends RowData>({
                   data.length,
                 ),
                 data.length,
+                entityLabel,
               )}
             </div>
             <div className="flex items-center gap-x-2">
