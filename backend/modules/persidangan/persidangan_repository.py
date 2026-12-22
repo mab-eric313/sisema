@@ -94,6 +94,9 @@ def update(
         _validate_pimpinan(session=session, id_pimpinan=data_in.id_pimpinan)
 
     update_data = data_in.model_dump(exclude_unset=True, exclude_none=True)
+    for nullable_field in ("agenda", "hasil"):
+        if nullable_field in data_in.model_fields_set:
+            update_data[nullable_field] = getattr(data_in, nullable_field)
     data.sqlmodel_update(update_data)
 
     session.add(data)
