@@ -26,11 +26,29 @@ const dateFormatter = new Intl.DateTimeFormat("id-ID", {
   dateStyle: "medium",
   timeZone: "Asia/Jakarta",
 })
+const dateInputFormatter = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Asia/Jakarta",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+})
 
 export function formatPersidanganDate(value?: string) {
   if (!value) return "-"
   const date = new Date(value)
   return Number.isNaN(date.getTime()) ? "-" : dateFormatter.format(date)
+}
+
+export function getPersidanganDateInput(value?: string) {
+  if (!value) return ""
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return ""
+  const parts = Object.fromEntries(
+    dateInputFormatter
+      .formatToParts(date)
+      .map(({ type, value: part }) => [type, part]),
+  )
+  return `${parts.year}-${parts.month}-${parts.day}`
 }
 
 export function formatPersidanganTime(value?: string) {
