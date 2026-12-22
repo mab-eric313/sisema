@@ -4,16 +4,12 @@ import {
 } from "@tanstack/react-query"
 import { createFileRoute, redirect } from "@tanstack/react-router"
 import { CalendarDays } from "lucide-react"
-import { Suspense } from "react"
+import { Suspense, useMemo } from "react"
 
 import { PersidanganService } from "@/client"
 import { DataTable } from "@/components/Common/DataTable"
 import { PendingPersidangan } from "@/components/Pending/PendingPersidangan"
-import { PersidanganStatus } from "@/components/Persidangan/PersidanganStatus"
-import {
-  formatPersidanganDate,
-  formatPersidanganTime,
-} from "@/components/Persidangan/persidangan"
+import { getPersidanganColumns } from "@/components/Persidangan/columns"
 import { Button } from "@/components/ui/button"
 import { canAccessModule } from "@/hooks/useRbac"
 
@@ -58,6 +54,7 @@ function PersidanganContent() {
   const rows = [...data.data].sort((a, b) =>
     (a.tanggal ?? "").localeCompare(b.tanggal ?? ""),
   )
+  const columns = useMemo(() => getPersidanganColumns(), [])
 
   return (
     <div className="flex flex-col gap-6">
@@ -84,50 +81,7 @@ function PersidanganContent() {
         <DataTable
           locale="id"
           entityLabel="persidangan"
-          columns={[
-            {
-              accessorKey: "judul",
-              header: "Judul Persidangan",
-              cell: ({ row }) => (
-                <div className="min-w-0 max-w-72">
-                  <p className="font-medium wrap-anywhere">
-                    {row.original.judul}
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    {row.original.jenis}
-                  </p>
-                </div>
-              ),
-            },
-            {
-              id: "jadwal",
-              header: "Jadwal",
-              cell: ({ row }) => (
-                <span className="whitespace-nowrap tabular-nums">
-                  {formatPersidanganDate(row.original.tanggal)}
-                  <br />
-                  {formatPersidanganTime(row.original.waktu_mulai)}
-                </span>
-              ),
-            },
-            { accessorKey: "tempat", header: "Tempat" },
-            {
-              id: "pimpinan",
-              header: "Pimpinan",
-              cell: ({ row }) => (
-                <span className="wrap-anywhere">
-                  {row.original.users.full_name || row.original.users.email}
-                </span>
-              ),
-            },
-            {
-              id: "status",
-              header: "Status",
-              cell: ({ row }) => (
-                <PersidanganStatus status={row.original.status} />
-              ),
-            },
-          ]}
+          columns={columns}
           data={rows}
         />
       )}
