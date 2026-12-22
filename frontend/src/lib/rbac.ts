@@ -45,7 +45,7 @@ export const MANAJEMEN_MODULES: ManajemenModuleMeta[] = [
   {
     key: "PERSIDANGAN",
     label: "M. Persidangan (Perkara)",
-    description: "Agenda persidangan, berkas perkara, dan putusan",
+    description: "Jadwal, agenda, pimpinan, dan hasil persidangan",
   },
 ]
 
