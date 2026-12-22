@@ -9,10 +9,10 @@ import {
   type PersidanganRow,
 } from "./persidangan"
 
-export function getPersidanganColumns(): ColumnDef<
-  DataTableFeatures,
-  PersidanganRow
->[] {
+export function getPersidanganColumns(
+  canUpdate: boolean,
+  canDelete: boolean,
+): ColumnDef<DataTableFeatures, PersidanganRow>[] {
   return [
     {
       accessorKey: "judul",
@@ -66,7 +66,13 @@ export function getPersidanganColumns(): ColumnDef<
     {
       id: "aksi",
       header: () => <span className="sr-only">Aksi</span>,
-      cell: ({ row }) => <PersidanganActionsMenu persidangan={row.original} />,
+      cell: ({ row }) => (
+        <PersidanganActionsMenu
+          persidangan={row.original}
+          canUpdate={canUpdate}
+          canDelete={canDelete}
+        />
+      ),
     },
   ]
 }

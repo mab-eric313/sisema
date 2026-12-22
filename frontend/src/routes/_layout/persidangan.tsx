@@ -9,6 +9,7 @@ import { Suspense, useMemo, useState } from "react"
 import { PersidanganService } from "@/client"
 import { DataTable } from "@/components/Common/DataTable"
 import { PendingPersidangan } from "@/components/Pending/PendingPersidangan"
+import { AddPersidangan } from "@/components/Persidangan/AddPersidangan"
 import { getPersidanganColumns } from "@/components/Persidangan/columns"
 import {
   getPersidanganDateInput,
@@ -24,7 +25,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { canAccessModule } from "@/hooks/useRbac"
+import { canAccessModule, useRbac } from "@/hooks/useRbac"
 
 export const Route = createFileRoute("/_layout/persidangan")({
   beforeLoad: async () => {
@@ -60,6 +61,10 @@ function PersidanganError({ reset }: { reset: () => void }) {
 }
 
 function PersidanganContent() {
+  const { hasPermission } = useRbac()
+  const canCreate = hasPermission("PERSIDANGAN", "CREATE")
+  const canUpdate = hasPermission("PERSIDANGAN", "UPDATE")
+  const canDelete = hasPermission("PERSIDANGAN", "DELETE")
   const [search, setSearch] = useState("")
   const [status, setStatus] = useState("all")
   const [jenis, setJenis] = useState("all")
@@ -94,7 +99,10 @@ function PersidanganContent() {
       })
       .sort((a, b) => (a.tanggal ?? "").localeCompare(b.tanggal ?? ""))
   }, [data.data, search, status, jenis, tanggal])
-  const columns = useMemo(() => getPersidanganColumns(), [])
+  const columns = useMemo(
+    () => getPersidanganColumns(canUpdate, canDelete),
+    [canUpdate, canDelete],
+  )
   const hasFilters =
     search.trim() !== "" ||
     status !== "all" ||
@@ -103,11 +111,14 @@ function PersidanganContent() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight">Persidangan</h1>
-        <p className="text-muted-foreground">
-          Kelola jadwal, agenda, dan hasil persidangan Senat Mahasiswa.
-        </p>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight">Persidangan</h1>
+          <p className="text-muted-foreground">
+            Kelola jadwal, agenda, dan hasil persidangan Senat Mahasiswa.
+          </p>
+        </div>
+        {canCreate && <AddPersidangan />}
       </div>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div className="grid gap-2 sm:col-span-2">
