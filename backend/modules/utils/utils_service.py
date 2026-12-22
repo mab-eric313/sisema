@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, time
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 import emails
 from jinja2 import Template
@@ -18,8 +19,8 @@ def get_datetime_utc() -> datetime:
     return datetime.now(UTC)
 
 
-def get_time_utc() -> time:
-    return datetime.now().time()
+def get_time_wib() -> time:
+    return datetime.now(ZoneInfo("Asia/Jakarta")).time().replace(tzinfo=None)
 
 
 def get_current_year() -> int:

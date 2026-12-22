@@ -42,7 +42,7 @@ from modules.transaksi.transaksi_model import JenisTransaksi, TransaksiKeuangan
 from modules.unit.unit_model import Unit
 from modules.user import user_repository as user_crud
 from modules.user.user_model import User, UserCreate
-from modules.utils.utils_service import get_datetime_utc, get_time_utc
+from modules.utils.utils_service import get_datetime_utc, get_time_wib
 
 DEFAULT_SEED_PASSWORD = "Password123!"
 
@@ -495,7 +495,7 @@ def seed_all(session: Session) -> None:
         ),
     )
 
-    get_time = get_time_utc()
+    get_time = get_time_wib()
     _get_or_create(
         session,
         select(Persidangan).where(

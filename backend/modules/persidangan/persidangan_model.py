@@ -6,7 +6,7 @@ from sqlalchemy import Column, Text
 from sqlmodel import Enum, Field, Relationship, SQLModel
 
 from modules.user.user_model import User, UserPublic
-from modules.utils.utils_service import get_datetime_utc, get_time_utc
+from modules.utils.utils_service import get_datetime_utc, get_time_wib
 
 
 class PersidanganStatus(StrEnum):
@@ -26,8 +26,8 @@ class PersidanganBase(SQLModel):
     judul: str = Field(max_length=255)
     agenda: str | None = Field(default=None, sa_column=Column(Text, nullable=True))
     tanggal: datetime = Field(default_factory=get_datetime_utc)
-    waktu_mulai: time = Field(default_factory=get_time_utc)
-    waktu_berakhir: time = Field(default_factory=get_time_utc)
+    waktu_mulai: time = Field(default_factory=get_time_wib)
+    waktu_berakhir: time = Field(default_factory=get_time_wib)
     tempat: str = Field(max_length=255)
     status: PersidanganStatus = Field(
         default=PersidanganStatus.TERJADWAL, 
