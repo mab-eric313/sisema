@@ -1,16 +1,12 @@
 import uuid
 from datetime import datetime, time
 from enum import StrEnum
-from typing import TYPE_CHECKING
 
 from sqlalchemy import Column, Text
 from sqlmodel import Enum, Field, Relationship, SQLModel
 
-from modules.user.user_model import UserPublic
+from modules.user.user_model import User, UserPublic
 from modules.utils.utils_service import get_datetime_utc, get_time_utc
-
-if TYPE_CHECKING:
-    from modules.user.user_model import User
 
 
 class PersidanganStatus(StrEnum):
@@ -44,7 +40,7 @@ class PersidanganBase(SQLModel):
 class Persidangan(PersidanganBase, table=True):
     id: int | None = Field(default=None, primary_key=True)
 
-    users: list["User"] = Relationship(back_populates="persidangans")
+    users: User = Relationship(back_populates="persidangans")
 
 
 class PersidanganCreate(PersidanganBase):
