@@ -403,15 +403,15 @@ TransaksiKeuangan
 
 **Tujuan**: Jadwal & dokumentasi sidang pleno, rapat, perkara senate.
 
-**Status implementasi**: Backend berada di `backend/modules/persidangan/` (`persidangan_model.py`, `persidangan_repository.py`, `persidangan_controller.py`), router `/api/v1/persidangan/` sudah terdaftar di `api/api.py`, migration `32127147ddb7_initialize_schemas.py` membuat tabel + enum `persidangan_status`, dan `backend/scripts/seeder.py` mengisi 1 data contoh. Endpoint CRUD: `POST /`, `GET /`, `GET /{id}`, `PATCH /{id}`, `DELETE /{id}` dengan RBAC `ManajemenRBACEnum.PERSIDANGAN`. Halaman frontend belum dibuat.
+**Status implementasi**: Backend berada di `backend/modules/persidangan/` (`persidangan_model.py`, `persidangan_repository.py`, `persidangan_controller.py`), router `/api/v1/persidangan/` sudah terdaftar di `api/api.py`, migration `32127147ddb7_initialize_schemas.py` membuat tabel + enum `persidangan_status`, dan `backend/scripts/seeder.py` mengisi 1 data contoh. Endpoint: `POST /`, `GET /`, `GET /{id}`, `PATCH /{id}`, `DELETE /`, serta `GET /options` untuk pilihan pimpinan aktif; semuanya dilindungi RBAC `ManajemenRBACEnum.PERSIDANGAN` sesuai aksi. Respons daftar dan detail menyertakan `users: UserPublic` untuk menampilkan pimpinan, sementara opsi hanya mengembalikan ID, nama, dan email pengguna aktif. Halaman frontend belum dibuat.
 
 **Kolom utama**: id (int), jenis (str max 255; sidang pleno/rapat/dll), judul (str max 255), agenda (TEXT nullable), tanggal (`datetime` / `UTCDateTime` di kode, bukan `DATE`), waktu_mulai (`time`), waktu_berakhir (`time`), tempat (str max 255), status (`StrEnum`: terjadwal/berlangsung/selesai/dibatalkan; nilai API lowercase), id_pimpinan (FK `user.id`, UUID), hasil (TEXT nullable).
 
-**Relasi**: `User.persidangans` (1:N) ↔ `Persidangan.users` (many-to-one via `id_pimpinan`; SQLAlchemy memetakan `uselist=False` meski anotasi model menulis `list["User"]`). `PersidanganDetail` menambahkan field `users: UserPublic` (objek tunggal dengan nama plural).
+**Relasi**: `User.persidangans` (1:N) ↔ `Persidangan.users` (many-to-one via `id_pimpinan`; relasi Persidangan ke pimpinan berupa satu objek). Field respons `users: UserPublic` dipertahankan untuk kompatibilitas kontrak API.
 
 **RBAC**: ADMIN CRUD, KASEMA/SEKJ/ASSEKJ1/ASSEKJ2/BPI R, KOORLEG/KOORYUD R+U, KOM1 R, KOM4 CRUD, lainnya -.
 
-*Catatan kesesuaian kode: `get_time_utc()` masih memakai waktu lokal naive (`datetime.now().time()`), dipakai sebagai default `waktu_mulai`/`waktu_berakhir`; endpoint DELETE belum memiliki `response_model`/return type eksplisit; field `users` pada `PersidanganDetail` bernama plural untuk relasi pimpinan tunggal.*
+**Aturan waktu**: Default waktu sidang menggunakan waktu WIB. Waktu berakhir harus lebih besar daripada waktu mulai pada hari yang sama. Field `tanggal` tetap bertipe `datetime`/`UTCDateTime` sesuai skema berjalan; perubahan ke `DATE` memerlukan keputusan migrasi database tersendiri. Agenda dan hasil dapat dikosongkan melalui PATCH.
 
 ---
 
