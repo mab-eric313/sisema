@@ -1,22 +1,18 @@
-from pydantic import ValidationError
 from typing import Any
 
 from fastapi import APIRouter, Depends
 
 from api.deps import RequireManajemenAccess, SessionDep
-from modules.manajemen_rbac.manajemen_rbac_model import (
-    PermissionEnum as pe, ManajemenRBACEnum as mre
-)
+from modules.manajemen_rbac.manajemen_rbac_model import ManajemenRBACEnum as mre
+from modules.manajemen_rbac.manajemen_rbac_model import PermissionEnum as pe
 from modules.persidangan import persidangan_repository as crud
 from modules.persidangan.persidangan_model import (
-    Persidangan, 
-    PersidanganCreate, 
-    PersidanganDetail, 
-    PersidanganResponse, 
+    PersidanganCreate,
+    PersidanganDetail,
+    PersidanganPimpinanOptions,
     PersidanganResponses,
     PersidanganUpdate,
 )
-
 
 router = APIRouter(prefix="/persidangan", tags=["Persidangan"])
 
@@ -44,6 +40,20 @@ def create_persidangan(session: SessionDep, data_in: PersidanganCreate) -> Persi
 )
 def read_persidangans(session: SessionDep) -> Any:
     return crud.read_all(session=session)
+
+
+@router.get(
+    "/options",
+    operation_id="read_persidangan_pimpinan_options",
+    dependencies=[Depends(RequireManajemenAccess(
+        nama_manajemen=mre.PERSIDANGAN, crud_action=pe.READ
+    ))],
+    response_model=PersidanganPimpinanOptions,
+)
+def read_persidangan_pimpinan_options(
+    session: SessionDep,
+) -> PersidanganPimpinanOptions:
+    return crud.read_pimpinan_options(session=session)
 
 
 @router.get(

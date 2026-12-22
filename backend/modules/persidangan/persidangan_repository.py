@@ -1,19 +1,22 @@
-from modules.utils.utils_service import rel
-from sqlalchemy.orm import selectinload
 from typing import Any
 
 from fastapi import HTTPException
-from sqlmodel import Session, select, func
+from sqlalchemy.orm import selectinload
+from sqlmodel import Session, func, select
 
 from modules.models import Message
 from modules.persidangan.persidangan_model import (
-    Persidangan, 
-    PersidanganCreate, 
-    PersidanganDetail, 
-    PersidanganResponses, 
+    Persidangan,
+    PersidanganCreate,
+    PersidanganDetail,
+    PersidanganPimpinanOption,
+    PersidanganPimpinanOptions,
     PersidanganResponse,
+    PersidanganResponses,
     PersidanganUpdate,
 )
+from modules.user.user_model import User
+from modules.utils.utils_service import rel
 
 
 def create(
@@ -37,6 +40,22 @@ def read_all(*, session: Session) -> PersidanganResponses:
 
     datas = [PersidanganResponse.model_validate(data) for data in st_select_all]
     return PersidanganResponses(data=datas, count=count)
+
+
+def read_pimpinan_options(*, session: Session) -> PersidanganPimpinanOptions:
+    statement = (
+        select(User)
+        .where(User.is_active)
+        .order_by(User.full_name, User.email)
+    )
+    users = session.exec(statement).all()
+    data = [
+        PersidanganPimpinanOption(
+            id=user.id, full_name=user.full_name, email=user.email
+        )
+        for user in users
+    ]
+    return PersidanganPimpinanOptions(data=data, count=len(data))
 
 
 def read_one(*, session: Session, id: int) -> Any:

@@ -1,11 +1,13 @@
-from modules.user.user_model import UserPublic
-from typing import TYPE_CHECKING
 import uuid
-from enum import StrEnum
-from modules.utils.utils_service import get_datetime_utc, get_time_utc
 from datetime import datetime, time
+from enum import StrEnum
+from typing import TYPE_CHECKING
+
 from sqlalchemy import Column, Text
-from sqlmodel import SQLModel, Field, Enum, Relationship
+from sqlmodel import Enum, Field, Relationship, SQLModel
+
+from modules.user.user_model import UserPublic
+from modules.utils.utils_service import get_datetime_utc, get_time_utc
 
 if TYPE_CHECKING:
     from modules.user.user_model import User
@@ -71,6 +73,17 @@ class PersidanganResponse(PersidanganBase):
 
 class PersidanganResponses(SQLModel):
     data: list[PersidanganResponse]
+    count: int
+
+
+class PersidanganPimpinanOption(SQLModel):
+    id: uuid.UUID
+    full_name: str | None
+    email: str
+
+
+class PersidanganPimpinanOptions(SQLModel):
+    data: list[PersidanganPimpinanOption]
     count: int
 
 
