@@ -20,10 +20,15 @@ client.setConfig({
 })
 
 const handleApiError = (error: Error) => {
-  if (
-    error instanceof AxiosError &&
-    [401, 403].includes(error.response?.status ?? 0)
-  ) {
+  if (error instanceof AxiosError) {
+    const status = error.response?.status
+    const detail = error.response?.data?.detail
+    const credentialsRejected =
+      status === 401 ||
+      (status === 403 && detail === "Could not validate credentials")
+
+    if (!credentialsRejected) return
+
     localStorage.removeItem("access_token")
     window.location.href = "/login"
   }
