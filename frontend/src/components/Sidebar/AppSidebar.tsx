@@ -2,6 +2,7 @@ import {
   Briefcase,
   ClipboardCheck,
   ClipboardList,
+  Gavel,
   Home,
   KeyRound,
   Megaphone,
@@ -58,6 +59,12 @@ const evaluasiItem: Item = {
   path: "/evaluasi",
 }
 
+const persidanganItem: Item = {
+  icon: Gavel,
+  title: "Persidangan",
+  path: "/persidangan",
+}
+
 export function AppSidebar() {
   const { user: currentUser } = useAuth()
   const { hasPermission } = useRbac()
@@ -67,6 +74,7 @@ export function AppSidebar() {
   const canReadAspirasi = hasPermission("ASPIRASI", "READ")
   const canReadKeuangan = hasPermission("KEUANGAN", "READ")
   const canReadEvaluasi = hasPermission("EVALUASI", "READ")
+  const canReadPersidangan = hasPermission("PERSIDANGAN", "READ")
 
   const items = [...baseItems]
   if (canReadAkun) items.push(...akunItems)
@@ -74,6 +82,7 @@ export function AppSidebar() {
   if (canReadAspirasi) items.push(aspirasiItem)
   if (canReadKeuangan) items.push(keuanganItem)
   if (canReadEvaluasi) items.push(evaluasiItem)
+  if (canReadPersidangan) items.push(persidanganItem)
 
   return (
     <Sidebar collapsible="icon">

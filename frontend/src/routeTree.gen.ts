@@ -20,6 +20,7 @@ import { Route as LayoutEvaluasiRouteImport } from './routes/_layout/evaluasi'
 import { Route as LayoutItemsRouteImport } from './routes/_layout/items'
 import { Route as LayoutKeuanganRouteImport } from './routes/_layout/keuangan'
 import { Route as LayoutManajemenRbacRouteImport } from './routes/_layout/manajemen-rbac'
+import { Route as LayoutPersidanganRouteImport } from './routes/_layout/persidangan'
 import { Route as LayoutProgramKerjaRouteImport } from './routes/_layout/program-kerja'
 import { Route as LayoutRolesRouteImport } from './routes/_layout/roles'
 import { Route as LayoutSettingsRouteImport } from './routes/_layout/settings'
@@ -79,6 +80,11 @@ const LayoutManajemenRbacRoute = LayoutManajemenRbacRouteImport.update({
   path: '/manajemen-rbac',
   getParentRoute: () => LayoutRoute,
 } as any)
+const LayoutPersidanganRoute = LayoutPersidanganRouteImport.update({
+  id: '/persidangan',
+  path: '/persidangan',
+  getParentRoute: () => LayoutRoute,
+} as any)
 const LayoutProgramKerjaRoute = LayoutProgramKerjaRouteImport.update({
   id: '/program-kerja',
   path: '/program-kerja',
@@ -111,6 +117,7 @@ export interface FileRoutesByFullPath {
   '/items': typeof LayoutItemsRoute
   '/keuangan': typeof LayoutKeuanganRoute
   '/manajemen-rbac': typeof LayoutManajemenRbacRoute
+  '/persidangan': typeof LayoutPersidanganRoute
   '/program-kerja': typeof LayoutProgramKerjaRoute
   '/roles': typeof LayoutRolesRoute
   '/settings': typeof LayoutSettingsRoute
@@ -126,6 +133,7 @@ export interface FileRoutesByTo {
   '/items': typeof LayoutItemsRoute
   '/keuangan': typeof LayoutKeuanganRoute
   '/manajemen-rbac': typeof LayoutManajemenRbacRoute
+  '/persidangan': typeof LayoutPersidanganRoute
   '/program-kerja': typeof LayoutProgramKerjaRoute
   '/roles': typeof LayoutRolesRoute
   '/settings': typeof LayoutSettingsRoute
@@ -144,6 +152,7 @@ export interface FileRoutesById {
   '/_layout/items': typeof LayoutItemsRoute
   '/_layout/keuangan': typeof LayoutKeuanganRoute
   '/_layout/manajemen-rbac': typeof LayoutManajemenRbacRoute
+  '/_layout/persidangan': typeof LayoutPersidanganRoute
   '/_layout/program-kerja': typeof LayoutProgramKerjaRoute
   '/_layout/roles': typeof LayoutRolesRoute
   '/_layout/settings': typeof LayoutSettingsRoute
@@ -163,6 +172,7 @@ export interface FileRouteTypes {
     | '/items'
     | '/keuangan'
     | '/manajemen-rbac'
+    | '/persidangan'
     | '/program-kerja'
     | '/roles'
     | '/settings'
@@ -178,6 +188,7 @@ export interface FileRouteTypes {
     | '/items'
     | '/keuangan'
     | '/manajemen-rbac'
+    | '/persidangan'
     | '/program-kerja'
     | '/roles'
     | '/settings'
@@ -195,6 +206,7 @@ export interface FileRouteTypes {
     | '/_layout/items'
     | '/_layout/keuangan'
     | '/_layout/manajemen-rbac'
+    | '/_layout/persidangan'
     | '/_layout/program-kerja'
     | '/_layout/roles'
     | '/_layout/settings'
@@ -289,6 +301,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutManajemenRbacRouteImport
       parentRoute: typeof LayoutRoute
     }
+    '/_layout/persidangan': {
+      id: '/_layout/persidangan'
+      path: '/persidangan'
+      fullPath: '/persidangan'
+      preLoaderRoute: typeof LayoutPersidanganRouteImport
+      parentRoute: typeof LayoutRoute
+    }
     '/_layout/program-kerja': {
       id: '/_layout/program-kerja'
       path: '/program-kerja'
@@ -326,6 +345,7 @@ interface LayoutRouteChildren {
   LayoutItemsRoute: typeof LayoutItemsRoute
   LayoutKeuanganRoute: typeof LayoutKeuanganRoute
   LayoutManajemenRbacRoute: typeof LayoutManajemenRbacRoute
+  LayoutPersidanganRoute: typeof LayoutPersidanganRoute
   LayoutProgramKerjaRoute: typeof LayoutProgramKerjaRoute
   LayoutRolesRoute: typeof LayoutRolesRoute
   LayoutSettingsRoute: typeof LayoutSettingsRoute
@@ -339,6 +359,7 @@ const LayoutRouteChildren: LayoutRouteChildren = {
   LayoutItemsRoute: LayoutItemsRoute,
   LayoutKeuanganRoute: LayoutKeuanganRoute,
   LayoutManajemenRbacRoute: LayoutManajemenRbacRoute,
+  LayoutPersidanganRoute: LayoutPersidanganRoute,
   LayoutProgramKerjaRoute: LayoutProgramKerjaRoute,
   LayoutRolesRoute: LayoutRolesRoute,
   LayoutSettingsRoute: LayoutSettingsRoute,
