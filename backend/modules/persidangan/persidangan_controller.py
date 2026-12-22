@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends
 from api.deps import RequireManajemenAccess, SessionDep
 from modules.manajemen_rbac.manajemen_rbac_model import ManajemenRBACEnum as mre
 from modules.manajemen_rbac.manajemen_rbac_model import PermissionEnum as pe
+from modules.models import Message
 from modules.persidangan import persidangan_repository as crud
 from modules.persidangan.persidangan_model import (
     PersidanganCreate,
@@ -88,8 +89,9 @@ def update_persidangan(
     dependencies=[Depends(RequireManajemenAccess(
         nama_manajemen=mre.PERSIDANGAN, crud_action=pe.DELETE,
     ))],
+    response_model=Message,
 )
-def delete_persidangan(session: SessionDep, id: int):
+def delete_persidangan(session: SessionDep, id: int) -> Message:
     return crud.delete(session=session, id=id)
 
 
