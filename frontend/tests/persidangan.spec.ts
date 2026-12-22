@@ -120,6 +120,7 @@ test("mencari, memfilter, dan membuka detail persidangan", async ({ page }) => {
         judul: "Rapat Evaluasi",
         jenis: "Rapat",
         status: "selesai",
+        tanggal: "2026-12-24T00:00:00+07:00",
       },
     ],
   )
@@ -137,6 +138,18 @@ test("mencari, memfilter, dan membuka detail persidangan", async ({ page }) => {
   await page.getByRole("option", { name: "Selesai" }).click()
   await expect(page.getByText("Rapat Evaluasi")).toBeVisible()
   await expect(page.getByText("Penetapan Program Tahunan")).toHaveCount(0)
+  await page.getByRole("button", { name: "Reset filter" }).click()
+
+  await page.getByRole("combobox", { name: "Jenis" }).click()
+  await page.getByRole("option", { name: "Sidang Pleno" }).click()
+  await expect(page.getByText("Penetapan Program Tahunan")).toBeVisible()
+  await expect(page.getByText("Rapat Evaluasi")).toHaveCount(0)
+  await page.getByRole("button", { name: "Reset filter" }).click()
+
+  await page.getByLabel("Tanggal").fill("2026-12-23")
+  await expect(page.getByText("Penetapan Program Tahunan")).toBeVisible()
+  await expect(page.getByText("Rapat Evaluasi")).toHaveCount(0)
+  await page.getByRole("button", { name: "Reset filter" }).click()
 
   await page.getByRole("button", { name: "Aksi untuk Rapat Evaluasi" }).click()
   await page.getByRole("menuitem", { name: "Lihat Detail" }).click()
