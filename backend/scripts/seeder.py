@@ -1,4 +1,4 @@
-from datetime import timedelta, datetime
+from datetime import time, timedelta
 
 from sqlmodel import Session, select
 from sqlmodel.sql.expression import SelectOfScalar
@@ -42,7 +42,7 @@ from modules.transaksi.transaksi_model import JenisTransaksi, TransaksiKeuangan
 from modules.unit.unit_model import Unit
 from modules.user import user_repository as user_crud
 from modules.user.user_model import User, UserCreate
-from modules.utils.utils_service import get_datetime_utc, get_time_wib
+from modules.utils.utils_service import get_datetime_utc
 
 DEFAULT_SEED_PASSWORD = "Password123!"
 
@@ -495,7 +495,6 @@ def seed_all(session: Session) -> None:
         ),
     )
 
-    get_time = get_time_wib()
     _get_or_create(
         session,
         select(Persidangan).where(
@@ -507,8 +506,8 @@ def seed_all(session: Session) -> None:
             judul="KPU 2026",
             agenda="",
             tanggal=now,
-            waktu_mulai=get_time,
-            waktu_berakhir=get_time,
+            waktu_mulai=time(9, 0),
+            waktu_berakhir=time(10, 0),
             tempat="Auditorium Kampus B",
             status=PersidanganStatus.BERLANGSUNG,
             id_pimpinan=admin_user.id,
