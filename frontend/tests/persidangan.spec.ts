@@ -29,6 +29,7 @@ async function mockPersidangan(
   page: Page,
   permissions: string[],
   initial = [sidang],
+  leaders = [pimpinan],
 ) {
   let records = initial
   const writes: Record<string, unknown>[] = []
@@ -62,7 +63,7 @@ async function mockPersidangan(
     }
     if (path === "/api/v1/persidangan/options") {
       return route.fulfill({
-        json: { data: [pimpinan], count: 1 },
+        json: { data: leaders, count: leaders.length },
       })
     }
     if (path === "/api/v1/persidangan/" && method === "GET") {
@@ -244,4 +245,14 @@ test("layout halaman tidak melebar pada layar ponsel", async ({ page }) => {
     content: document.documentElement.scrollWidth,
   }))
   expect(widths.content).toBeLessThanOrEqual(widths.viewport)
+})
+
+test("menjelaskan jika belum ada pimpinan aktif", async ({ page }) => {
+  await mockPersidangan(page, ["CREATE", "READ"], [sidang], [])
+  await page.getByRole("button", { name: "Tambah Persidangan" }).click()
+  await expect(
+    page.getByText(/Belum ada pimpinan aktif yang bisa dipilih/),
+  ).toBeVisible()
+  await page.getByRole("button", { name: "Tutup" }).click()
+  await expect(page.getByRole("dialog")).toHaveCount(0)
 })

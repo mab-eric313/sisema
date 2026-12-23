@@ -23,13 +23,6 @@ export function getPersidanganColumns(
           <p className="text-xs text-muted-foreground wrap-anywhere">
             {row.original.jenis}
           </p>
-          <p className="text-xs text-muted-foreground sm:hidden">
-            {formatPersidanganDate(row.original.tanggal)} ·{" "}
-            {formatPersidanganTime(row.original.waktu_mulai)}
-          </p>
-          <p className="text-xs text-muted-foreground lg:hidden">
-            {row.original.users.full_name || row.original.users.email}
-          </p>
         </div>
       ),
     },

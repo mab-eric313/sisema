@@ -97,7 +97,7 @@ function PersidanganContent() {
           (!tanggal || getPersidanganDateInput(item.tanggal) === tanggal)
         )
       })
-      .sort((a, b) => (a.tanggal ?? "").localeCompare(b.tanggal ?? ""))
+      .sort((a, b) => (b.tanggal ?? "").localeCompare(a.tanggal ?? ""))
   }, [data.data, search, status, jenis, tanggal])
   const columns = useMemo(
     () => getPersidanganColumns(canUpdate, canDelete),

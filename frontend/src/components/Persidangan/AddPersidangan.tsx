@@ -6,8 +6,10 @@ import { type PersidanganCreate, PersidanganService } from "@/client"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogDescription,
+  DialogFooter,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
@@ -81,6 +83,20 @@ export function AddPersidangan() {
             >
               Coba Lagi
             </Button>
+          </div>
+        ) : leaders.length === 0 ? (
+          <div className="space-y-4" role="status">
+            <p className="text-sm text-muted-foreground">
+              Belum ada pimpinan aktif yang bisa dipilih. Aktifkan akun pimpinan
+              sebelum menambahkan persidangan.
+            </p>
+            <DialogFooter>
+              <DialogClose asChild>
+                <Button variant="outline" className="min-h-11">
+                  Tutup
+                </Button>
+              </DialogClose>
+            </DialogFooter>
           </div>
         ) : (
           <PersidanganForm
