@@ -30,9 +30,11 @@ async function mockPersidangan(
   permissions: string[],
   initial = [sidang],
   leaders = [pimpinan],
+  initialListStatus = 200,
 ) {
   let records = initial
   const writes: Record<string, unknown>[] = []
+  let listStatus = initialListStatus
 
   await page.addInitScript(() =>
     localStorage.setItem("access_token", "persidangan-test"),
@@ -67,6 +69,12 @@ async function mockPersidangan(
       })
     }
     if (path === "/api/v1/persidangan/" && method === "GET") {
+      if (listStatus !== 200) {
+        return route.fulfill({
+          status: listStatus,
+          json: { detail: "Persidangan tidak dapat dimuat" },
+        })
+      }
       return route.fulfill({
         json: { data: records, count: records.length },
       })
@@ -106,7 +114,15 @@ async function mockPersidangan(
   })
 
   await page.goto("/persidangan")
-  return { writes }
+  return {
+    writes,
+    setListStatus: (status: number) => {
+      listStatus = status
+    },
+    setPermissions: (next: string[]) => {
+      permissions.splice(0, permissions.length, ...next)
+    },
+  }
 }
 
 test("mencari, memfilter, dan membuka detail persidangan", async ({ page }) => {
@@ -193,7 +209,7 @@ test("validasi jadwal dan membuat persidangan", async ({ page }) => {
 })
 
 test("tombol CRUD mengikuti izin", async ({ page }) => {
-  await mockPersidangan(page, ["READ"])
+  const api = await mockPersidangan(page, ["READ"])
   await expect(
     page.getByRole("button", { name: "Tambah Persidangan" }),
   ).toHaveCount(0)
@@ -208,6 +224,21 @@ test("tombol CRUD mengikuti izin", async ({ page }) => {
   ).toHaveCount(0)
   await expect(
     page.getByRole("menuitem", { name: "Hapus Persidangan" }),
+  ).toHaveCount(0)
+
+  api.setPermissions(["READ", "UPDATE"])
+  await page.reload()
+  await page
+    .getByRole("button", { name: "Aksi untuk Penetapan Program Tahunan" })
+    .click()
+  await expect(
+    page.getByRole("menuitem", { name: "Edit Persidangan" }),
+  ).toBeVisible()
+  await expect(
+    page.getByRole("menuitem", { name: "Hapus Persidangan" }),
+  ).toHaveCount(0)
+  await expect(
+    page.getByRole("button", { name: "Tambah Persidangan" }),
   ).toHaveCount(0)
 })
 
@@ -255,4 +286,92 @@ test("menjelaskan jika belum ada pimpinan aktif", async ({ page }) => {
   ).toBeVisible()
   await page.getByRole("button", { name: "Tutup" }).click()
   await expect(page.getByRole("dialog")).toHaveCount(0)
+})
+
+test("pagination menampilkan seluruh jadwal", async ({ page }) => {
+  const records = Array.from({ length: 11 }, (_, index) => ({
+    ...sidang,
+    id: index + 1,
+    judul: `Sidang ${index + 1}`,
+  }))
+  await mockPersidangan(page, ["READ"], records)
+
+  await expect(
+    page.getByText(/Menampilkan 1.10 dari 11 persidangan/),
+  ).toBeVisible()
+  await expect(page.getByText("Sidang 1", { exact: true })).toBeVisible()
+  await expect(page.getByText("Sidang 11", { exact: true })).toHaveCount(0)
+  await page.getByRole("button", { name: "Halaman berikutnya" }).click()
+  await expect(page.getByText("Sidang 11", { exact: true })).toBeVisible()
+  await expect(page.getByText("Sidang 1", { exact: true })).toHaveCount(0)
+})
+
+test("403 saat memuat data tidak menghapus sesi dan retry berhasil", async ({
+  page,
+}) => {
+  const api = await mockPersidangan(page, ["READ"], [sidang], [pimpinan], 403)
+  await expect(
+    page.getByText("Data persidangan tidak dapat dimuat. Coba muat ulang."),
+  ).toBeVisible({ timeout: 15000 })
+  expect(await page.evaluate(() => localStorage.getItem("access_token"))).toBe(
+    "persidangan-test",
+  )
+
+  api.setListStatus(200)
+  await page.getByRole("button", { name: "Coba Lagi" }).click()
+  await expect(page.getByText("Penetapan Program Tahunan")).toBeVisible()
+})
+
+test("edit pimpinan historis nonaktif dan kosongkan teks memakai PATCH parsial", async ({
+  page,
+}) => {
+  const historicalLeader = {
+    ...pimpinan,
+    id: "b4ce2a24-1d94-4337-aedb-c8536be8f3e4",
+    full_name: "Mantan Ketua",
+    is_active: false,
+  }
+  const record = {
+    ...sidang,
+    agenda: "Agenda terdahulu",
+    hasil: "Hasil terdahulu",
+    id_pimpinan: historicalLeader.id,
+    users: historicalLeader,
+  }
+  const api = await mockPersidangan(page, ["READ", "UPDATE"], [record])
+
+  await page.getByRole("button", { name: `Aksi untuk ${sidang.judul}` }).click()
+  await page.getByRole("menuitem", { name: "Edit Persidangan" }).click()
+  const dialog = page.getByRole("dialog")
+  await expect(
+    dialog.getByRole("combobox", { name: "Pimpinan Sidang" }),
+  ).toContainText("Mantan Ketua")
+  await dialog.getByLabel("Agenda").fill("")
+  await dialog.getByLabel("Hasil Persidangan").fill("")
+  await dialog.getByRole("button", { name: "Simpan" }).click()
+  await expect(dialog).toHaveCount(0)
+  expect(api.writes[0]).toMatchObject({ agenda: null, hasil: null })
+  expect(api.writes[0]).not.toHaveProperty("id_pimpinan")
+})
+
+test("tanggal WIB tetap konsisten dan tema dapat diganti", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    timezoneId: "America/Los_Angeles",
+    storageState: { cookies: [], origins: [] },
+  })
+  const page = await context.newPage()
+  await mockPersidangan(page, ["READ"])
+  await expect(page.getByText(/23 Des 2026/)).toBeVisible()
+
+  await page.getByTestId("theme-button").click()
+  await page.getByTestId("dark-mode").click()
+  await expect(page.locator("html")).toHaveClass(/dark/)
+  await page.reload()
+  await expect(page.locator("html")).toHaveClass(/dark/)
+  await page.getByTestId("theme-button").click()
+  await page.getByTestId("light-mode").click()
+  await expect(page.locator("html")).not.toHaveClass(/dark/)
+  await context.close()
 })

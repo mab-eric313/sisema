@@ -72,6 +72,7 @@ function PersidanganContent() {
   const { data } = useSuspenseQuery({
     queryKey: ["persidangan"],
     queryFn: async () => (await PersidanganService.readPersidangans()).data,
+    retry: false,
   })
   const jenisOptions = useMemo(
     () =>
