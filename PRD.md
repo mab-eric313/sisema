@@ -531,7 +531,7 @@ Berdasarkan ketergantungan antar-modul, urutan prioritas logis:
 4. **[DONE]** PROGRAM KERJA — backend + frontend selesai (termasuk endpoint `options`); validasi rentang tanggal masih di frontend.
 5. **[PRIORITY 1]** PENGAWASAN — backend `pengawasan` + `pengawasan_temuan` selesai; perlu halaman UI frontend. (Catatan gap backend: cascade delete, urutan status, dan `jenis` default belum sesuai konvensi.)
 6. **[PRIORITY 2]** FRONTEND MODUL BACKEND-READY — buat UI untuk `REPOSITORI_DOKUMEN`, serta master organisasi (`UNIT`, `JABATAN`, `PERIODE_KEPENGURUSAN`, `KEANGGOTAAN`).
-7. **[PRIORITY 3]** PERSIDANGAN — backend selesai (API CRUD, migration, seeder); frontend belum dikerjakan; relative standalone, depend on `user`.
+7. **[DONE]** PERSIDANGAN — backend + frontend selesai (API CRUD, migration, seeder, RBAC, pencarian/filter, pagination, detail, validasi jadwal WIB, serta tes integrasi PostgreSQL dan Playwright); bergantung pada `user`.
 8. **[FUTURE]** AUDIT_LOG — belum ada modul maupun tabel.
 
 ---
