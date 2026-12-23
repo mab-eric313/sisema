@@ -1,6 +1,5 @@
 import uuid
 from datetime import time
-from typing import Any
 
 from fastapi import HTTPException
 from sqlalchemy.orm import selectinload
@@ -80,7 +79,7 @@ def read_pimpinan_options(*, session: Session) -> PersidanganPimpinanOptions:
     return PersidanganPimpinanOptions(data=data, count=len(data))
 
 
-def read_one(*, session: Session, id: int) -> Any:
+def read_one(*, session: Session, id: int) -> Persidangan:
     data = session.get(Persidangan, id)
     if not data:
         raise HTTPException(status_code=404, detail="Persidangan not found")
