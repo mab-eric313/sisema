@@ -76,7 +76,7 @@ def test_pimpinan_options_require_persidangan_read(
     client: TestClient, db: Session
 ) -> None:
     member = create_random_user(db)
-    role = Role(nama=f"persidangan-{member.id}", is_unique=False)
+    role = Role(nama=f"p-{member.id}", is_unique=False)
     db.add(role)
     db.commit()
     assert role.id is not None
@@ -135,7 +135,7 @@ def test_pimpinan_options_exclude_inactive_users(
     member.is_active = False
     caller = create_random_user(db)
 
-    role = Role(nama=f"persidangan-read-{caller.id}", is_unique=False)
+    role = Role(nama=f"pr-{caller.id}", is_unique=False)
     db.add(role)
     db.commit()
     assert role.id is not None
