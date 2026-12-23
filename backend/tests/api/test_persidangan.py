@@ -1,5 +1,5 @@
+from datetime import datetime, timedelta, timezone
 from datetime import time as time_value
-from datetime import timedelta
 from types import SimpleNamespace
 from unittest.mock import Mock
 from uuid import uuid4
@@ -160,4 +160,79 @@ def test_pimpinan_options_exclude_inactive_users(
     db.delete(role)
     db.delete(member)
     db.delete(caller)
+    db.commit()
+
+
+def test_persidangan_api_create_read_update_delete(
+    client: TestClient, db: Session
+) -> None:
+    member = create_random_user(db)
+    role = Role(nama=f"pc-{member.id}", is_unique=False)
+    db.add(role)
+    db.commit()
+    assert role.id is not None
+
+    user_role = UserRole(id_user=member.id, id_role=role.id)
+    rule = ManajemenRBAC(
+        nama=ManajemenRBACEnum.PERSIDANGAN,
+        id_role=role.id,
+        permission=[
+            PermissionEnum.CREATE,
+            PermissionEnum.READ,
+            PermissionEnum.UPDATE,
+            PermissionEnum.DELETE,
+        ],
+    )
+    db.add_all([user_role, rule])
+    db.commit()
+    headers = {
+        "Authorization": f"Bearer {create_access_token(member.id, timedelta(minutes=5))}"
+    }
+    timestamp = datetime(2026, 12, 23, tzinfo=timezone(timedelta(hours=7)))
+    body = {
+        "jenis": "Sidang Integrasi",
+        "judul": "Verifikasi CRUD Persidangan",
+        "agenda": "Agenda awal",
+        "tanggal": timestamp.isoformat(),
+        "waktu_mulai": "09:00:00",
+        "waktu_berakhir": "11:00:00",
+        "tempat": "Ruang Uji",
+        "status": "terjadwal",
+        "id_pimpinan": str(member.id),
+        "hasil": "Hasil awal",
+    }
+
+    created = client.post(f"{BASE}/", headers=headers, json=body)
+    assert created.status_code == 200, created.text
+    created_data = created.json()
+    persidangan_id = created_data["id"]
+    assert created_data["users"]["id"] == str(member.id)
+
+    listed = client.get(f"{BASE}/", headers=headers)
+    assert listed.status_code == 200, listed.text
+    assert listed.json()["count"] >= 1
+    assert any(item["id"] == persidangan_id for item in listed.json()["data"])
+
+    detail = client.get(f"{BASE}/{persidangan_id}", headers=headers)
+    assert detail.status_code == 200, detail.text
+    assert detail.json()["judul"] == body["judul"]
+
+    updated = client.patch(
+        f"{BASE}/{persidangan_id}",
+        headers=headers,
+        json={"agenda": None, "hasil": None, "tempat": "Ruang Sidang"},
+    )
+    assert updated.status_code == 200, updated.text
+    assert updated.json()["agenda"] is None
+    assert updated.json()["hasil"] is None
+    assert updated.json()["tempat"] == "Ruang Sidang"
+
+    deleted = client.delete(f"{BASE}/{persidangan_id}", headers=headers)
+    assert deleted.status_code == 200, deleted.text
+    assert client.get(f"{BASE}/{persidangan_id}", headers=headers).status_code == 404
+
+    db.delete(rule)
+    db.delete(user_role)
+    db.delete(role)
+    db.delete(member)
     db.commit()
